@@ -1413,6 +1413,36 @@
         }
 
         document.addEventListener('click', () => closeCompactMenu());
+
+        function addNote(title, content) {
+            if (G.notes.some(n => n.title === title)) return;
+            G.notes.push({ title, content });
+            const badge = document.getElementById('journalCountBadge');
+            if (badge) badge.textContent = G.notes.length;
+            showToast(`📓 Đã ghi chép: ${title}`);
+        }
+
+        function openJournal() {
+            SoundNoir.click();
+            const list = document.getElementById('journalList');
+            if (G.notes.length === 0) {
+                list.innerHTML = `<div class="text-center text-[#9c8c74] py-6 italic">Chưa có manh mối nào được ghi lại. Hãy quan sát kỹ các đồ vật trong phòng!</div>`;
+            } else {
+                list.innerHTML = G.notes.map(n => `
+                    <div class="p-2.5 rounded-lg bg-[#110d0a] border border-[#c99e48]/45">
+                        <div class="font-extrabold text-[#f2dfb6] mb-0.5">${n.title}</div>
+                        <div class="text-[#cbbba0] leading-relaxed">${n.content}</div>
+                    </div>
+                `).join('');
+            }
+            document.getElementById('journalModal').classList.remove('hidden');
+        }
+
+        function closeJournal() {
+            document.getElementById('journalModal').classList.add('hidden');
+        }
+
+        function addItem(id) {
             if (!ITEMS_DB[id] || G.inventory.includes(id)) return;
             G.inventory.push(id);
             G.selectedItem = id;
@@ -1680,15 +1710,6 @@
             SoundNoir.turn();
             G.zoom = null;
             G.zoomFeedback = '';
-            renderScene();
-        }
-
-        function closeZoom() {
-            if (!G.zoom) return;
-            SoundNoir.turn();
-            G.zoom = null;
-            G.zoomFeedback = '';
-            setSubtitle('Quan sát xung quanh bức tường...');
             renderScene();
         }
 
