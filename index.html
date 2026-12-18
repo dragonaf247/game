@@ -184,8 +184,9 @@
             width: 64px;
             height: 64px;
             border-radius: 10px;
-            background: linear-gradient(180deg, #261f18 0%, #130f0c 100%);
-            border: 2px solid #5c4936;
+            background: linear-gradient(180deg, #574736 0%, #3d3125 100%);
+            border: 2px solid #a68550;
+            box-shadow: inset 0 1px 0 rgba(255, 248, 230, 0.28), 0 3px 8px rgba(0, 0, 0, 0.42);
             display: flex;
             flex-direction: column;
             align-items: center;
@@ -204,35 +205,20 @@
             }
         }
         .inv-slot:hover {
-            border-color: #b89656;
+            border-color: #f7d47c;
+            background: linear-gradient(180deg, #695641 0%, #4a3c2d 100%);
         }
         .inv-slot.selected {
-            border-color: #f3c65f;
-            background: linear-gradient(180deg, #45341b 0%, #241a0d 100%);
-            box-shadow: 0 0 16px rgba(243, 198, 95, 0.72), inset 0 0 12px rgba(243, 198, 95, 0.28);
+            border-color: #ffe694;
+            background: linear-gradient(180deg, #8c6a2e 0%, #5c441b 100%);
+            box-shadow: 0 0 18px rgba(255, 230, 148, 0.88), inset 0 0 14px rgba(255, 246, 210, 0.42);
         }
         .inv-slot.empty {
             cursor: default;
-            opacity: 0.48;
-            border-style: dashed;
-        }
-        @media (min-width: 640px) {
-            .inv-slot {
-                width: 56px;
-                height: 56px;
-            }
-        }
-        .inv-slot:hover {
-            border-color: #9e814a;
-        }
-        .inv-slot.selected {
-            border-color: #e3b448;
-            background: linear-gradient(180deg, #3b2d18 0%, #1f170c 100%);
-            box-shadow: 0 0 14px rgba(227, 180, 72, 0.65), inset 0 0 10px rgba(227, 180, 72, 0.25);
-        }
-        .inv-slot.empty {
-            cursor: default;
-            opacity: 0.42;
+            opacity: 0.72;
+            background: linear-gradient(180deg, #3c3025 0%, #2c231b 100%);
+            border: 2px dashed #856a47;
+            box-shadow: none;
         }
 
         /* Nhắc xoay ngang khi cầm dọc điện thoại */
@@ -252,6 +238,7 @@
             width: 100%;
             height: 100%;
             display: block;
+            filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.45));
         }
 
         .zoom-backdrop {
@@ -317,6 +304,39 @@
         }
         .ceiling-fan-spin {
             animation: fanSpin 3.4s linear infinite;
+        }
+
+        /* Hiệu ứng rùng rợn cho Bóng Đen 204 (Chapter II) */
+        @keyframes shadowWrithe {
+            0%, 100% { transform: translateY(0px) skewX(0deg) scaleY(1); }
+            25% { transform: translateY(-3px) skewX(-1.8deg) scaleY(1.02); }
+            50% { transform: translateY(1px) skewX(1.5deg) scaleY(0.985); }
+            75% { transform: translateY(-2px) skewX(-1deg) scaleY(1.015); }
+        }
+        .shadow-corrupted {
+            transform-origin: bottom center;
+            animation: shadowWrithe 2.6s ease-in-out infinite;
+        }
+
+        @keyframes eyeGlitch {
+            0%, 88%, 100% { transform: scale(1); opacity: 1; }
+            90% { transform: scale(1.35, 0.2); opacity: 0.4; }
+            93% { transform: scale(1.25); opacity: 1; }
+            96% { transform: scale(0.85, 1.3); opacity: 0.7; }
+        }
+        .shadow-eye-blink {
+            transform-box: fill-box;
+            transform-origin: center;
+            animation: eyeGlitch 3.8s infinite;
+        }
+
+        @keyframes horrorVignette {
+            0% { box-shadow: inset 0 0 46px rgba(0, 0, 0, 0.88); }
+            30% { box-shadow: inset 0 0 115px rgba(120, 10, 20, 0.85), inset 0 0 40px #000; }
+            100% { box-shadow: inset 0 0 46px rgba(0, 0, 0, 0.88); }
+        }
+        .horror-flash {
+            animation: horrorVignette 0.85s ease-out;
         }
 
         #toastBanner {
@@ -507,17 +527,17 @@
         </main>
 
         <!-- KHU VỰC PHẢI: THANH TÚI ĐỒ DỌC CHUẨN RUSTY LAKE LANDSCAPE -->
-        <aside class="w-[88px] sm:w-[108px] h-full bg-[#17130f]/95 border-2 border-[#735b40] rounded-xl p-2 flex flex-col items-center justify-between gap-2 shrink-0 shadow-xl">
-            <div class="w-full py-1 rounded-md bg-[#241d16] border border-[#4d3e2e] text-center text-[10px] sm:text-xs font-black tracking-wider text-[#e3b448] uppercase shrink-0">
+        <aside class="w-[88px] sm:w-[108px] h-full bg-gradient-to-b from-[#3d3124] via-[#2f251b] to-[#261e16] border-2 border-[#d4aa54] rounded-xl p-2 flex flex-col items-center justify-between gap-2 shrink-0 shadow-[0_0_24px_rgba(227,180,72,0.22),inset_0_1px_0_rgba(255,243,214,0.24)]">
+            <div class="w-full py-1 rounded-md bg-gradient-to-r from-[#5c4527] to-[#47351d] border border-[#e3b448] text-center text-[10px] sm:text-xs font-black tracking-wider text-[#fff4d6] uppercase shrink-0 shadow-sm">
                 🎒 TÚI ĐỒ
             </div>
 
             <div id="inventoryRow" class="flex-1 w-full flex flex-col items-center gap-2 overflow-y-auto overflow-x-hidden py-0.5 min-h-0"></div>
 
-            <div class="w-full flex flex-col items-center gap-1.5 pt-1.5 border-t border-[#5c4936] shrink-0">
-                <span id="selectedItemLabel" class="text-[10px] sm:text-[11px] leading-tight text-[#cbbba0] w-full text-center line-clamp-2 min-h-[24px] flex items-center justify-center">Chưa chọn</span>
+            <div class="w-full flex flex-col items-center gap-1.5 pt-1.5 border-t border-[#7d6344] shrink-0">
+                <span id="selectedItemLabel" class="text-[10px] sm:text-[11px] leading-tight text-[#e6d5b8] w-full text-center line-clamp-2 min-h-[24px] flex items-center justify-center">Chưa chọn</span>
                 <button type="button" id="btnInspectItem" onclick="inspectSelectedItem()" disabled
-                    class="w-full py-2 px-1.5 rounded-lg bg-[#2b2219] disabled:opacity-40 enabled:hover:bg-[#3d3023] border border-[#c99e48] text-[#f2dfb6] text-[11px] sm:text-xs font-extrabold cursor-pointer disabled:cursor-not-allowed shadow">
+                    class="w-full py-2 px-1.5 rounded-lg bg-gradient-to-b from-[#594429] to-[#3d2e1b] disabled:opacity-45 enabled:hover:from-[#705634] enabled:hover:to-[#4f3b22] border-2 border-[#e3b448] text-[#fff6e0] text-[11px] sm:text-xs font-extrabold cursor-pointer disabled:cursor-not-allowed shadow">
                     🔍 Soi đồ
                 </button>
             </div>
@@ -703,7 +723,19 @@
             leverThrow()  { this.noise(0.09, 0.07, 700); this.tone(190, 0.09, 'square', 0.055, 0, 340); },
             solve()       { [392, 493.9, 587.3, 784].forEach((n, i) => this.tone(n, 0.24, 'triangle', 0.075, i * 0.09)); },
             error()       { this.tone(165, 0.15, 'sawtooth', 0.065, 0, 105); },
-            note(f)       { this.tone(f, 0.55, 'triangle', 0.09); this.tone(f * 2, 0.35, 'sine', 0.03); }
+            note(f)       { this.tone(f, 0.55, 'triangle', 0.09); this.tone(f * 2, 0.35, 'sine', 0.03); },
+            horrorWhisper() {
+                this.noise(0.55, 0.065, 340);
+                this.tone(74, 0.65, 'sawtooth', 0.055, 0, 52);
+                this.tone(79, 0.65, 'sine', 0.06, 0.04, 48);
+                this.tone(110, 0.12, 'sine', 0.07, 0.12, 45);
+                this.tone(98, 0.14, 'sine', 0.06, 0.32, 42);
+            },
+            shadowShriek() {
+                this.noise(0.75, 0.09, 1450);
+                this.tone(490, 0.6, 'sawtooth', 0.075, 0, 95);
+                this.tone(518, 0.62, 'sawtooth', 0.07, 0.03, 88);
+            }
         };
 
         function toggleAudio() {
@@ -1014,6 +1046,21 @@
                         <rect x="29.5" y="26" width="5" height="28" rx="2" fill="#c99e48" stroke="#16110d" stroke-width="2.4"/>
                         <path d="M34.5 41 L44 41 L44 45 L39 45 L39 49 L45 49 L45 53 L34.5 53 Z" fill="#e3b448" stroke="#16110d" stroke-width="2"/>
                     </g>
+                </svg>`,
+            vinyl_record: `
+                <svg width="64" height="64" viewBox="0 0 64 64">
+                    <circle cx="32" cy="32" r="24" fill="#1c1917" stroke="#16110d" stroke-width="2.8"/>
+                    <circle cx="32" cy="32" r="19" fill="none" stroke="#3b3632" stroke-width="1.3"/>
+                    <circle cx="32" cy="32" r="14" fill="none" stroke="#3b3632" stroke-width="1.3"/>
+                    <circle cx="32" cy="32" r="9.5" fill="#8a2424" stroke="#c99e48" stroke-width="1.8"/>
+                    <circle cx="32" cy="32" r="2.8" fill="#efe3c8" stroke="#16110d" stroke-width="1.2"/>
+                </svg>`,
+            vip_card: `
+                <svg width="64" height="64" viewBox="0 0 64 64">
+                    <rect x="10" y="17" width="44" height="30" rx="4" fill="#7d2222" stroke="#16110d" stroke-width="2.8"/>
+                    <rect x="10" y="23" width="44" height="6" fill="#16110d"/>
+                    <rect x="15" y="34" width="11" height="8" rx="1.5" fill="#e3b448" stroke="#16110d" stroke-width="1.5"/>
+                    <text x="40" y="40" text-anchor="middle" fill="#efe3c8" font-size="8" font-weight="900">204</text>
                 </svg>`
         };
 
@@ -1056,7 +1103,9 @@
             fuse_20a:        { name: 'Cầu chì 20A',       desc: 'Ống cầu chì gốm 20A lấy từ hốc lò sưởi.' },
             cake_knife:      { name: 'Dao cắt bánh bạc',  desc: 'Con dao bạc sáng loáng mở từ hộp khóa màu pháo hoa.' },
             tree_star:       { name: 'Ngôi Sao Đỉnh Cây', desc: 'Ngôi sao vàng rực rỡ giấu bên trong chiếc bánh kem Noel.' },
-            santa_gold_key:  { name: 'Chìa khóa vàng',    desc: 'Chìa khóa vàng khắc chữ 204 lấy từ ngăn kéo bí mật bàn tiệc.' }
+            santa_gold_key:  { name: 'Chìa khóa vàng',    desc: 'Chìa khóa vàng khắc chữ 204 lấy từ hộc bí mật Máy Hát Đĩa Than.' },
+            vinyl_record:    { name: 'Đĩa than Giáng sinh',desc: 'Đĩa nhạc cổ 33 vòng khắc giai điệu đêm Noel của Phòng 204.' },
+            vip_card:        { name: 'Thẻ từ VIP 204',    desc: 'Thẻ từ đồng đỏ lấy từ ngăn kéo bàn tiệc. Dùng để quẹt mở khóa điện tử Hộp Quà.' }
         };
 
         const CRAFT_RECIPES = [
@@ -1141,6 +1190,7 @@
             ch2KettleTea: false,
             ch2KettleBoiled: false,
             ch2DarkCubeTaken: false,
+            ch2ShadowTouched: 0,
             ch2FilterInstalled: false,
             ch2FilmPlaced: false,
             ch2PhotoDeveloped: false,
@@ -1170,6 +1220,11 @@
             ch3DrawerCounts: [0, 0, 0, 0],
             ch3DrawerUnlocked: false,
             ch3DrawerTaken: false,
+            ch3VinylPlaced: false,
+            ch3GramophoneDials: [0, 0, 0],
+            ch3GramophoneSolved: false,
+            ch3GramophoneKeyTaken: false,
+            ch3VipCardSwiped: false,
             ch3GiftKeyInserted: false,
             ch3GiftInput: ''
         };
@@ -1275,7 +1330,7 @@
                     html += `
                         <button type="button" onclick="selectInventoryItem('${id}')" class="inv-slot ${sel}" title="${item.name}">
                             <div class="w-9 h-9 sm:w-11 sm:h-11 flex items-center justify-center">${ITEM_SVGS[id] || ''}</div>
-                            <span class="text-[9px] sm:text-[10px] font-extrabold text-[#efe3c8] max-w-[56px] sm:max-w-[66px] truncate mt-0.5">${item.name}</span>
+                            <span class="text-[9px] sm:text-[10px] font-extrabold text-[#fff7e6] drop-shadow-[0_1px_1px_rgba(0,0,0,0.85)] max-w-[56px] sm:max-w-[66px] truncate mt-0.5">${item.name}</span>
                         </button>
                     `;
                 } else {
@@ -1289,11 +1344,11 @@
             if (G.selectedItem && ITEMS_DB[G.selectedItem]) {
                 btnInspect.disabled = false;
                 lbl.textContent = ITEMS_DB[G.selectedItem].name;
-                lbl.className = 'text-[10px] sm:text-[11px] leading-tight font-extrabold text-[#f3c65f] w-full text-center line-clamp-2 min-h-[24px] flex items-center justify-center';
+                lbl.className = 'text-[10px] sm:text-[11px] leading-tight font-extrabold text-[#ffe694] w-full text-center line-clamp-2 min-h-[24px] flex items-center justify-center';
             } else {
                 btnInspect.disabled = true;
                 lbl.textContent = 'Chưa chọn';
-                lbl.className = 'text-[10px] sm:text-[11px] leading-tight text-[#a6967c] w-full text-center line-clamp-2 min-h-[24px] flex items-center justify-center';
+                lbl.className = 'text-[10px] sm:text-[11px] leading-tight text-[#e6d5b8] w-full text-center line-clamp-2 min-h-[24px] flex items-center justify-center';
             }
         }
 
@@ -1380,6 +1435,7 @@
             G.ch2KettleTea = false;
             G.ch2KettleBoiled = false;
             G.ch2DarkCubeTaken = false;
+            G.ch2ShadowTouched = 0;
             G.ch2FilterInstalled = false;
             G.ch2FilmPlaced = false;
             G.ch2PhotoDeveloped = false;
@@ -1408,6 +1464,11 @@
             G.ch3DrawerCounts = [0, 0, 0, 0];
             G.ch3DrawerUnlocked = false;
             G.ch3DrawerTaken = false;
+            G.ch3VinylPlaced = false;
+            G.ch3GramophoneDials = [0, 0, 0];
+            G.ch3GramophoneSolved = false;
+            G.ch3GramophoneKeyTaken = false;
+            G.ch3VipCardSwiped = false;
             G.ch3GiftKeyInserted = false;
             G.ch3GiftInput = '';
         }
@@ -2036,6 +2097,7 @@
                 <svg viewBox="0 0 800 500" preserveAspectRatio="xMidYMid meet" class="w-full h-full block">
                     ${roomShellDefs('#2e283b', '#1b1724', '#261f30', '#38304a', '#211c2c')}
                     ${drawXmasGarlandSVG(95, 705, 55)}
+                    <!-- Bảng trắng dính mực đen -->
                     <g class="hotspot" onclick="openZoom('ch2_board')" filter="url(#rlShadow)">
                         <rect x="130" y="118" width="275" height="175" rx="4" fill="#d9d2c5" stroke="#16110d" stroke-width="4.5"/>
                         ${!G.ch2BoardCleaned
@@ -2046,6 +2108,7 @@
                                <text x="268" y="242" text-anchor="middle" fill="#16110d" font-size="16" font-weight="900">★ − ❄ = 1</text>`}
                     </g>
 
+                    <!-- Buồng tối rửa phim âm bản -->
                     <g class="hotspot" onclick="openZoom('ch2_darkroom')" filter="url(#rlShadow)">
                         <rect x="460" y="135" width="215" height="225" rx="6" fill="#211829" stroke="#16110d" stroke-width="4.5"/>
                         <circle cx="568" cy="175" r="18" fill="${G.ch2FilterInstalled ? '#9e2424' : '#3b3632'}" stroke="#16110d" stroke-width="2.5"/>
@@ -2063,6 +2126,7 @@
                 <svg viewBox="0 0 800 500" preserveAspectRatio="xMidYMid meet" class="w-full h-full block">
                     ${roomShellDefs('#2a2538', '#191622', '#261f30', '#38304a', '#211c2c')}
                     ${drawXmasGarlandSVG(95, 705, 55)}
+                    <!-- Két Sắt Gương 3 số -->
                     <g class="hotspot" onclick="openZoom('ch2_safe')" filter="url(#rlShadow)">
                         <rect x="145" y="130" width="210" height="230" rx="6" fill="#2f293d" stroke="#16110d" stroke-width="4.5"/>
                         <rect x="175" y="160" width="150" height="60" rx="4" fill="#14111a" stroke="#c99e48" stroke-width="2"/>
@@ -2071,6 +2135,7 @@
                         </text>
                     </g>
 
+                    <!-- Tủ thuốc -->
                     <g class="hotspot" onclick="onCh2ClickCab()" filter="url(#rlShadow)">
                         <rect x="410" y="120" width="110" height="120" rx="4" fill="#3a3047" stroke="#16110d" stroke-width="4"/>
                         ${!G.ch2CabTaken
@@ -2079,18 +2144,44 @@
                             : `<text x="465" y="185" text-anchor="middle" fill="#a6967c" font-size="11">Hộc tủ trống</text>`}
                     </g>
 
-                    <g class="hotspot" onclick="onCh2ClickShadowKettle()" filter="url(#rlShadow)">
-                        <rect x="410" y="265" width="250" height="108" rx="4" fill="#231d2e" stroke="#16110d" stroke-width="4"/>
-                        <ellipse cx="475" cy="325" rx="32" ry="22" fill="#9aa5ad" stroke="#16110d" stroke-width="3"/>
-                        <text x="475" y="330" text-anchor="middle" fill="#16110d" font-size="11" font-weight="900">${G.ch2KettleBoiled ? 'SÔI' : (G.ch2KettleTea ? 'CÓ TRÀ' : 'ẤM')}</text>
-                        ${!G.ch2KettleBoiled
-                            ? `<g transform="translate(585, 295)">
-                                 <ellipse cx="0" cy="18" rx="28" ry="44" fill="#0d0b10" stroke="#4c3e5e" stroke-width="2"/>
-                                 <circle cx="-8" cy="-4" r="3.5" fill="#e8dcc4"/>
-                                 <circle cx="8" cy="-4" r="3.5" fill="#e8dcc4"/>
-                               </g>`
-                            : `${!G.ch2DarkCubeTaken ? `<g transform="translate(566, 296) scale(0.65)">${ITEM_SVGS.mirror_cube_dark}</g>` : ''}`}
+                    <!-- BÀN TRÀ & THỰC THỂ BÓNG ĐEN 204 RÙNG RỢN -->
+                    <g filter="url(#rlShadow)">
+                        <rect x="405" y="295" width="265" height="82" rx="4" fill="#231d2e" stroke="#16110d" stroke-width="4"/>
+                        <rect x="415" y="303" width="245" height="10" fill="#352c47"/>
                     </g>
+
+                    <!-- Ấm trà đồng thau -->
+                    <g class="hotspot" onclick="onCh2ClickShadowKettle()" filter="url(#rlShadow)">
+                        <path d="M442 288 Q432 272 446 266" fill="none" stroke="#9aa5ad" stroke-width="4" stroke-linecap="round"/>
+                        <path d="M498 286 L514 274" stroke="#9aa5ad" stroke-width="5" stroke-linecap="round"/>
+                        <ellipse cx="472" cy="288" rx="30" ry="20" fill="#8f9aa3" stroke="#16110d" stroke-width="3"/>
+                        <rect x="458" y="264" width="28" height="7" rx="3" fill="#c99e48" stroke="#16110d" stroke-width="2"/>
+                        <circle cx="472" cy="260" r="4" fill="#16110d"/>
+                        ${G.ch2KettleBoiled ? `<path class="flicker-candle" d="M466 252 Q458 235 470 222 M478 250 Q488 232 476 218" fill="none" stroke="#e2d6f3" stroke-width="2.5" stroke-linecap="round" opacity="0.75"/>` : ''}
+                        <text x="472" y="293" text-anchor="middle" fill="#16110d" font-size="10" font-weight="900">${G.ch2KettleBoiled ? 'SÔI' : (G.ch2KettleTea ? 'CÓ TRÀ' : 'ẤM')}</text>
+                    </g>
+
+                    <!-- BÓNG ĐEN 204 (CORRUPTED SOUL) -->
+                    ${!G.ch2KettleBoiled
+                        ? `<g class="hotspot" onclick="onCh2ClickCreepyShadow()" transform="translate(592, 232)">
+                             <ellipse cx="0" cy="64" rx="46" ry="12" fill="rgba(5, 3, 10, 0.88)"/>
+                             <g class="shadow-corrupted">
+                                 <path d="M-34 62 Q-46 25 -28 -12 Q-40 -48 -18 -78 Q0 -98 18 -78 Q40 -48 28 -12 Q46 25 34 62 Z"
+                                       fill="#07050a" stroke="#2d223d" stroke-width="2.5"/>
+                                 <path d="M-24 45 L-42 22 L-22 14 M24 45 L44 18 L22 10 M-16 -45 L-32 -66 M16 -45 L32 -66"
+                                       fill="none" stroke="#07050a" stroke-width="5" stroke-linecap="round"/>
+                                 <path d="M-12 -14 L0 -8 L12 -14 M-14 2 L0 8 L14 2 M-10 18 L0 23 L10 18"
+                                       fill="none" stroke="#63537a" stroke-width="1.6" opacity="0.55"/>
+                                 <g class="shadow-eye-blink">
+                                     <ellipse cx="-11" cy="-54" rx="5.5" ry="7" fill="#f8fafc"/>
+                                     <ellipse cx="11" cy="-54" rx="5.5" ry="7" fill="#f8fafc"/>
+                                     <circle cx="-11" cy="-54" r="1.6" fill="#07050a"/>
+                                     <circle cx="11" cy="-54" r="1.6" fill="#07050a"/>
+                                 </g>
+                                 <path d="M-12 -34 L-6 -38 L0 -33 L6 -38 L12 -34 L6 -29 L0 -32 L-6 -29 Z" fill="#991b1b" opacity="0.85"/>
+                             </g>
+                           </g>`
+                        : `${!G.ch2DarkCubeTaken ? `<g class="hotspot" onclick="onCh2ClickShadowKettle()" transform="translate(566, 236) scale(0.72)">${ITEM_SVGS.mirror_cube_dark}</g>` : ''}`}
                 </svg>
             `;
         }
@@ -2142,9 +2233,9 @@
                         <circle cx="50" cy="64" r="5" fill="#16110d"/>
                         <circle cx="80" cy="64" r="5" fill="#16110d"/>
                         <ellipse cx="65" cy="76" rx="7" ry="4.5" fill="#16110d"/>
-                        <path d="M55 86 Q65 92 75 86" fill="none" stroke="#16110d" stroke-width="2.5" stroke-linecap="round"/>
                     </g>
 
+                    <!-- HỘP NHẠC CỔ -->
                     <g class="hotspot" onclick="onCh2ClickMusicBox()">
                         <rect x="120" y="325" width="130" height="74" rx="6" fill="#523747" stroke="#16110d" stroke-width="4"/>
                         ${!G.ch2BoxOpened
@@ -2155,6 +2246,7 @@
                                </g>`}
                     </g>
 
+                    <!-- CÂN TIỂU LY ĐỒNG THAU -->
                     <g class="hotspot" onclick="openZoom('ch2_scale')">
                         <rect x="445" y="388" width="90" height="16" rx="3" fill="#7c6233" stroke="#16110d" stroke-width="2.2"/>
                         <rect x="485" y="315" width="10" height="75" fill="#c99e48" stroke="#16110d" stroke-width="2"/>
@@ -2209,24 +2301,38 @@
             }
         }
 
+        function onCh2ClickCreepyShadow() {
+            SoundNoir.init();
+            SoundNoir.horrorWhisper();
+            G.ch2ShadowTouched++;
+            const vp = document.getElementById('roomViewport');
+            if (vp) {
+                vp.classList.remove('horror-flash');
+                void vp.offsetWidth;
+                vp.classList.add('horror-flash');
+            }
+            openZoom('ch2_shadow');
+        }
+
         function onCh2ClickShadowKettle() {
             if (!G.ch2KettleTea) {
                 if (G.selectedItem === 'tea_leaves') {
                     removeItem('tea_leaves');
                     G.ch2KettleTea = true;
                     SoundNoir.pickup();
-                    setSubtitle('Bạn đã thả lá trà thảo mộc vào ấm!');
+                    setSubtitle('Bạn đã thả lá trà thảo mộc vào ấm đồng!');
                     renderScene();
                 } else {
-                    setSubtitle('Bóng Đen 204 đang đứng chắn góc tường bên cạnh chiếc ấm lạnh ngắt.');
+                    setSubtitle('Chiếc ấm đồng lạnh ngắt đặt ngay bên cạnh thực thể Bóng Đen 204 đang rít lên khe khẽ...');
                 }
                 return;
             }
             if (!G.ch2KettleBoiled) {
                 if (G.selectedItem === 'lighter') {
                     G.ch2KettleBoiled = true;
-                    SoundNoir.solve();
-                    setSubtitle('Hơi trà thảo mộc bốc lên nghi ngút làm Bóng Đen 204 tan biến, để lại Khối Gương Đen!');
+                    SoundNoir.shadowShriek();
+                    setTimeout(() => SoundNoir.solve(), 350);
+                    setSubtitle('Hơi trà thảo mộc sôi sục bốc lên làm Bóng Đen 204 gào thét tan vào hư không, để lại Khối Gương Đen!');
                     renderScene();
                 } else {
                     setSubtitle('Cần nguồn lửa để đun sôi ấm trà thảo mộc!');
@@ -2242,45 +2348,83 @@
 
         /* =========================================================
            12. CHAPTER III — ĐÊM TIỆC GIÁNG SINH 00:00 (23:59)
+           Đầu tư nâng cấp đồ họa & chuỗi câu đố liên hoàn 4 bức tường
            ========================================================= */
         function renderCh3West(el) {
             const lit = G.ch3PowerOn;
             el.innerHTML = `
                 <svg viewBox="0 0 800 500" preserveAspectRatio="xMidYMid meet" class="w-full h-full block">
+                    <defs>
+                        <radialGradient id="festiveGlowWest" cx="55%" cy="48%" r="50%">
+                            <stop offset="0%" stop-color="#e3b448" stop-opacity="${lit ? '0.28' : '0.06'}"/>
+                            <stop offset="100%" stop-color="#e3b448" stop-opacity="0"/>
+                        </radialGradient>
+                    </defs>
                     ${roomShellDefs(lit ? '#5c665c' : '#2d332d', lit ? '#3d453d' : '#1d211d', '#292219', '#63523b', '#3b3022')}
+                    <rect x="85" y="52" width="630" height="323" fill="url(#festiveGlowWest)"/>
                     ${drawTubeLight(140, 22, 130)}
                     ${drawTubeLight(530, 22, 130)}
                     ${drawXmasGarlandSVG(95, 705, 55)}
 
                     <!-- Tất Noel treo tường -->
                     <g class="hotspot" onclick="onCh3ClickStocking()" filter="url(#rlShadow)">
-                        <rect x="138" y="102" width="108" height="16" rx="3" fill="#4f3622" stroke="#16110d" stroke-width="2.5"/>
-                        <circle cx="192" cy="110" r="4" fill="#c99e48" stroke="#16110d" stroke-width="1.5"/>
-                        <path d="M174 114 L218 114 L218 196 Q218 228 182 228 L152 228 Q136 228 136 210 Q136 194 158 194 L174 194 Z"
-                              fill="#8a2424" stroke="#16110d" stroke-width="3.5"/>
-                        <path d="M138 205 Q152 205 154 226" fill="none" stroke="#c99e48" stroke-width="2.5"/>
-                        <rect x="168" y="108" width="56" height="20" rx="4" fill="#e8dcc4" stroke="#16110d" stroke-width="2.5"/>
-                        ${!G.ch3StockingTaken ? `<circle cx="196" cy="104" r="5" fill="#e3b448" stroke="#16110d" stroke-width="1.5"/>` : ''}
+                        <rect x="132" y="76" width="96" height="14" rx="3" fill="#4f3622" stroke="#16110d" stroke-width="2.5"/>
+                        <circle cx="180" cy="83" r="4" fill="#c99e48" stroke="#16110d" stroke-width="1.5"/>
+                        <path d="M164 87 L204 87 L204 156 Q204 184 172 184 L146 184 Q132 184 132 168 Q132 154 152 154 L164 154 Z"
+                              fill="#8a2424" stroke="#16110d" stroke-width="3.2"/>
+                        <path d="M134 164 Q146 164 148 182" fill="none" stroke="#c99e48" stroke-width="2.2"/>
+                        <rect x="158" y="82" width="50" height="17" rx="4" fill="#e8dcc4" stroke="#16110d" stroke-width="2.2"/>
+                        ${!G.ch3StockingTaken ? `<circle cx="184" cy="78" r="4.5" fill="#e3b448" stroke="#16110d" stroke-width="1.5"/>` : ''}
                     </g>
 
-                    <!-- Bệ đỡ & Hộp Quà Secret Santa 2026 -->
+                    <!-- TỦ GỖ & MÁY HÁT ĐĨA THAN CỔ 204 (CÂU ĐỐ ÂM NHẠC MỚI) -->
+                    <g class="hotspot" onclick="openZoom('ch3_gramophone')" filter="url(#rlShadow)">
+                        <!-- Tủ gỗ sồi bên trái -->
+                        <rect x="106" y="278" width="146" height="122" rx="4" fill="#4a311d" stroke="#16110d" stroke-width="3.5"/>
+                        <rect x="116" y="288" width="126" height="44" rx="2" fill="#362213" stroke="#16110d" stroke-width="2"/>
+                        <circle cx="179" cy="310" r="5" fill="#c99e48" stroke="#16110d" stroke-width="1.5"/>
+                        <rect x="116" y="340" width="126" height="48" rx="2" fill="#362213" stroke="#16110d" stroke-width="2"/>
+                        <circle cx="179" cy="364" r="5" fill="#c99e48" stroke="#16110d" stroke-width="1.5"/>
+
+                        <!-- Đế máy hát & Loa kèn đồng -->
+                        <rect x="124" y="246" width="110" height="32" rx="4" fill="#634025" stroke="#16110d" stroke-width="3"/>
+                        <ellipse cx="172" cy="245" rx="42" ry="7" fill="${G.ch3VinylPlaced ? '#181512' : '#c99e48'}" stroke="#16110d" stroke-width="2"/>
+                        <path d="M214 252 L214 218 Q214 202 192 198 L156 178 L156 226 L192 208" fill="#c99e48" stroke="#16110d" stroke-width="2.6" stroke-linejoin="round"/>
+                        <ellipse cx="155" cy="202" rx="10" ry="24" fill="#8f6b24" stroke="#16110d" stroke-width="2.4"/>
+                        <circle cx="222" cy="262" r="4" fill="${G.ch3GramophoneSolved ? '#69c98a' : (lit ? '#e3b448' : '#73685c')}" stroke="#16110d" stroke-width="1.2"/>
+                    </g>
+
+                    <!-- Khung tranh sơn dầu Phòng 204 treo giữa-trái -->
+                    <g filter="url(#rlShadow)" opacity="0.9">
+                        <rect x="256" y="92" width="84" height="106" rx="3" fill="#4f3622" stroke="#16110d" stroke-width="3"/>
+                        <rect x="264" y="100" width="68" height="90" fill="#182624" stroke="#c99e48" stroke-width="1.5"/>
+                        <polygon points="298,112 276,158 320,158" fill="#24593c"/>
+                        <circle cx="298" cy="110" r="5" fill="#e3b448"/>
+                        <text x="298" y="178" text-anchor="middle" fill="#e8dcc4" font-family="Playfair Display, serif" font-size="9" font-weight="900">NOEL 204</text>
+                    </g>
+
+                    <!-- Bệ đỡ chạm khắc & Hộp Quà Trùm Cuối Secret Santa 2026 -->
                     <g filter="url(#rlShadow)">
-                        <polygon points="270,348 630,348 655,392 245,392" fill="#4f3622" stroke="#16110d" stroke-width="3.5"/>
-                        <rect x="255" y="392" width="390" height="26" fill="#362415" stroke="#16110d" stroke-width="3"/>
+                        <polygon points="348,348 672,348 694,394 326,394" fill="#4f3622" stroke="#16110d" stroke-width="3.5"/>
+                        <rect x="336" y="394" width="348" height="28" fill="#362415" stroke="#16110d" stroke-width="3"/>
+                        <rect x="352" y="400" width="316" height="16" fill="none" stroke="#c99e48" stroke-width="1.2" opacity="0.65"/>
                     </g>
 
                     <g class="hotspot" onclick="openZoom('ch3_giftbox')" filter="url(#rlShadow)">
-                        <path d="M450 162 C412 128 386 154 434 166 M450 162 C488 128 514 154 466 166" fill="none" stroke="#c99e48" stroke-width="9" stroke-linecap="round"/>
-                        <path d="M450 162 C412 128 386 154 434 166 M450 162 C488 128 514 154 466 166" fill="none" stroke="#16110d" stroke-width="2.5" stroke-linecap="round"/>
-                        <rect x="330" y="166" width="240" height="182" rx="6" fill="${lit ? '#7d2222' : '#3d1414'}" stroke="#16110d" stroke-width="4"/>
-                        <rect x="322" y="158" width="256" height="26" rx="4" fill="${lit ? '#962929' : '#4a1818'}" stroke="#16110d" stroke-width="3.5"/>
-                        <rect x="435" y="158" width="30" height="190" fill="#c99e48" stroke="#16110d" stroke-width="2"/>
-                        <rect x="330" y="246" width="240" height="26" fill="#c99e48" stroke="#16110d" stroke-width="2"/>
-                        <rect x="378" y="232" width="144" height="54" rx="4" fill="#14110e" stroke="#c99e48" stroke-width="2.5"/>
-                        <text x="436" y="264" text-anchor="middle" fill="${lit ? '#e3b448' : '#73685c'}" font-size="14" font-weight="900">
+                        <!-- Nơ vàng khổng lồ -->
+                        <path d="M510 156 C470 120 442 148 492 162 M510 156 C550 120 578 148 528 162" fill="none" stroke="#c99e48" stroke-width="10" stroke-linecap="round"/>
+                        <path d="M510 156 C470 120 442 148 492 162 M510 156 C550 120 578 148 528 162" fill="none" stroke="#16110d" stroke-width="2.5" stroke-linecap="round"/>
+                        <rect x="385" y="162" width="250" height="186" rx="6" fill="${lit ? '#7d2222' : '#3d1414'}" stroke="#16110d" stroke-width="4"/>
+                        <rect x="377" y="154" width="266" height="26" rx="4" fill="${lit ? '#962929' : '#4a1818'}" stroke="#16110d" stroke-width="3.5"/>
+                        <rect x="495" y="154" width="30" height="194" fill="#c99e48" stroke="#16110d" stroke-width="2"/>
+                        <rect x="385" y="244" width="250" height="26" fill="#c99e48" stroke="#16110d" stroke-width="2"/>
+                        <!-- Bảng khóa điện tử + Khe thẻ từ VIP + Ổ khóa vàng -->
+                        <rect x="424" y="228" width="172" height="58" rx="5" fill="#14110e" stroke="#c99e48" stroke-width="2.5"/>
+                        <rect x="434" y="238" width="14" height="38" rx="2" fill="${G.ch3VipCardSwiped ? '#2b593c' : '#26221e'}" stroke="#c99e48" stroke-width="1.5"/>
+                        <text x="506" y="262" text-anchor="middle" fill="${lit ? '#e3b448' : '#73685c'}" font-size="13" font-weight="900">
                             ${lit ? 'MÃ 4 SỐ' : 'MẤT ĐIỆN'}
                         </text>
-                        <circle cx="504" cy="259" r="9" fill="${G.ch3GiftKeyInserted ? '#69c98a' : '#292421'}" stroke="#c99e48" stroke-width="2"/>
+                        <circle cx="576" cy="257" r="9" fill="${G.ch3GiftKeyInserted ? '#69c98a' : '#292421'}" stroke="#c99e48" stroke-width="2"/>
                     </g>
                 </svg>
             `;
@@ -2299,26 +2443,29 @@
 
                     <!-- Cửa sổ xem pháo hoa đêm -->
                     <g class="hotspot" onclick="triggerCh3Fireworks()" filter="url(#rlShadow)">
-                        <rect x="135" y="110" width="250" height="195" rx="4" fill="#0d1522" stroke="#16110d" stroke-width="4"/>
+                        <rect x="135" y="110" width="250" height="195" rx="4" fill="#09101c" stroke="#16110d" stroke-width="4"/>
                         <rect x="142" y="117" width="236" height="181" fill="none" stroke="#235952" stroke-width="6"/>
-                        <circle cx="332" cy="148" r="16" fill="#e8dcc4" opacity="0.75"/>
+                        <!-- Đồi tuyết & cây thông đêm bên ngoài -->
+                        <path d="M145 275 Q210 250 265 270 Q320 248 375 272 L375 295 L145 295 Z" fill="#cbd5e1" opacity="0.28"/>
+                        <circle cx="332" cy="148" r="16" fill="#e8dcc4" opacity="0.8"/>
                         <line x1="260" y1="110" x2="260" y2="305" stroke="#16110d" stroke-width="5"/>
                         <line x1="135" y1="208" x2="385" y2="208" stroke="#16110d" stroke-width="5"/>
                         ${activeFw
                             ? `<g>
-                                 <circle cx="260" cy="192" r="62" fill="none" stroke="${activeFw}" stroke-width="5" stroke-dasharray="8 8"/>
-                                 <circle cx="260" cy="192" r="38" fill="none" stroke="${activeFw}" stroke-width="4" stroke-dasharray="5 7"/>
-                                 <circle cx="260" cy="192" r="14" fill="${activeFw}" stroke="#16110d" stroke-width="2"/>
-                                 <rect x="190" y="264" width="140" height="24" rx="4" fill="#14110e" stroke="${activeFw}" stroke-width="2"/>
+                                 <circle cx="260" cy="192" r="66" fill="none" stroke="${activeFw}" stroke-width="4.5" stroke-dasharray="6 9"/>
+                                 <circle cx="260" cy="192" r="42" fill="none" stroke="${activeFw}" stroke-width="5" stroke-dasharray="10 7"/>
+                                 <circle cx="260" cy="192" r="16" fill="${activeFw}" stroke="#efe3c8" stroke-width="2"/>
+                                 <rect x="186" y="264" width="148" height="24" rx="4" fill="#14110e" stroke="${activeFw}" stroke-width="2"/>
                                  <text x="260" y="280" text-anchor="middle" fill="#efe3c8" font-size="11" font-weight="900">${G.ch3FireworkFrame + 1}. ${fwNames[G.ch3FireworkFrame]}</text>
                                </g>`
-                            : `<rect x="172" y="262" width="176" height="26" rx="4" fill="rgba(20,17,14,0.85)" stroke="#c99e48" stroke-width="1.5"/>
+                            : `<rect x="172" y="262" width="176" height="26" rx="4" fill="rgba(20,17,14,0.88)" stroke="#c99e48" stroke-width="1.5"/>
                                <text x="260" y="279" text-anchor="middle" fill="#e8dcc4" font-size="11" font-weight="900">CHẠM XEM PHÁO HOA ĐÊM</text>`}
                     </g>
 
                     <!-- Hộp khóa 4 màu -->
                     <g class="hotspot" onclick="openZoom('ch3_colorbox')" filter="url(#rlShadow)">
                         <rect x="445" y="138" width="215" height="235" rx="4" fill="#3a332c" stroke="#16110d" stroke-width="4"/>
+                        <rect x="455" y="146" width="195" height="219" fill="none" stroke="#6e583f" stroke-width="1.5"/>
                         <rect x="462" y="154" width="181" height="118" rx="3" fill="#241e18" stroke="#c99e48" stroke-width="2.5"/>
                         <circle cx="496" cy="190" r="11" fill="#4a829c" stroke="#16110d" stroke-width="2"/>
                         <circle cx="532" cy="190" r="11" fill="#9e2424" stroke="#16110d" stroke-width="2"/>
@@ -2335,6 +2482,7 @@
 
         function renderCh3East(el) {
             const lit = G.ch3PowerOn;
+            const midnightReady = lit && G.ch3TreeLit;
             el.innerHTML = `
                 <svg viewBox="0 0 800 500" preserveAspectRatio="xMidYMid meet" class="w-full h-full block">
                     ${roomShellDefs(lit ? '#596359' : '#2b302b', lit ? '#394038' : '#1b1f1b', '#292219', '#63523b', '#3b3022')}
@@ -2343,6 +2491,7 @@
 
                     <!-- Tủ cầu dao điện -->
                     <g class="hotspot" onclick="openZoom('ch3_breaker')" filter="url(#rlShadow)">
+                        <line x1="207" y1="52" x2="207" y2="135" stroke="#26221e" stroke-width="6"/>
                         <rect x="132" y="135" width="150" height="205" rx="4" fill="#3b3f42" stroke="#16110d" stroke-width="3.5"/>
                         <rect x="146" y="150" width="122" height="175" rx="2" fill="#2a2d30" stroke="#16110d" stroke-width="2"/>
                         <polygon points="212,172 194,206 208,206 200,236 224,200 210,200" fill="${lit ? '#e3b448' : '#6e6352'}" stroke="#16110d" stroke-width="2"/>
@@ -2352,36 +2501,46 @@
                         </text>
                     </g>
 
-                    <!-- Biển Phòng 204 & Cửa 23:59 -->
+                    <!-- Biển Phòng 204 & Cửa 23:59 -> 00:00 -->
                     <g filter="url(#rlShadow)">
                         <rect x="315" y="64" width="170" height="36" rx="6" fill="#24537d" stroke="#16110d" stroke-width="2.8"/>
                         <rect x="319" y="68" width="162" height="28" rx="4" fill="none" stroke="#e8dcc4" stroke-width="1.2"/>
                         <text x="400" y="88" text-anchor="middle" fill="#efe3c8" font-family="Playfair Display, serif" font-size="17" font-weight="900">Phòng 204</text>
                     </g>
 
-                    <g filter="url(#rlShadow)" opacity="0.92">
+                    <g filter="url(#rlShadow)" opacity="0.95">
                         <rect x="315" y="114" width="170" height="260" rx="4" fill="#235952" stroke="#16110d" stroke-width="4"/>
                         <rect x="332" y="132" width="136" height="88" rx="3" fill="#142926" stroke="#16110d" stroke-width="2.5"/>
                         ${drawWreathSVG(400, 176, 24)}
-                        <rect x="362" y="242" width="76" height="28" rx="4" fill="#14110e" stroke="#c99e48" stroke-width="2"/>
-                        <text x="400" y="261" text-anchor="middle" fill="#e3b448" font-family="monospace" font-size="14" font-weight="900">23:59</text>
+                        <rect x="358" y="242" width="84" height="30" rx="4" fill="#14110e" stroke="${midnightReady ? '#69c98a' : '#c99e48'}" stroke-width="2.2"/>
+                        <text x="400" y="262" text-anchor="middle" fill="${midnightReady ? '#69c98a' : '#e3b448'}" font-family="monospace" font-size="15" font-weight="900">
+                            ${midnightReady ? '00:00' : '23:59'}
+                        </text>
                     </g>
 
-                    <!-- Cây Thông Noel 204 -->
+                    <!-- Cây Thông Noel 204 (Treo 3 quả đỏ, 1 quả vàng, 4 quả xanh dương!) -->
                     <g class="hotspot" onclick="onCh3ClickTree()" filter="url(#rlShadow)">
-                        ${G.ch3TreeLit ? `<circle cx="585" cy="215" r="115" fill="rgba(227,180,72,0.16)"/>` : ''}
+                        ${G.ch3TreeLit ? `<circle cx="585" cy="215" r="122" fill="rgba(227,180,72,0.2)"/>` : ''}
                         <polygon points="585,105 510,200 660,200" fill="${G.ch3TreeLit ? '#24593c' : '#183626'}" stroke="#16110d" stroke-width="3"/>
                         <polygon points="585,155 495,265 675,265" fill="${G.ch3TreeLit ? '#2b6646' : '#1d402d'}" stroke="#16110d" stroke-width="3"/>
                         <polygon points="585,212 482,332 688,332" fill="${G.ch3TreeLit ? '#31734f' : '#214732'}" stroke="#16110d" stroke-width="3"/>
+                        <!-- Dây kim tuyến vàng -->
+                        <path d="M535 172 Q585 190 635 172 M518 232 Q585 256 652 232 M502 296 Q585 322 668 296"
+                              fill="none" stroke="${G.ch3TreeLit ? '#e3b448' : '#6e583f'}" stroke-width="2.5" stroke-dasharray="5 4"/>
                         <rect x="567" y="332" width="36" height="44" fill="#3d2614" stroke="#16110d" stroke-width="2.5"/>
                         ${G.ch3TreeLit
                             ? `<g transform="translate(553, 72)">${ITEM_SVGS.tree_star}</g>
-                               <circle cx="555" cy="180" r="7" fill="#9e2424" stroke="#16110d" stroke-width="1.5"/>
-                               <circle cx="615" cy="185" r="7" fill="#e3b448" stroke="#16110d" stroke-width="1.5"/>
-                               <circle cx="540" cy="245" r="7" fill="#4a829c" stroke="#16110d" stroke-width="1.5"/>
-                               <circle cx="630" cy="248" r="7" fill="#9e2424" stroke="#16110d" stroke-width="1.5"/>
-                               <circle cx="525" cy="308" r="7" fill="#e3b448" stroke="#16110d" stroke-width="1.5"/>
-                               <circle cx="642" cy="310" r="7" fill="#4a829c" stroke="#16110d" stroke-width="1.5"/>`
+                               <!-- Đúng 3 quả đỏ (🔴) -->
+                               <circle cx="562" cy="162" r="7.5" fill="#b54343" stroke="#16110d" stroke-width="1.6"/>
+                               <circle cx="534" cy="242" r="7.5" fill="#b54343" stroke="#16110d" stroke-width="1.6"/>
+                               <circle cx="634" cy="296" r="7.5" fill="#b54343" stroke="#16110d" stroke-width="1.6"/>
+                               <!-- Đúng 1 quả vàng (🟡) -->
+                               <circle cx="586" cy="212" r="8.5" fill="#e3b448" stroke="#16110d" stroke-width="1.6"/>
+                               <!-- Đúng 4 quả xanh dương (🔵) -->
+                               <circle cx="612" cy="174" r="7" fill="#4a829c" stroke="#16110d" stroke-width="1.6"/>
+                               <circle cx="628" cy="246" r="7" fill="#4a829c" stroke="#16110d" stroke-width="1.6"/>
+                               <circle cx="524" cy="306" r="7" fill="#4a829c" stroke="#16110d" stroke-width="1.6"/>
+                               <circle cx="584" cy="312" r="7" fill="#4a829c" stroke="#16110d" stroke-width="1.6"/>`
                             : `<circle cx="585" cy="96" r="12" fill="none" stroke="#c99e48" stroke-width="2.2" stroke-dasharray="4 3"/>`}
                     </g>
                 </svg>
@@ -2570,15 +2729,15 @@
                     removeItem('tree_star');
                     G.ch3TreeLit = true;
                     SoundNoir.solve();
-                    addNote('Ánh Sáng Cây Thông 204', 'Mật mã Hộp Quà 4 số = Kết quả 4 phép tính hiện lên dưới 4 đĩa tiệc từ trái sang phải!');
-                    setSubtitle('Cây Thông Noel 204 bừng sáng rực rỡ! Ánh đèn vàng soi rõ ký tự ẩn dưới 4 đĩa tiệc ở Tường Nam.');
+                    addNote('Ánh Sáng Cây Thông 204', 'Đèn cây thông soi rõ 4 phép tính dưới 4 đĩa tiệc; trên tán cây treo: 🔴 3 quả đỏ  |  🟡 1 quả vàng  |  🔵 4 quả xanh');
+                    setSubtitle('Cây Thông Noel 204 bừng sáng rực rỡ! Các quả châu 🔴 🟡 🔵 phát sáng và ánh đèn rọi rõ 4 đĩa tiệc ở Tường Nam.');
                     renderScene();
                 } else {
                     SoundNoir.error();
                     setSubtitle('Cây thông Noel 204 đang thiếu Ngôi Sao Vàng trên đỉnh.');
                 }
             } else {
-                setSubtitle('Cây thông tỏa sáng lấp lánh!');
+                setSubtitle('Cây thông tỏa sáng lấp lánh: 🔴 3 quả đỏ, 🟡 1 quả vàng, 🔵 4 quả xanh dương!');
             }
         }
 
@@ -3077,6 +3236,61 @@
                         ${G.zoomFeedback ? `<div class="mt-2.5 text-xs font-bold text-[#f2dfb6] bg-black/55 border border-[#c99e48]/55 rounded px-3 py-1.5 text-center max-w-xs">${G.zoomFeedback}</div>` : ''}
                     </div>
                 `;
+            } else if (zId === 'ch2_shadow') {
+                label.textContent = 'Cận cảnh • Thực Thể Bóng Đen 204';
+                addNote('Bóng Đen 204 (Gương Bắc)', 'Thực thể bóng tối sợ hơi nóng tinh khiết của trà thảo mộc đun sôi.');
+                el.innerHTML = `
+                    <div class="zoom-backdrop">
+                        <div class="w-full max-w-[305px] bg-[#0d0a12] border-4 border-[#16110d] rounded-xl p-4 text-center shadow-[0_0_40px_rgba(0,0,0,0.95)] relative overflow-hidden">
+                            <div class="text-[10px] font-serif-noir tracking-[0.22em] text-[#8f7da8] mb-2">
+                                "${G.ch2KettleBoiled ? 'BÓNG TỐI ĐÃ TAN BIẾN...' : '204... KHÔNG THỂ THOÁT...'}"
+                            </div>
+
+                            ${!G.ch2KettleBoiled
+                                ? `<button type="button" onclick="SoundNoir.horrorWhisper(); setSubtitle('Thực thể Bóng Đen rít lên lạnh sống lưng... hơi nóng từ ấm trà bên dưới làm nó lùi lại!'); renderScene();"
+                                     class="mx-auto block cursor-pointer active:scale-95 transition">
+                                     <svg viewBox="0 0 180 180" class="w-36 h-36 mx-auto shadow-corrupted">
+                                         <path d="M46 172 Q34 120 52 76 Q38 35 66 12 Q90 -4 114 12 Q142 35 128 76 Q146 120 134 172 Z"
+                                               fill="#050408" stroke="#3b2d52" stroke-width="3"/>
+                                         <path d="M56 135 L30 105 L56 96 M124 135 L150 105 L124 96 M72 48 L52 24 M108 48 L128 24"
+                                               fill="none" stroke="#050408" stroke-width="6" stroke-linecap="round"/>
+                                         <path d="M74 74 L90 82 L106 74 M72 92 L90 100 L108 92 M76 110 L90 116 L104 110"
+                                               fill="none" stroke="#7c689c" stroke-width="2" opacity="0.6"/>
+                                         <g class="shadow-eye-blink">
+                                             <ellipse cx="76" cy="36" rx="7" ry="9" fill="#ffffff"/>
+                                             <ellipse cx="104" cy="36" rx="7" ry="9" fill="#ffffff"/>
+                                             <circle cx="76" cy="36" r="2.2" fill="#050408"/>
+                                             <circle cx="104" cy="36" r="2.2" fill="#050408"/>
+                                         </g>
+                                         <path d="M74 56 L82 51 L90 57 L98 51 L106 56 L98 63 L90 59 L82 63 Z" fill="#991b1b"/>
+                                     </svg>
+                                   </button>`
+                                : `<div class="py-4">
+                                     <div class="text-xs font-black text-[#c4b5fd] mb-2">Bóng Đen 204 đã tan thành tro bụi!</div>
+                                     ${!G.ch2DarkCubeTaken
+                                         ? `<button type="button" onclick="G.ch2DarkCubeTaken=true; addItem('mirror_cube_dark'); renderScene();"
+                                              class="tactile-key w-full py-2.5 rounded bg-[#2e2947] border border-[#c4b5fd] text-[#e2d6f3] font-black text-xs cursor-pointer">
+                                              Lấy Khối Gương Đen
+                                            </button>`
+                                         : `<div class="text-xs text-[#9c8c74]">Góc tường đã trống.</div>`}
+                                   </div>`}
+
+                            ${!G.ch2KettleBoiled
+                                ? `<div class="mt-2 pt-2.5 border-t border-[#2d223d] flex items-center justify-between gap-2 bg-[#16111f] rounded-lg p-2">
+                                     <span class="text-[11px] font-bold text-[#cbbba0]">Ấm trà đồng:</span>
+                                     ${!G.ch2KettleTea
+                                         ? `<button type="button" onclick="onCh2ClickShadowKettle()" class="tactile-key px-3 py-1.5 rounded bg-[#2e2947] border border-[#c99e48] text-[11px] font-extrabold text-[#f2dfb6] cursor-pointer">
+                                              🍃 Thả Trà thảo mộc
+                                            </button>`
+                                         : `<button type="button" onclick="onCh2ClickShadowKettle()" class="tactile-key px-3 py-1.5 rounded bg-[#8a2424] border border-[#e3b448] text-[11px] font-extrabold text-[#efe3c8] cursor-pointer">
+                                              🕯️ Đun sôi ấm trà
+                                            </button>`}
+                                   </div>`
+                                : ''}
+                        </div>
+                        ${G.zoomFeedback ? `<div class="mt-2.5 text-xs font-bold text-[#f2dfb6] bg-black/55 border border-[#c99e48]/55 rounded px-3 py-1.5 text-center max-w-xs">${G.zoomFeedback}</div>` : ''}
+                    </div>
+                `;
             } else if (zId === 'ch2_goldy') {
                 label.textContent = 'Cận cảnh • Bóng Phản Chiếu Goldy';
                 addNote('Dấu Chân La Bàn Gương', '4 dấu chân quanh bóng phản chiếu Goldy chỉ thứ tự: ◀ (Tây) → ▲ (Bắc) → ▶ (Đông) → ▼ (Nam)');
@@ -3166,9 +3380,9 @@
                             </div>
                             ${G.ch3ColorUnlocked
                                 ? `${!G.ch3KnifeTaken
-                                     ? `<button type="button" onclick="G.ch3KnifeTaken=true; addItem('cake_knife'); renderScene();"
+                                     ? `<button type="button" onclick="G.ch3KnifeTaken=true; addItem('cake_knife'); addItem('vinyl_record'); renderScene();"
                                           class="tactile-key w-full py-3 rounded bg-[#c99e48] text-[#14100c] font-black text-xs cursor-pointer flex items-center justify-center gap-2">
-                                          <span class="w-6 h-6 inline-block inline-item-icon">${ITEM_SVGS.cake_knife}</span><span>Lấy Dao cắt bánh bạc</span>
+                                          <span class="w-6 h-6 inline-block inline-item-icon">${ITEM_SVGS.cake_knife}</span><span>Lấy Dao bạc &amp; Đĩa than 204</span>
                                         </button>`
                                      : `<div class="text-xs text-[#cbbba0] py-3">Tủ khóa màu đã trống.</div>`}`
                                 : `<div class="grid grid-cols-2 gap-2">
@@ -3177,6 +3391,48 @@
                                              class="tactile-key py-3 rounded-lg border-2 ${b.bg} font-black text-xs text-[#efe3c8] cursor-pointer">${b.label}</button>
                                      `).join('')}
                                    </div>`}
+                        </div>
+                        ${G.zoomFeedback ? `<div class="mt-2.5 text-xs font-bold text-[#f2dfb6] bg-black/55 border border-[#c99e48]/55 rounded px-3 py-1.5 text-center max-w-xs">${G.zoomFeedback}</div>` : ''}
+                    </div>
+                `;
+            } else if (zId === 'ch3_gramophone') {
+                label.textContent = 'Cận cảnh • Máy Hát Đĩa Than Cổ 204';
+                const orbColors = [
+                    { icon: '🔴', bg: 'bg-[#8f3128] border-[#fca5a5]' },
+                    { icon: '🟡', bg: 'bg-[#b08328] border-[#fef08a]' },
+                    { icon: '🔵', bg: 'bg-[#2b588c] border-[#7dd3fc]' }
+                ];
+                el.innerHTML = `
+                    <div class="zoom-backdrop">
+                        <div class="w-full max-w-[300px] bg-gradient-to-b from-[#543720] to-[#2e1d10] border-4 border-[#16110d] rounded-xl p-4 text-center shadow-2xl">
+                            <div class="text-xs font-extrabold text-[#e3b448] mb-2">Máy Hát Đĩa Than Giáng Sinh 204</div>
+                            ${!G.ch3PowerOn
+                                ? `<div class="text-xs font-bold text-[#f2b8b5] py-5 bg-black/35 rounded">Mô-tơ máy hát chưa có điện! Hãy khôi phục điện 220V ở Tường Đông trước.</div>`
+                                : !G.ch3VinylPlaced
+                                    ? `<button type="button" onclick="placeCh3Vinyl()" class="tactile-key w-full py-3 rounded bg-[#24180e] border border-[#c99e48] text-xs font-extrabold text-[#f2dfb6] cursor-pointer">
+                                         💿 Đặt Đĩa than Giáng sinh lên mâm xoay
+                                       </button>`
+                                    : G.ch3GramophoneSolved
+                                        ? `<div class="py-2">
+                                             <div class="text-xs font-black text-[#69c98a] mb-2.5">🎵 GIAI ĐIỆU NOEL VANG LÊN — HỘC BÍ MẬT MỞ!</div>
+                                             ${!G.ch3GramophoneKeyTaken
+                                                 ? `<button type="button" onclick="G.ch3GramophoneKeyTaken=true; addItem('santa_gold_key'); renderScene();"
+                                                      class="tactile-key w-full py-2.5 rounded bg-[#e3b448] text-[#14100c] font-black text-xs cursor-pointer flex items-center justify-center gap-2">
+                                                      <span class="w-6 h-6 inline-block inline-item-icon">${ITEM_SVGS.santa_gold_key}</span><span>Lấy Chìa khóa vàng Santa</span>
+                                                    </button>`
+                                                 : `<div class="text-xs text-[#cbbba0]">Hộc máy hát đã trống.</div>`}
+                                           </div>`
+                                        : `<div class="text-[11px] text-[#cbbba0] mb-2">Chỉnh 3 bộ đếm tần số theo số lượng quả châu trên Cây Thông:</div>
+                                           <div class="grid grid-cols-3 gap-2 mb-3">
+                                             ${orbColors.map((ob, idx) => `
+                                                 <button type="button" onclick="G.ch3GramophoneDials[${idx}]=(G.ch3GramophoneDials[${idx}]+1)%6; SoundNoir.dialTick(); renderScene();"
+                                                     class="tactile-key py-2.5 rounded-lg border-2 ${ob.bg} flex flex-col items-center cursor-pointer">
+                                                     <span class="text-base">${ob.icon}</span>
+                                                     <span class="text-base font-black text-[#efe3c8] mt-1">${G.ch3GramophoneDials[idx]}</span>
+                                                 </button>
+                                             `).join('')}
+                                           </div>
+                                           <button type="button" onclick="checkCh3Gramophone()" class="tactile-key w-full py-2 rounded bg-[#c99e48] text-[#14100c] font-black text-xs cursor-pointer">Hạ kim phát đĩa nhạc</button>`}
                         </div>
                         ${G.zoomFeedback ? `<div class="mt-2.5 text-xs font-bold text-[#f2dfb6] bg-black/55 border border-[#c99e48]/55 rounded px-3 py-1.5 text-center max-w-xs">${G.zoomFeedback}</div>` : ''}
                     </div>
@@ -3270,9 +3526,9 @@
                         <div class="w-full max-w-[295px] bg-[#3b2615] border-4 border-[#16110d] rounded-xl p-4 text-center shadow-2xl">
                             ${G.ch3DrawerUnlocked
                                 ? `${!G.ch3DrawerTaken
-                                     ? `<button type="button" onclick="G.ch3DrawerTaken=true; addItem('santa_gold_key'); renderScene();"
+                                     ? `<button type="button" onclick="G.ch3DrawerTaken=true; addItem('vip_card'); renderScene();"
                                           class="tactile-key w-full py-2.5 rounded bg-[#e3b448] text-[#14100c] font-black text-xs cursor-pointer flex items-center justify-center gap-2">
-                                          <span class="w-6 h-6 inline-block inline-item-icon">${ITEM_SVGS.santa_gold_key}</span><span>Lấy Chìa khóa vàng Santa</span>
+                                          <span class="w-6 h-6 inline-block inline-item-icon">${ITEM_SVGS.vip_card}</span><span>Lấy Thẻ từ VIP 204</span>
                                         </button>`
                                      : `<div class="text-xs text-[#cbbba0]">Ngăn kéo bàn tiệc đã trống.</div>`}`
                                 : `<div class="grid grid-cols-4 gap-2 mb-3">
@@ -3293,11 +3549,17 @@
                 label.textContent = 'Cận cảnh • Hộp Quà Secret Santa 2026';
                 el.innerHTML = `
                     <div class="zoom-backdrop">
-                        <div class="w-full max-w-[295px] bg-[#361111] border-4 border-[#16110d] rounded-xl p-4 text-center shadow-2xl">
-                            <button type="button" onclick="insertCh3GiftKey()"
-                                class="tactile-key w-full py-2 mb-2.5 rounded border ${G.ch3GiftKeyInserted ? 'bg-[#2b593c] border-[#69c98a] text-[#dcfce7]' : 'bg-[#21110e] border-[#c99e48] text-[#f2dfb6]'} text-xs font-extrabold cursor-pointer">
-                                ${G.ch3GiftKeyInserted ? '🔑 Ổ khóa vàng: ĐÃ MỞ CHỐT' : '🔒 Cắm Chìa khóa vàng vào ổ khóa bên cạnh'}
-                            </button>
+                        <div class="w-full max-w-[300px] bg-[#361111] border-4 border-[#16110d] rounded-xl p-4 text-center shadow-2xl">
+                            <div class="grid grid-cols-2 gap-1.5 mb-2.5">
+                                <button type="button" onclick="swipeCh3VipCard()"
+                                    class="tactile-key py-2 px-1.5 rounded border ${G.ch3VipCardSwiped ? 'bg-[#2b593c] border-[#69c98a] text-[#dcfce7]' : 'bg-[#21110e] border-[#c99e48] text-[#f2dfb6]'} text-[11px] font-extrabold cursor-pointer">
+                                    ${G.ch3VipCardSwiped ? '💳 Thẻ VIP: HỢP LỆ' : '💳 Quẹt Thẻ VIP 204'}
+                                </button>
+                                <button type="button" onclick="insertCh3GiftKey()"
+                                    class="tactile-key py-2 px-1.5 rounded border ${G.ch3GiftKeyInserted ? 'bg-[#2b593c] border-[#69c98a] text-[#dcfce7]' : 'bg-[#21110e] border-[#c99e48] text-[#f2dfb6]'} text-[11px] font-extrabold cursor-pointer">
+                                    ${G.ch3GiftKeyInserted ? '🔑 Chìa Vàng: ĐÃ MỞ' : '🔒 Cắm Chìa Vàng'}
+                                </button>
+                            </div>
                             ${!G.ch3PowerOn
                                 ? `<div class="text-xs font-bold text-[#f2b8b5] py-4 bg-black/35 rounded">Bàn phím điện tử đang mất điện! Hãy khôi phục điện 220V ở Tường Đông trước.</div>`
                                 : `<div class="bg-[#120b0b] border-2 border-[#c99e48] rounded py-2 mb-3 font-mono text-xl font-black text-[#e3b448] tracking-[0.35em]">
@@ -3763,7 +4025,7 @@
             if (ok && !G.ch3PowerOn) {
                 G.ch3PowerOn = true;
                 SoundNoir.solve();
-                setSubtitle('Điện tiệc Phòng 204 đã bật sáng 220V! Hệ thống đèn và bàn phím hộp quà đã hoạt động.');
+                setSubtitle('Điện tiệc Phòng 204 đã bật sáng 220V! Hệ thống đèn, máy hát và bàn phím hộp quà đã hoạt động.');
             }
             renderScene();
         }
@@ -3778,6 +4040,51 @@
             } else {
                 SoundNoir.error();
                 setSubtitle('Sai số lượng họa tiết thêu trên khăn quàng của Goldy Santa!');
+            }
+        }
+
+        function placeCh3Vinyl() {
+            if (G.selectedItem === 'vinyl_record') {
+                removeItem('vinyl_record');
+                G.ch3VinylPlaced = true;
+                SoundNoir.pickup();
+                setSubtitle('Đã đặt Đĩa than Giáng sinh lên mâm xoay! Giờ hãy chỉnh 3 bộ đếm tần số màu quả châu.');
+                renderScene();
+            } else {
+                SoundNoir.error();
+                setSubtitle('Cần Đĩa than Giáng sinh để đặt lên máy hát!');
+            }
+        }
+
+        function checkCh3Gramophone() {
+            const d = G.ch3GramophoneDials;
+            if (d[0] === 3 && d[1] === 1 && d[2] === 4) {
+                G.ch3GramophoneSolved = true;
+                SoundNoir.solve();
+                setSubtitle('Giai điệu Jingle Bells vang lên từ loa kèn đồng — hộc bí mật bên hông máy hát bật mở!');
+                renderScene();
+            } else {
+                SoundNoir.error();
+                setSubtitle('Đĩa nhạc bị rè! Sai số lượng 3 màu quả châu trên Cây Thông Noel.');
+            }
+        }
+
+        function swipeCh3VipCard() {
+            if (G.ch3VipCardSwiped) return;
+            if (!G.ch3PowerOn) {
+                SoundNoir.error();
+                setSubtitle('Đầu đọc thẻ từ đang mất điện!');
+                return;
+            }
+            if (G.selectedItem === 'vip_card') {
+                removeItem('vip_card');
+                G.ch3VipCardSwiped = true;
+                SoundNoir.solve();
+                setSubtitle('Bíp! Đầu đọc thẻ từ VIP 204 đã sáng đèn xanh!');
+                renderScene();
+            } else {
+                SoundNoir.error();
+                setSubtitle('Cần Thẻ từ VIP 204 để quẹt qua khe đọc!');
             }
         }
 
@@ -3799,9 +4106,9 @@
             SoundNoir.click();
             if (k === 'C') G.ch3GiftInput = '';
             else if (k === 'OK') {
-                if (!G.ch3GiftKeyInserted) {
+                if (!G.ch3VipCardSwiped || !G.ch3GiftKeyInserted) {
                     SoundNoir.error();
-                    setSubtitle('Phải cắm Chìa khóa vàng mở ổ khóa cơ trước khi nhập mã!');
+                    setSubtitle('Phải quẹt Thẻ từ VIP 204 và cắm Chìa khóa vàng mở chốt cơ trước khi nhập mã!');
                 } else if (G.ch3GiftInput === '2026') {
                     completeChapter();
                     return;
