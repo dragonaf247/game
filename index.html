@@ -10,8 +10,8 @@
     <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@500;600;700;800;900&family=Playfair+Display:ital,wght@0,700;0,900;1,700&display=swap" rel="stylesheet">
     <style>
         /* =========================================================
-           CUBE ESCAPE: PHÒNG 204 — RUSTY LAKE × GIÁNG SINH 24/12
-           Hỗ trợ tự động nạp đồ họa rời từ thư mục assets/ (.png/.webp)
+           CUBE ESCAPE: PHÒNG 204 — FULL-SCREEN LANDSCAPE (1 FILE)
+           Phong cách Rusty Lake × Giáng Sinh 24/12 • Mobile + PC
            ========================================================= */
         :root {
             --rl-bg: #0e0c0a;
@@ -49,10 +49,10 @@
         }
 
         .safe-screen-pad {
-            padding-top: max(0.45rem, env(safe-area-inset-top));
-            padding-bottom: max(0.45rem, env(safe-area-inset-bottom));
-            padding-left: max(0.5rem, env(safe-area-inset-left));
-            padding-right: max(0.5rem, env(safe-area-inset-right));
+            padding-top: max(0.4rem, env(safe-area-inset-top));
+            padding-bottom: max(0.4rem, env(safe-area-inset-bottom));
+            padding-left: max(0.45rem, env(safe-area-inset-left));
+            padding-right: max(0.45rem, env(safe-area-inset-right));
         }
 
         .door-frame-left,
@@ -77,6 +77,7 @@
             background: radial-gradient(circle at center, transparent 56%, rgba(6, 5, 4, 0.72) 100%);
         }
 
+        /* Khung cảnh phòng chính 8:5 co giãn chuẩn cả điện thoại lẫn máy tính */
         .room-viewport {
             position: relative;
             width: 100%;
@@ -213,18 +214,23 @@
             opacity: 0.42;
         }
 
+        /* Nhắc xoay ngang khi cầm dọc điện thoại */
+        #portraitNotice {
+            display: none;
+        }
+        @media (orientation: portrait) and (max-width: 768px) {
+            body:not(.allow-portrait) #portraitNotice {
+                display: flex;
+            }
+        }
+
         .inv-slot svg,
-        .inv-slot img,
         #inspectArt svg,
-        #inspectArt img,
         .cover-cube svg,
-        .cover-cube img,
-        .inline-item-icon svg,
-        .inline-item-icon img {
+        .inline-item-icon svg {
             width: 100%;
             height: 100%;
             display: block;
-            object-fit: contain;
         }
 
         .zoom-backdrop {
@@ -235,7 +241,7 @@
             flex-direction: column;
             align-items: center;
             justify-content: center;
-            padding: 2.5rem 0.75rem 1.25rem;
+            padding: 3.1rem 0.85rem 2.4rem;
         }
 
         .tactile-key {
@@ -315,146 +321,188 @@
     <div class="door-frame-left"></div>
     <div class="door-frame-right"></div>
 
-    <!-- Thông báo Toast -->
+    <!-- Thông báo Toast (tuyệt đối không dùng alert) -->
     <div id="toastBanner" class="px-4 py-1.5 rounded-full bg-[#211a13] border border-[#c99e48] text-[#f2dfb6] text-xs font-bold shadow-2xl whitespace-nowrap">
         Thông báo
     </div>
 
     <!-- =============================================================
-         MÀN HÌNH 1: BÌA MỞ ĐẦU & CHỌN CHAPTER (3 CHAPTERS)
+         MÀN NHẮC XOAY NGANG KHI CẦM DỌC ĐIỆN THOẠI
+         ============================================================= -->
+    <div id="portraitNotice" class="fixed inset-0 z-[110] bg-[#0c0a08]/95 backdrop-blur-md flex-col items-center justify-center p-6 text-center">
+        <div class="w-full max-w-xs bg-[#17130f] border-2 border-[#c99e48] rounded-2xl p-5 shadow-2xl">
+            <div class="text-4xl mb-2 animate-bounce">📱🔄</div>
+            <h2 class="font-serif-noir text-xl font-black text-[#f2dfb6] mb-1.5">Xoay Ngang Màn Hình</h2>
+            <p class="text-xs text-[#cbbba0] leading-relaxed mb-4">
+                Game được thiết kế <strong class="text-[#e3b448]">Toàn Màn Hình Ngang</strong> để quan sát trọn vẹn 4 bức tường Phòng 204 rõ nét nhất.
+            </p>
+            <button type="button" onclick="enterLandscapeFullscreen()"
+                class="w-full py-2.5 px-4 rounded-lg bg-gradient-to-r from-[#c99e48] to-[#a67c2e] text-[#14100c] font-black text-xs mb-2 cursor-pointer">
+                ⛶ Bật Toàn Màn Hình &amp; Xoay Ngang
+            </button>
+            <button type="button" onclick="document.body.classList.add('allow-portrait')"
+                class="w-full py-2 px-3 rounded-lg bg-white/5 border border-white/15 text-[11px] text-[#9c8c74] font-bold cursor-pointer">
+                Tiếp tục ở khung hiện tại
+            </button>
+        </div>
+    </div>
+
+    <!-- =============================================================
+         MÀN HÌNH 1: BÌA MỞ ĐẦU & CHỌN CHAPTER (TỐI ƯU MÀN HÌNH NGANG)
          ============================================================= -->
     <div id="titleScreen" class="fixed inset-0 z-30 flex items-center justify-center safe-screen-pad bg-[radial-gradient(circle_at_50%_26%,#262119_0%,#0b0907_82%)] overflow-y-auto">
-        <div class="w-full max-w-md my-auto bg-[#17130f]/95 border-2 border-[#8c6c34] rounded-xl p-4 sm:p-6 text-center shadow-[0_24px_70px_rgba(0,0,0,0.96)] relative overflow-hidden">
-            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#235952]/55 border border-[#62a89e]/60 text-[#d5ede9] text-[10px] sm:text-xs font-extrabold tracking-widest uppercase mb-2.5">
-                <span>🌲</span><span>RUSTY LAKE × GIÁNG SINH 204</span><span>🕯️</span>
-            </div>
-
-            <h1 class="font-serif-noir text-3xl sm:text-4xl font-black tracking-wide text-[#efe3c8] leading-tight">
-                CUBE ESCAPE
-            </h1>
-            <div class="text-sm sm:text-base font-extrabold tracking-[0.18em] text-[#c99e48] uppercase mt-1 mb-2.5">
-                PHÒNG 204 • ĐÊM NOEL BÍ ẨN
-            </div>
-
-            <!-- 3 Khối Lập Phương -->
-            <div class="flex items-center justify-center gap-3 my-3">
-                <div class="w-12 h-12 cube-float cover-cube" id="coverCube1"></div>
-                <div class="w-12 h-12 cube-float cover-cube" id="coverCube2" style="animation-delay: 0.4s;"></div>
-                <div class="w-12 h-12 cube-float cover-cube" id="coverCube3" style="animation-delay: 0.8s;"></div>
-            </div>
-
-            <p class="text-xs sm:text-sm text-[#cbbba0] leading-relaxed mb-3.5 px-1">
-                Xoay 4 bức tường <strong class="text-[#efe3c8]">Phòng 204</strong> đêm Giáng sinh 24/12, mở ngăn kéo bí mật, kết hợp cổ vật và phá giải chuỗi mật mã liên hoàn.
-                <span class="block mt-1 text-[#e3b448] font-bold">⚠️ Chế độ Tự Khám Phá (Không gợi ý đáp án)</span>
-            </p>
-
-            <!-- Danh sách 3 Chapters -->
-            <div class="space-y-2 text-left mb-3.5">
-                <button type="button" onclick="startChapter(1)"
-                    class="w-full p-3 rounded-lg bg-gradient-to-r from-[#241d16] to-[#19140f] hover:from-[#30261c] hover:to-[#211a13] border border-[#c99e48]/80 flex items-center justify-between gap-2 cursor-pointer transition active:scale-[0.99]">
-                    <div>
-                        <div class="text-xs sm:text-sm font-black text-[#f2dfb6]">CHAPTER I — Căn Phòng Khóa Kín (23:45)</div>
-                        <div class="text-[11px] text-[#a6967c]">Ngăn bàn Noel, TV CRT, đàn Yamaha, đồng hồ &amp; 3 Khối Ký Ức</div>
+        <div class="w-full max-w-md landscape:max-w-3xl md:max-w-3xl my-auto bg-[#17130f]/95 border-2 border-[#8c6c34] rounded-xl p-4 sm:p-5 text-center shadow-[0_24px_70px_rgba(0,0,0,0.96)] relative overflow-hidden">
+            <div class="grid grid-cols-1 landscape:grid-cols-12 md:grid-cols-12 gap-3 sm:gap-5 items-center">
+                <!-- Cột trái: Tiêu đề, 3 Khối & Nút Toàn màn hình -->
+                <div class="landscape:col-span-5 md:col-span-5 flex flex-col items-center justify-center text-center">
+                    <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-[#235952]/55 border border-[#62a89e]/60 text-[#d5ede9] text-[10px] font-extrabold tracking-widest uppercase mb-2">
+                        <span>🌲</span><span>RUSTY LAKE × PHÒNG 204</span><span>🕯️</span>
                     </div>
-                    <span class="px-2.5 py-1 rounded bg-[#c99e48] text-[#14100c] font-black text-xs shrink-0">CHƠI ▶</span>
-                </button>
 
-                <button type="button" onclick="startChapter(2)"
-                    class="w-full p-3 rounded-lg bg-gradient-to-r from-[#211b29] to-[#15111b] hover:from-[#2d2438] hover:to-[#1d1724] border border-[#9f86c0]/70 flex items-center justify-between gap-2 cursor-pointer transition active:scale-[0.99]">
-                    <div>
-                        <div class="text-xs sm:text-sm font-black text-[#e2d6f3]">CHAPTER II — Bóng Tối Sau Tấm Gương (23:55)</div>
-                        <div class="text-[11px] text-[#b4a7c7]">La bàn gương, hệ phương trình, cân tiểu ly &amp; buồng tối</div>
+                    <h1 class="font-serif-noir text-2xl sm:text-4xl font-black tracking-wide text-[#efe3c8] leading-tight">
+                        CUBE ESCAPE
+                    </h1>
+                    <div class="text-xs sm:text-sm font-extrabold tracking-[0.16em] text-[#c99e48] uppercase mt-0.5 mb-2">
+                        PHÒNG 204 • ĐÊM NOEL
                     </div>
-                    <span class="px-2.5 py-1 rounded bg-[#9f86c0] text-[#120e17] font-black text-xs shrink-0">CHƠI ▶</span>
-                </button>
 
-                <button type="button" onclick="startChapter(3)"
-                    class="w-full p-3 rounded-lg bg-gradient-to-r from-[#2b1a17] to-[#1a100e] hover:from-[#3b231e] hover:to-[#241613] border border-[#d97757]/75 flex items-center justify-between gap-2 cursor-pointer transition active:scale-[0.99]">
-                    <div>
-                        <div class="text-xs sm:text-sm font-black text-[#f7d9c4]">CHAPTER III — Đêm Tiệc Giáng Sinh 00:00 (23:59)</div>
-                        <div class="text-[11px] text-[#d6b29c]">Pháo hoa đêm, cầu dao 220V, bánh kem &amp; Hộp Quà Secret Santa</div>
+                    <div class="flex items-center justify-center gap-2.5 my-2">
+                        <div class="w-10 h-10 sm:w-12 sm:h-12 cube-float cover-cube" id="coverCube1"></div>
+                        <div class="w-10 h-10 sm:w-12 sm:h-12 cube-float cover-cube" id="coverCube2" style="animation-delay: 0.4s;"></div>
+                        <div class="w-10 h-10 sm:w-12 sm:h-12 cube-float cover-cube" id="coverCube3" style="animation-delay: 0.8s;"></div>
                     </div>
-                    <span class="px-2.5 py-1 rounded bg-[#d97757] text-[#140c0a] font-black text-xs shrink-0">CHƠI ▶</span>
-                </button>
-            </div>
 
-            <div class="flex items-center justify-between text-[11px] text-[#9c8c74] pt-2 border-t border-[#c99e48]/20">
-                <span id="assetStatusBadge">🎨 Đồ họa: Vector + Assets/</span>
-                <button type="button" id="menuAudioBtn" onclick="toggleAudio()" class="text-[#e3b448] font-bold hover:underline cursor-pointer">
-                    🔊 Âm thanh: BẬT
-                </button>
+                    <p class="text-[11px] sm:text-xs text-[#cbbba0] leading-relaxed mb-2.5 px-1">
+                        Xoay 4 bức tường <strong class="text-[#efe3c8]">Phòng 204</strong>, kết hợp cổ vật &amp; phá giải mật mã.
+                        <span class="block mt-0.5 text-[#e3b448] font-bold">⚠️ Tự khám phá (Không gợi ý)</span>
+                    </p>
+
+                    <button type="button" onclick="toggleFullscreen()" id="menuFsBtn"
+                        class="w-full py-2 px-3 rounded-lg bg-[#235952]/65 hover:bg-[#2d6e65] border border-[#62a89e]/80 text-[#efe3c8] font-extrabold text-xs cursor-pointer transition">
+                        ⛶ Bật Toàn Màn Hình Ngang
+                    </button>
+                </div>
+
+                <!-- Cột phải: Danh sách 3 Chapters -->
+                <div class="landscape:col-span-7 md:col-span-7 flex flex-col justify-between">
+                    <div class="space-y-2 text-left mb-2.5">
+                        <button type="button" onclick="startChapter(1)"
+                            class="w-full p-2.5 sm:p-3 rounded-lg bg-gradient-to-r from-[#241d16] to-[#19140f] hover:from-[#30261c] hover:to-[#211a13] border border-[#c99e48]/80 flex items-center justify-between gap-2 cursor-pointer transition active:scale-[0.99]">
+                            <div>
+                                <div class="text-xs sm:text-sm font-black text-[#f2dfb6]">CHAPTER I — Căn Phòng Khóa Kín (23:45)</div>
+                                <div class="text-[10px] sm:text-[11px] text-[#a6967c]">Ngăn bàn Noel, TV CRT, đàn Yamaha, đồng hồ &amp; 3 Khối Ký Ức</div>
+                            </div>
+                            <span class="px-2.5 py-1 rounded bg-[#c99e48] text-[#14100c] font-black text-xs shrink-0">CHƠI ▶</span>
+                        </button>
+
+                        <button type="button" onclick="startChapter(2)"
+                            class="w-full p-2.5 sm:p-3 rounded-lg bg-gradient-to-r from-[#211b29] to-[#15111b] hover:from-[#2d2438] hover:to-[#1d1724] border border-[#9f86c0]/70 flex items-center justify-between gap-2 cursor-pointer transition active:scale-[0.99]">
+                            <div>
+                                <div class="text-xs sm:text-sm font-black text-[#e2d6f3]">CHAPTER II — Bóng Tối Sau Tấm Gương (23:55)</div>
+                                <div class="text-[10px] sm:text-[11px] text-[#b4a7c7]">La bàn gương, hệ phương trình, cân tiểu ly &amp; buồng tối</div>
+                            </div>
+                            <span class="px-2.5 py-1 rounded bg-[#9f86c0] text-[#120e17] font-black text-xs shrink-0">CHƠI ▶</span>
+                        </button>
+
+                        <button type="button" onclick="startChapter(3)"
+                            class="w-full p-2.5 sm:p-3 rounded-lg bg-gradient-to-r from-[#2b1a17] to-[#1a100e] hover:from-[#3b231e] hover:to-[#241613] border border-[#d97757]/75 flex items-center justify-between gap-2 cursor-pointer transition active:scale-[0.99]">
+                            <div>
+                                <div class="text-xs sm:text-sm font-black text-[#f7d9c4]">CHAPTER III — Đêm Tiệc Giáng Sinh 00:00 (23:59)</div>
+                                <div class="text-[10px] sm:text-[11px] text-[#d6b29c]">Pháo hoa đêm, cầu dao 220V, bánh kem &amp; Hộp Quà Secret Santa</div>
+                            </div>
+                            <span class="px-2.5 py-1 rounded bg-[#d97757] text-[#140c0a] font-black text-xs shrink-0">CHƠI ▶</span>
+                        </button>
+                    </div>
+
+                    <div class="flex items-center justify-between text-[11px] text-[#9c8c74] pt-2 border-t border-[#c99e48]/20">
+                        <span>📱 Vuốt ngang hoặc bấm ◀ ▶ xoay tường</span>
+                        <button type="button" id="menuAudioBtn" onclick="toggleAudio()" class="text-[#e3b448] font-bold hover:underline cursor-pointer">
+                            🔊 Âm thanh: BẬT
+                        </button>
+                    </div>
+                </div>
             </div>
         </div>
     </div>
 
     <!-- =============================================================
-         MÀN HÌNH 2: KHÔNG GIAN THOÁT PHÒNG 4 BỨC TƯỜNG GIÁNG SINH
+         MÀN HÌNH 2: FULL-SCREEN LANDSCAPE (PHÒNG CHÍNH + TÚI ĐỒ DỌC)
          ============================================================= -->
-    <div id="gameScreen" class="hidden fixed inset-0 z-10 flex flex-col items-center justify-between safe-screen-pad sm:px-4 max-w-3xl w-full mx-auto gap-1.5 overflow-hidden">
+    <div id="gameScreen" class="hidden fixed inset-0 z-10 w-screen h-[100dvh] flex flex-row items-stretch justify-between safe-screen-pad gap-1.5 sm:gap-2 overflow-hidden">
 
-        <!-- 1. THANH TRÊN: CHAPTER, VỊ TRÍ BỨC TƯỜNG, SỔ TAY & ÂM THANH -->
-        <header class="w-full bg-[#17130f]/95 border-2 border-[#4d3e2e] rounded-lg px-2.5 py-1.5 flex items-center justify-between gap-1.5 shrink-0 shadow-lg">
-            <div class="flex items-center gap-1.5 min-w-0">
-                <button type="button" onclick="returnToMenu()"
-                    class="px-2 py-1 rounded bg-[#261f18] hover:bg-[#362c22] border border-[#6e583f] text-[11px] font-bold text-[#e6d7bd] cursor-pointer shrink-0">
-                    ☰ Menu
-                </button>
-                <span id="hudChapterBadge" class="px-2 py-0.5 rounded bg-[#235952]/75 border border-[#62a89e]/60 text-[#d5ede9] text-[10px] sm:text-xs font-extrabold shrink-0">
-                    CH.I
-                </span>
-                <span id="hudWallLabel" class="text-xs sm:text-sm font-extrabold text-[#f2dfb6] truncate">
-                    Tường Tây • TV &amp; Khẩu Hiệu
-                </span>
-            </div>
-
-            <div class="flex items-center gap-1.5 shrink-0">
-                <button type="button" onclick="openJournal()"
-                    class="px-2.5 py-1 rounded bg-[#2b2114] hover:bg-[#3d2f1d] border border-[#c99e48] text-[#f2dfb6] text-[11px] sm:text-xs font-extrabold flex items-center gap-1 cursor-pointer active:scale-95">
-                    <span>📓</span><span>Sổ Tay</span>
-                    <span id="journalCountBadge" class="px-1.5 rounded-full bg-[#c99e48] text-[#14100c] text-[10px] font-black">0</span>
-                </button>
-                <button type="button" id="hudAudioBtn" onclick="toggleAudio()"
-                    class="w-7 h-7 rounded bg-[#261f18] hover:bg-[#362c22] border border-[#6e583f] flex items-center justify-center text-xs cursor-pointer"
-                    title="Bật/Tắt âm thanh">🔊</button>
-            </div>
-        </header>
-
-        <!-- 2. KHUNG HÌNH PHÒNG 204 (4 BỨC TƯỜNG + MÀN HÌNH ZOOM CẬN CẢNH) -->
-        <main class="w-full flex-1 min-h-0 flex items-center justify-center relative">
+        <!-- KHU VỰC TRÁI / TRUNG TÂM: KHUNG PHÒNG FULL-SCREEN + HUD NỔI -->
+        <main class="flex-1 min-w-0 h-full relative flex items-center justify-center">
             <div id="roomViewport" class="room-viewport">
                 <div id="sceneContainer" class="room-stage-8x5"></div>
 
+                <!-- 1. THANH HUD NỔI GỌN Ở MÉP TRÊN PHÒNG -->
+                <header class="absolute top-2 left-2 right-2 z-25 pointer-events-none flex items-center justify-between gap-1.5">
+                    <div class="pointer-events-auto flex items-center gap-1.5 min-w-0 bg-[#17130f]/90 backdrop-blur-sm border border-[#6e583f] rounded-lg px-2 py-1 shadow-lg">
+                        <button type="button" onclick="returnToMenu()"
+                            class="px-2 py-0.5 rounded bg-[#261f18] hover:bg-[#362c22] border border-[#6e583f] text-[10px] sm:text-xs font-bold text-[#e6d7bd] cursor-pointer shrink-0">
+                            ☰ Menu
+                        </button>
+                        <span id="hudChapterBadge" class="px-1.5 py-0.5 rounded bg-[#235952]/85 border border-[#62a89e]/60 text-[#d5ede9] text-[10px] sm:text-xs font-extrabold shrink-0">
+                            CH.I
+                        </span>
+                        <span id="hudWallLabel" class="text-[11px] sm:text-sm font-extrabold text-[#f2dfb6] truncate">
+                            Tường Tây • TV &amp; Khẩu Hiệu
+                        </span>
+                    </div>
+
+                    <div class="pointer-events-auto flex items-center gap-1.5 shrink-0 bg-[#17130f]/90 backdrop-blur-sm border border-[#6e583f] rounded-lg px-2 py-1 shadow-lg">
+                        <button type="button" onclick="openJournal()"
+                            class="px-2 py-0.5 rounded bg-[#2b2114] hover:bg-[#3d2f1d] border border-[#c99e48] text-[#f2dfb6] text-[10px] sm:text-xs font-extrabold flex items-center gap-1 cursor-pointer active:scale-95">
+                            <span>📓</span><span>Sổ Tay</span>
+                            <span id="journalCountBadge" class="px-1.5 rounded-full bg-[#c99e48] text-[#14100c] text-[10px] font-black">0</span>
+                        </button>
+                        <button type="button" id="hudFsBtn" onclick="toggleFullscreen()"
+                            class="w-7 h-7 rounded bg-[#261f18] hover:bg-[#362c22] border border-[#6e583f] flex items-center justify-center text-xs text-[#f2dfb6] cursor-pointer"
+                            title="Bật/Tắt Toàn màn hình">⛶</button>
+                        <button type="button" id="hudAudioBtn" onclick="toggleAudio()"
+                            class="w-7 h-7 rounded bg-[#261f18] hover:bg-[#362c22] border border-[#6e583f] flex items-center justify-center text-xs cursor-pointer"
+                            title="Bật/Tắt âm thanh">🔊</button>
+                    </div>
+                </header>
+
+                <!-- Nút xoay tường Trái / Phải -->
                 <button id="btnTurnLeft" type="button" onclick="turnWall(-1)" class="nav-arrow-btn nav-arrow-left" aria-label="Xoay sang trái">◀</button>
                 <button id="btnTurnRight" type="button" onclick="turnWall(1)" class="nav-arrow-btn nav-arrow-right" aria-label="Xoay sang phải">▶</button>
 
+                <!-- Nút lùi ra khỏi màn hình Zoom cận cảnh -->
                 <button id="btnZoomOut" type="button" onclick="closeZoom()"
-                    class="hidden absolute top-2.5 left-2.5 z-30 px-3 py-1.5 rounded bg-[#17130f]/95 hover:bg-[#235952] border border-[#c99e48] text-[#f2dfb6] text-xs font-extrabold flex items-center gap-1 shadow-xl cursor-pointer active:scale-95">
+                    class="hidden absolute top-12 left-2.5 z-30 px-3 py-1.5 rounded bg-[#17130f]/95 hover:bg-[#235952] border border-[#c99e48] text-[#f2dfb6] text-xs font-extrabold flex items-center gap-1 shadow-xl cursor-pointer active:scale-95">
                     <span>▼</span><span>Lùi ra</span>
                 </button>
+
+                <!-- 2. DẢI PHỤ ĐỀ QUAN SÁT NỔI Ở ĐÁY KHUNG PHÒNG -->
+                <div id="subtitleBox" class="absolute inset-x-10 bottom-2 z-20 pointer-events-none flex justify-center">
+                    <div id="subtitleText"
+                        class="px-3 py-1 rounded-lg bg-[#14100c]/92 backdrop-blur-sm border border-[#c99e48]/60 text-[#efe3c8] text-[10px] sm:text-xs italic text-center max-w-full shadow-xl leading-snug">
+                        ...
+                    </div>
+                </div>
             </div>
         </main>
 
-        <!-- 3. DẢI PHỤ ĐỀ QUAN SÁT RIÊNG BIỆT -->
-        <div id="subtitleBox" class="w-full shrink-0 px-3 py-1.5 rounded-lg bg-[#14100c]/95 border border-[#c99e48]/55 text-[#efe3c8] text-[11px] sm:text-xs italic text-center shadow leading-snug">
-            <span id="subtitleText">...</span>
-        </div>
+        <!-- KHU VỰC PHẢI: THANH TÚI ĐỒ DỌC CHUẨN RUSTY LAKE LANDSCAPE -->
+        <aside class="w-[72px] sm:w-[86px] h-full bg-[#17130f]/95 border-2 border-[#4d3e2e] rounded-lg p-1.5 flex flex-col items-center justify-between gap-1.5 shrink-0 shadow-lg">
+            <div class="text-[9px] font-black tracking-widest text-[#c99e48] uppercase pt-0.5 shrink-0">TÚI ĐỒ</div>
 
-        <!-- 4. THANH TÚI ĐỒ (INVENTORY) & NÚT SOI CẬN CẢNH -->
-        <footer class="w-full max-w-full overflow-hidden bg-[#17130f]/95 border-2 border-[#4d3e2e] rounded-lg px-2.5 py-1.5 flex items-center justify-between gap-2 shrink-0 shadow-lg">
-            <div id="inventoryRow" class="flex items-center gap-1.5 overflow-x-auto py-0.5 flex-1 min-w-0"></div>
+            <div id="inventoryRow" class="flex-1 w-full flex flex-col items-center gap-1.5 overflow-y-auto overflow-x-hidden py-0.5 min-h-0"></div>
 
-            <div class="flex flex-col items-end gap-1 shrink-0">
+            <div class="w-full flex flex-col items-center gap-1 pt-1 border-t border-[#4d3e2e] shrink-0">
+                <span id="selectedItemLabel" class="text-[9px] text-[#a6967c] w-full text-center truncate">Chưa chọn</span>
                 <button type="button" id="btnInspectItem" onclick="inspectSelectedItem()" disabled
-                    class="px-2.5 py-1.5 rounded bg-[#261f18] disabled:opacity-40 enabled:hover:bg-[#382d22] border border-[#c99e48] text-[#f2dfb6] text-[11px] font-extrabold cursor-pointer disabled:cursor-not-allowed">
+                    class="w-full py-1.5 px-1 rounded bg-[#261f18] disabled:opacity-40 enabled:hover:bg-[#382d22] border border-[#c99e48] text-[#f2dfb6] text-[10px] font-extrabold cursor-pointer disabled:cursor-not-allowed">
                     🔍 Soi đồ
                 </button>
-                <span id="selectedItemLabel" class="text-[10px] text-[#a6967c] max-w-[110px] truncate">Chưa chọn đồ</span>
             </div>
-        </footer>
+        </aside>
     </div>
 
     <!-- =============================================================
-         MODAL 1: SỔ GHI CHÉP KÝ ỨC
+         MODAL 1: SỔ GHI CHÉP KÝ ỨC (CHỈ LƯU MANH MỐI ĐÃ TỰ TÌM THẤY)
          ============================================================= -->
     <div id="journalModal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
         <div class="w-full max-w-md bg-[#1a1510] border-2 border-[#c99e48] rounded-xl p-5 shadow-2xl">
@@ -517,7 +565,7 @@
     </div>
 
     <!-- =============================================================
-         MÃ NGUỒN ENGINE CUBE ESCAPE PHÒNG 204 (HYBRID ASSETS + SVG)
+         MÃ NGUỒN ENGINE CUBE ESCAPE PHÒNG 204 (SELF-CONTAINED 1 FILE)
          ============================================================= -->
     <script>
         'use strict';
@@ -705,81 +753,7 @@
         }
 
         /* =========================================================
-           3. BỘ NẠP ĐỒ HỌA RỜI TỪ THƯ MỤC assets/ (HYBRID LOADER)
-           Tự động dò assets/walls/, assets/items/, assets/chars/ (.png / .webp)
-           ========================================================= */
-        const AssetLoader = {
-            loaded: {},
-            customCount: 0,
-
-            probe(key, basePath) {
-                const tryExt = (exts, idx) => {
-                    if (idx >= exts.length) return;
-                    const url = `${basePath}.${exts[idx]}`;
-                    const img = new Image();
-                    img.onload = () => {
-                        if (img.naturalWidth > 0) {
-                            this.loaded[key] = url;
-                            this.customCount++;
-                            const badge = document.getElementById('assetStatusBadge');
-                            if (badge) badge.textContent = `🎨 Đã nạp ${this.customCount} file assets/`;
-                            initCoverArt();
-                            if (G.started) {
-                                renderInventory();
-                                renderScene();
-                            }
-                        }
-                    };
-                    img.onerror = () => tryExt(exts, idx + 1);
-                    img.src = url;
-                };
-                tryExt(['png', 'webp'], 0);
-            },
-
-            init() {
-                const wallKeys = [
-                    'ch1_west', 'ch1_north', 'ch1_east', 'ch1_south',
-                    'ch2_west', 'ch2_north', 'ch2_east', 'ch2_south',
-                    'ch3_west', 'ch3_north', 'ch3_east', 'ch3_south'
-                ];
-                wallKeys.forEach(wk => this.probe(`wall_${wk}`, `assets/walls/${wk}`));
-
-                Object.keys(ITEMS_DB).forEach(ik => this.probe(`item_${ik}`, `assets/items/${ik}`));
-
-                const charKeys = ['goldy_angry', 'goldy_happy', 'goldy_mirror', 'goldy_santa', 'crow_santa', 'shadow_204'];
-                charKeys.forEach(ck => this.probe(`char_${ck}`, `assets/chars/${ck}`));
-            }
-        };
-
-        function getWallCustomLayer(wallKey) {
-            const url = AssetLoader.loaded[`wall_${wallKey}`];
-            if (!url) return '';
-            return `<image href="${url}" x="0" y="0" width="800" height="500" preserveAspectRatio="xMidYMid slice"/>`;
-        }
-
-        function getItemHtmlArt(id) {
-            const url = AssetLoader.loaded[`item_${id}`];
-            if (url) {
-                const name = ITEMS_DB[id] ? ITEMS_DB[id].name : id;
-                return `<img src="${url}" alt="${name}" class="w-full h-full object-contain drop-shadow"/>`;
-            }
-            return ITEM_SVGS[id] || '';
-        }
-
-        function getItemSvgArt(id) {
-            const url = AssetLoader.loaded[`item_${id}`];
-            if (url) {
-                return `<image href="${url}" x="0" y="0" width="64" height="64" preserveAspectRatio="xMidYMid meet"/>`;
-            }
-            return ITEM_SVGS[id] || '';
-        }
-
-        function getCharUrl(charKey, legacyFallback = '') {
-            return AssetLoader.loaded[`char_${charKey}`] || legacyFallback;
-        }
-
-        /* =========================================================
-           4. BỘ MINH HỌA VẬT PHẨM VẼ TAY KIỂU RUSTY LAKE (DỰ PHÒNG)
+           3. BỘ MINH HỌA 34 VẬT PHẨM VẼ TAY KIỂU RUSTY LAKE (SVG)
            ========================================================= */
         function renderCubeSvg(fillTop, fillLeft, fillRight, romanText = '', glowCol = '#fff') {
             return `
@@ -1021,7 +995,7 @@
         };
 
         /* =========================================================
-           5. DANH MỤC VẬT PHẨM & CÔNG THỨC GHÉP ĐỒ
+           4. DANH MỤC VẬT PHẨM & CÔNG THỨC GHÉP ĐỒ
            ========================================================= */
         const ITEMS_DB = {
             screwdriver:  { name: 'Tuốc nơ vít',      desc: 'Tuốc nơ vít cán gỗ sồi tìm thấy dưới gầm bàn họp 204. Dùng để tháo ốc vít.' },
@@ -1074,7 +1048,7 @@
         };
 
         /* =========================================================
-           6. TRẠNG THÁI CHUNG CỦA GAME (STATE)
+           5. TRẠNG THÁI CHUNG CỦA GAME (STATE)
            ========================================================= */
         const G = {
             started: false,
@@ -1088,6 +1062,7 @@
             notes: [],
             lastPoints: 95,
 
+            // Chapter I
             underTableScrewTaken: false,
             boardUnscrewed: [false, false, false],
             boardFlipped: [false, false, false],
@@ -1125,6 +1100,7 @@
             doorHandleInstalled: false,
             doorCubes: { blue: false, green: false, red: false },
 
+            // Chapter II
             ch2UnderTaken: false,
             ch2WindingTaken: false,
             ch2BoxOpened: false,
@@ -1152,6 +1128,7 @@
             ch2DoorKnobInstalled: false,
             ch2MirrorCubes: { dark: false, gold: false, white: false },
 
+            // Chapter III
             ch3StockingTaken: false,
             ch3FireLit: false,
             ch3FuseTaken: false,
@@ -1175,7 +1152,7 @@
         };
 
         /* =========================================================
-           7. TIỆN ÍCH UI: SUBTITLE, TOAST, SỔ TAY, TÚI ĐỒ
+           6. TIỆN ÍCH UI: SUBTITLE, TOAST, SỔ TAY, TÚI ĐỒ
            ========================================================= */
         let toastTimer = null;
         function showToast(msg) {
@@ -1274,7 +1251,7 @@
                     const sel = G.selectedItem === id ? 'selected' : '';
                     html += `
                         <button type="button" onclick="selectInventoryItem('${id}')" class="inv-slot ${sel}" title="${item.name}">
-                            <div class="w-8 h-8 sm:w-9 sm:h-9 flex items-center justify-center">${getItemHtmlArt(id)}</div>
+                            <div class="w-8 h-8 sm:w-9 sm:h-9 flex items-center justify-center">${ITEM_SVGS[id] || ''}</div>
                             <span class="text-[8px] font-bold text-[#cbbba0] max-w-[44px] truncate mt-0.5">${item.name}</span>
                         </button>
                     `;
@@ -1289,11 +1266,11 @@
             if (G.selectedItem && ITEMS_DB[G.selectedItem]) {
                 btnInspect.disabled = false;
                 lbl.textContent = ITEMS_DB[G.selectedItem].name;
-                lbl.className = 'text-[10px] font-bold text-[#e3b448] max-w-[110px] truncate';
+                lbl.className = 'text-[9px] font-bold text-[#e3b448] w-full text-center truncate';
             } else {
                 btnInspect.disabled = true;
-                lbl.textContent = 'Chưa chọn đồ';
-                lbl.className = 'text-[10px] text-[#9c8c74] max-w-[110px] truncate';
+                lbl.textContent = 'Chưa chọn';
+                lbl.className = 'text-[9px] text-[#a6967c] w-full text-center truncate';
             }
         }
 
@@ -1301,7 +1278,7 @@
             if (!G.selectedItem || !ITEMS_DB[G.selectedItem]) return;
             SoundNoir.click();
             const item = ITEMS_DB[G.selectedItem];
-            document.getElementById('inspectArt').innerHTML = getItemHtmlArt(G.selectedItem);
+            document.getElementById('inspectArt').innerHTML = ITEM_SVGS[G.selectedItem] || '';
             document.getElementById('inspectName').textContent = item.name;
             document.getElementById('inspectDesc').textContent = item.desc;
             document.getElementById('inspectModal').classList.remove('hidden');
@@ -1312,7 +1289,7 @@
         }
 
         /* =========================================================
-           8. ĐIỀU HƯỚNG CHAPTER, XOAY 4 BỨC TƯỜNG & MỞ/ĐÓNG ZOOM
+           7. ĐIỀU HƯỚNG CHAPTER, XOAY 4 BỨC TƯỜNG & MỞ/ĐÓNG ZOOM
            ========================================================= */
         let fwSeqTimer = null;
 
@@ -1415,6 +1392,7 @@
         function startChapter(ch) {
             SoundNoir.init();
             SoundNoir.click();
+            enterLandscapeFullscreen();
             resetAllChapterFlags();
 
             G.started = true;
@@ -1534,9 +1512,9 @@
         }
 
         /* =========================================================
-           9. ĐỒ HỌA KIẾN TRÚC RUSTY LAKE × GIÁNG SINH (SVG HELPERS)
+           8. KIẾN TRÚC PHÒNG 204 & TRANG TRÍ GIÁNG SINH (SVG)
            ========================================================= */
-        function roomShellDefs(wallTop = '#5a6359', wallBot = '#3d453d', woodCol = '#3b2b1e', floorA = '#66543c', floorB = '#3b3022', customWallKey = '') {
+        function roomShellDefs(wallTop = '#5a6359', wallBot = '#3d453d', woodCol = '#3b2b1e', floorA = '#66543c', floorB = '#3b3022') {
             return `
                 <defs>
                     <linearGradient id="rlWallGrad" x1="0" y1="0" x2="0" y2="1">
@@ -1567,7 +1545,6 @@
                 <line x1="85" y1="263" x2="715" y2="263" stroke="#8a6c46" stroke-width="1.5"/>
                 <polygon points="85,375 715,375 800,435 800,500 0,500 0,435" fill="url(#rlFloorCheck)"/>
                 <line x1="85" y1="375" x2="715" y2="375" stroke="#16110d" stroke-width="4.5"/>
-                ${customWallKey ? getWallCustomLayer(customWallKey) : ''}
             `;
         }
 
@@ -1637,7 +1614,7 @@
         }
 
         /* =========================================================
-           10. RENDER TỔNG HỢP SCENE (4 BỨC TƯỜNG + ZOOM CẬN CẢNH)
+           9. RENDER TỔNG HỢP SCENE (4 BỨC TƯỜNG + ZOOM CẬN CẢNH)
            ========================================================= */
         function renderScene() {
             const container = document.getElementById('sceneContainer');
@@ -1685,7 +1662,7 @@
         }
 
         /* =========================================================
-           11. CHAPTER I — 4 BỨC TƯỜNG PHÒNG 204 (23:45)
+           10. CHAPTER I — 4 BỨC TƯỜNG PHÒNG 204 (23:45)
            ========================================================= */
         function renderCh1West(el) {
             const hAng = ((G.clockHour % 12) + G.clockMin / 60) * 30;
@@ -1696,7 +1673,7 @@
 
             el.innerHTML = `
                 <svg viewBox="0 0 800 500" preserveAspectRatio="xMidYMid meet" class="w-full h-full block">
-                    ${roomShellDefs('#5a6359', '#3d453d', '#3b2b1e', '#66543c', '#3b3022', 'ch1_west')}
+                    ${roomShellDefs('#5a6359', '#3d453d', '#3b2b1e', '#66543c', '#3b3022')}
                     ${drawTubeLight(120, 22, 130)}
                     ${drawTubeLight(540, 22, 130)}
                     ${drawCeilingFan(395, 34)}
@@ -1716,7 +1693,7 @@
                         <rect x="152" y="304" width="128" height="10" rx="2" fill="#4f3622" stroke="#16110d" stroke-width="2"/>
                     </g>
 
-                    <!-- 3 TẤM KHẨU HIỆU PHÒNG 204 -->
+                    <!-- 3 TẤM KHẨU HIỆU LẬT ĐƯỢC TỪNG TẤM -->
                     <g class="hotspot" onclick="openZoom('ch1_slogans')" filter="url(#rlShadow)">
                         ${[0, 1, 2].map(i => {
                             const bx = 342 + i * 74;
@@ -1756,15 +1733,14 @@
         }
 
         function renderCh1North(el) {
-            const crowImg = getCharUrl('crow_santa');
             el.innerHTML = `
                 <svg viewBox="0 0 800 500" preserveAspectRatio="xMidYMid meet" class="w-full h-full block">
-                    ${roomShellDefs('#545e54', '#384038', '#3b2b1e', '#66543c', '#3b3022', 'ch1_north')}
+                    ${roomShellDefs('#545e54', '#384038', '#3b2b1e', '#66543c', '#3b3022')}
                     ${drawTubeLight(165, 22, 130)}
                     ${drawACUnit(495, 62)}
                     ${drawXmasGarlandSVG(95, 705, 55)}
 
-                    <!-- CỬA SỔ ĐÊM TUYẾT & QUẠ ĐỘI MŨ NOEL -->
+                    <!-- CỬA SỔ ĐÊM TUYẾT & QUẠ ĐEN MŨ NOEL -->
                     <g class="hotspot" onclick="openZoom('ch1_window')" filter="url(#rlShadow)">
                         <rect x="135" y="112" width="245" height="195" rx="4" fill="#0d1522" stroke="#16110d" stroke-width="4"/>
                         <rect x="142" y="119" width="231" height="181" fill="none" stroke="#235952" stroke-width="7"/>
@@ -1772,17 +1748,15 @@
                         <line x1="257" y1="112" x2="257" y2="307" stroke="#16110d" stroke-width="5"/>
                         <line x1="135" y1="210" x2="380" y2="210" stroke="#16110d" stroke-width="5"/>
                         ${!G.crowDroppedKey
-                            ? (crowImg
-                                ? `<image href="${crowImg}" x="180" y="155" width="76" height="76" preserveAspectRatio="xMidYMid meet"/>`
-                                : `<g transform="translate(215, 206)">
-                                     <ellipse cx="0" cy="-12" rx="16" ry="12" fill="#14110e"/>
-                                     <circle cx="12" cy="-22" r="9" fill="#14110e"/>
-                                     <polygon points="6,-29 18,-29 12,-41" fill="#8a2424" stroke="#16110d" stroke-width="1.4"/>
-                                     <circle cx="12" cy="-41" r="2.5" fill="#e8dcc4"/>
-                                     <polygon points="20,-24 31,-20 20,-18" fill="#c99e48"/>
-                                     <circle cx="14" cy="-23" r="2" fill="#d94848"/>
-                                   </g>`)
-                            : `${!G.brassKeyTaken ? `<g transform="translate(205, 266) scale(0.58)">${getItemSvgArt('brass_key')}</g>` : ''}`}
+                            ? `<g transform="translate(215, 206)">
+                                 <ellipse cx="0" cy="-12" rx="16" ry="12" fill="#14110e"/>
+                                 <circle cx="12" cy="-22" r="9" fill="#14110e"/>
+                                 <polygon points="6,-29 18,-29 12,-41" fill="#8a2424" stroke="#16110d" stroke-width="1.4"/>
+                                 <circle cx="12" cy="-41" r="2.5" fill="#e8dcc4"/>
+                                 <polygon points="20,-24 31,-20 20,-18" fill="#c99e48"/>
+                                 <circle cx="14" cy="-23" r="2" fill="#d94848"/>
+                               </g>`
+                            : `${!G.brassKeyTaken ? `<g transform="translate(205, 266) scale(0.58)">${ITEM_SVGS.brass_key}</g>` : ''}`}
                     </g>
 
                     <!-- TỦ HỒ SƠ & KÉT SẮT MẬT MÃ -->
@@ -1805,19 +1779,19 @@
             const countCubes = (G.doorCubes.blue ? 1 : 0) + (G.doorCubes.green ? 1 : 0) + (G.doorCubes.red ? 1 : 0);
             el.innerHTML = `
                 <svg viewBox="0 0 800 500" preserveAspectRatio="xMidYMid meet" class="w-full h-full block">
-                    ${roomShellDefs('#556056', '#384038', '#3b2b1e', '#66543c', '#3b3022', 'ch1_east')}
+                    ${roomShellDefs('#556056', '#384038', '#3b2b1e', '#66543c', '#3b3022')}
                     ${drawTubeLight(510, 22, 130)}
                     ${drawCeilingFan(240, 34)}
                     ${drawXmasGarlandSVG(95, 705, 55)}
 
-                    <!-- BIỂN HIỆU XANH PHÒNG 204 -->
+                    <!-- BIỂN HIỆU PHÒNG 204 -->
                     <g filter="url(#rlShadow)">
                         <rect x="315" y="64" width="170" height="36" rx="6" fill="#24537d" stroke="#16110d" stroke-width="2.8"/>
                         <rect x="319" y="68" width="162" height="28" rx="4" fill="none" stroke="#e8dcc4" stroke-width="1.2"/>
                         <text x="400" y="88" text-anchor="middle" fill="#efe3c8" font-family="Playfair Display, serif" font-size="17" font-weight="900">Phòng 204</text>
                     </g>
 
-                    <!-- CÁNH CỬA XANH RÊU PHÒNG 204 -->
+                    <!-- CÁNH CỬA XANH NGỌC + VÒNG NGUYỆT QUẾ + 3 KHỐI KÝ ỨC -->
                     <g class="hotspot" onclick="openZoom('ch1_door')" filter="url(#rlShadow)">
                         <rect x="305" y="112" width="190" height="262" rx="4" fill="#235952" stroke="#16110d" stroke-width="4.5"/>
                         <rect x="325" y="132" width="150" height="92" rx="3" fill="#142926" stroke="#16110d" stroke-width="2.5"/>
@@ -1836,7 +1810,6 @@
                         ${G.doorHandleInstalled
                             ? `<rect x="442" y="306" width="24" height="6" rx="2" fill="#e3b448" stroke="#16110d" stroke-width="1.8"/>`
                             : `<circle cx="465" cy="309" r="3" fill="#16110d"/>`}
-
                         <text x="394" y="316" text-anchor="middle" fill="#f2dfb6" font-size="10.5" font-weight="900">${countCubes}/3 KHỐI KÝ ỨC</text>
                     </g>
 
@@ -1853,9 +1826,6 @@
         }
 
         function renderCh1South(el) {
-            const goldyImgSrc = G.goldyFed
-                ? getCharUrl('goldy_happy', 'image_b40ceb.png')
-                : getCharUrl('goldy_angry', 'image_b40c2b.png');
             el.innerHTML = `
                 <svg viewBox="0 0 800 500" preserveAspectRatio="xMidYMid meet" class="w-full h-full block">
                     <defs>
@@ -1864,11 +1834,11 @@
                             <stop offset="100%" stop-color="#e3b448" stop-opacity="0"/>
                         </radialGradient>
                     </defs>
-                    ${roomShellDefs('#525c52', '#353d35', '#3b2b1e', '#66543c', '#3b3022', 'ch1_south')}
+                    ${roomShellDefs('#525c52', '#353d35', '#3b2b1e', '#66543c', '#3b3022')}
                     ${drawACUnit(325, 52)}
                     ${drawXmasGarlandSVG(95, 705, 55)}
 
-                    <!-- BÀN HỌP LỚN PHÒNG 204 -->
+                    <!-- BÀN HỌP PHÒNG 204 + KHĂN TRẢI BÀN NOEL -->
                     <g filter="url(#rlShadow)">
                         <polygon points="55,315 745,315 790,462 10,462" fill="#6b4a2e" stroke="#16110d" stroke-width="4.5"/>
                         <polygon points="345,315 455,315 470,462 330,462" fill="#731f1f" opacity="0.88"/>
@@ -1877,7 +1847,7 @@
                         <rect x="22" y="462" width="756" height="24" fill="#422c1a" stroke="#16110d" stroke-width="3"/>
                     </g>
 
-                    <!-- NGĂN KÉO BÍ MẬT GIỮA THÀNH BÀN HỌP -->
+                    <!-- NGĂN KÉO BÍ MẬT GIỮA BÀN -->
                     <g class="hotspot" onclick="openZoom('ch1_drawer')">
                         <rect x="315" y="453" width="170" height="36" rx="3" fill="#3b2615" stroke="#c99e48" stroke-width="2.2"/>
                         <line x1="322" y1="459" x2="478" y2="459" stroke="#16110d" stroke-width="1.5"/>
@@ -1887,7 +1857,7 @@
                     <!-- GẦM BÀN TRÁI GIẤU TUỐC NƠ VÍT -->
                     <g class="hotspot" onclick="onCh1ClickUnderTable()">
                         <rect x="75" y="462" width="95" height="24" fill="#2b1c10"/>
-                        ${!G.underTableScrewTaken ? `<g transform="translate(105, 456) scale(0.55)">${getItemSvgArt('screwdriver')}</g>` : ''}
+                        ${!G.underTableScrewTaken ? `<g transform="translate(105, 456) scale(0.55)">${ITEM_SVGS.screwdriver}</g>` : ''}
                     </g>
 
                     ${G.candleLit ? `<circle cx="655" cy="322" r="150" fill="url(#candleGlow1)"/>` : ''}
@@ -1903,7 +1873,7 @@
                                  <circle cx="182" cy="276" r="15" fill="#731d1d" stroke="#16110d" stroke-width="2"/>
                                  <rect x="134" y="290" width="56" height="8" rx="2" fill="#8a2424" stroke="#c99e48" stroke-width="1.8"/>
                                </g>`
-                            : `${!G.remoteTaken ? `<g transform="translate(141, 252) scale(0.66)">${getItemSvgArt('remote_empty')}</g>` : ''}`}
+                            : `${!G.remoteTaken ? `<g transform="translate(141, 252) scale(0.66)">${ITEM_SVGS.remote_empty}</g>` : ''}`}
                     </g>
 
                     <!-- GOLDY ĐỘI MŨ SANTA TRÊN BÀN HỌP -->
@@ -1917,14 +1887,14 @@
                         <ellipse cx="75" cy="86" rx="8" ry="5.5" fill="#16110d"/>
                         ${G.goldyFed
                             ? `<path d="M62 96 Q75 116 88 96 Z" fill="#b84a62" stroke="#16110d" stroke-width="1.8"/>`
-                            : `<path d="M46 60 L66 67 M104 60 L84 67" stroke="#7d2222" stroke-width="5" stroke-linecap="round"/><path d="M62 106 Q75 90 88 106 Z" fill="#6b1822" stroke="#16110d" stroke-width="1.8"/>`}
-                        <image href="${goldyImgSrc}" x="5" y="6" width="140" height="140" preserveAspectRatio="xMidYMid meet" onerror="this.style.display='none'"/>
+                            : `<path d="M46 60 L66 67 M104 60 L84 67" stroke="#7d2222" stroke-width="5" stroke-linecap="round"/>
+                               <path d="M62 106 Q75 90 88 106 Z" fill="#6b1822" stroke="#16110d" stroke-width="1.8"/>`}
                         <polygon points="50,18 100,18 75,-16" fill="#8a2424" stroke="#16110d" stroke-width="2.4"/>
                         <rect x="46" y="14" width="58" height="8" rx="3" fill="#e8dcc4" stroke="#16110d" stroke-width="2"/>
                         <circle cx="75" cy="-16" r="6" fill="#e8dcc4" stroke="#16110d" stroke-width="2"/>
                         <circle cx="75" cy="128" r="9" fill="#c99e48" stroke="#16110d" stroke-width="2"/>
                         ${G.goldyFed && !G.redCubeTaken
-                            ? `<g transform="translate(55, 114) scale(0.62)">${getItemSvgArt('cube_red')}</g>`
+                            ? `<g transform="translate(55, 114) scale(0.62)">${ITEM_SVGS.cube_red}</g>`
                             : ''}
                     </g>
 
@@ -1935,9 +1905,9 @@
                         ${!G.boxUnlocked
                             ? `<rect x="493" y="342" width="20" height="22" rx="2" fill="#c99e48" stroke="#16110d" stroke-width="2"/>`
                             : `<g>
-                                 ${!G.hardBoneTaken ? `<g transform="translate(444, 354) scale(0.56)">${getItemSvgArt('hard_bone')}</g>` : ''}
-                                 ${!G.warmMilkTaken ? `<g transform="translate(485, 354) scale(0.56)">${getItemSvgArt('warm_milk')}</g>` : ''}
-                                 ${!G.gearTaken ? `<g transform="translate(524, 354) scale(0.56)">${getItemSvgArt('clock_gear')}</g>` : ''}
+                                 ${!G.hardBoneTaken ? `<g transform="translate(444, 354) scale(0.56)">${ITEM_SVGS.hard_bone}</g>` : ''}
+                                 ${!G.warmMilkTaken ? `<g transform="translate(485, 354) scale(0.56)">${ITEM_SVGS.warm_milk}</g>` : ''}
+                                 ${!G.gearTaken ? `<g transform="translate(524, 354) scale(0.56)">${ITEM_SVGS.clock_gear}</g>` : ''}
                                </g>`}
                     </g>
 
@@ -2036,14 +2006,13 @@
         }
 
         /* =========================================================
-           12. CHAPTER II — BÓNG TỐI SAU TẤM GƯƠNG (23:55)
+           11. CHAPTER II — BÓNG TỐI SAU TẤM GƯƠNG (23:55)
            ========================================================= */
         function renderCh2West(el) {
             el.innerHTML = `
                 <svg viewBox="0 0 800 500" preserveAspectRatio="xMidYMid meet" class="w-full h-full block">
-                    ${roomShellDefs('#2e283b', '#1b1724', '#261f30', '#38304a', '#211c2c', 'ch2_west')}
+                    ${roomShellDefs('#2e283b', '#1b1724', '#261f30', '#38304a', '#211c2c')}
                     ${drawXmasGarlandSVG(95, 705, 55)}
-
                     <g class="hotspot" onclick="openZoom('ch2_board')" filter="url(#rlShadow)">
                         <rect x="130" y="118" width="275" height="175" rx="4" fill="#d9d2c5" stroke="#16110d" stroke-width="4.5"/>
                         ${!G.ch2BoardCleaned
@@ -2067,12 +2036,10 @@
         }
 
         function renderCh2North(el) {
-            const shadowUrl = getCharUrl('shadow_204');
             el.innerHTML = `
                 <svg viewBox="0 0 800 500" preserveAspectRatio="xMidYMid meet" class="w-full h-full block">
-                    ${roomShellDefs('#2a2538', '#191622', '#261f30', '#38304a', '#211c2c', 'ch2_north')}
+                    ${roomShellDefs('#2a2538', '#191622', '#261f30', '#38304a', '#211c2c')}
                     ${drawXmasGarlandSVG(95, 705, 55)}
-
                     <g class="hotspot" onclick="openZoom('ch2_safe')" filter="url(#rlShadow)">
                         <rect x="145" y="130" width="210" height="230" rx="6" fill="#2f293d" stroke="#16110d" stroke-width="4.5"/>
                         <rect x="175" y="160" width="150" height="60" rx="4" fill="#14111a" stroke="#c99e48" stroke-width="2"/>
@@ -2084,8 +2051,8 @@
                     <g class="hotspot" onclick="onCh2ClickCab()" filter="url(#rlShadow)">
                         <rect x="410" y="120" width="110" height="120" rx="4" fill="#3a3047" stroke="#16110d" stroke-width="4"/>
                         ${!G.ch2CabTaken
-                            ? `<g transform="translate(422, 160) scale(0.55)">${getItemSvgArt('lighter')}</g>
-                               <g transform="translate(466, 160) scale(0.55)">${getItemSvgArt('weight_4')}</g>`
+                            ? `<g transform="translate(422, 160) scale(0.55)">${ITEM_SVGS.lighter}</g>
+                               <g transform="translate(466, 160) scale(0.55)">${ITEM_SVGS.weight_4}</g>`
                             : `<text x="465" y="185" text-anchor="middle" fill="#a6967c" font-size="11">Hộc tủ trống</text>`}
                     </g>
 
@@ -2094,14 +2061,12 @@
                         <ellipse cx="475" cy="325" rx="32" ry="22" fill="#9aa5ad" stroke="#16110d" stroke-width="3"/>
                         <text x="475" y="330" text-anchor="middle" fill="#16110d" font-size="11" font-weight="900">${G.ch2KettleBoiled ? 'SÔI' : (G.ch2KettleTea ? 'CÓ TRÀ' : 'ẤM')}</text>
                         ${!G.ch2KettleBoiled
-                            ? (shadowUrl
-                                ? `<image href="${shadowUrl}" x="538" y="252" width="94" height="114" preserveAspectRatio="xMidYMid meet"/>`
-                                : `<g transform="translate(585, 295)">
-                                     <ellipse cx="0" cy="18" rx="28" ry="44" fill="#0d0b10" stroke="#4c3e5e" stroke-width="2"/>
-                                     <circle cx="-8" cy="-4" r="3.5" fill="#e8dcc4"/>
-                                     <circle cx="8" cy="-4" r="3.5" fill="#e8dcc4"/>
-                                   </g>`)
-                            : `${!G.ch2DarkCubeTaken ? `<g transform="translate(566, 296) scale(0.65)">${getItemSvgArt('mirror_cube_dark')}</g>` : ''}`}
+                            ? `<g transform="translate(585, 295)">
+                                 <ellipse cx="0" cy="18" rx="28" ry="44" fill="#0d0b10" stroke="#4c3e5e" stroke-width="2"/>
+                                 <circle cx="-8" cy="-4" r="3.5" fill="#e8dcc4"/>
+                                 <circle cx="8" cy="-4" r="3.5" fill="#e8dcc4"/>
+                               </g>`
+                            : `${!G.ch2DarkCubeTaken ? `<g transform="translate(566, 296) scale(0.65)">${ITEM_SVGS.mirror_cube_dark}</g>` : ''}`}
                     </g>
                 </svg>
             `;
@@ -2111,18 +2076,15 @@
             const cnt = (G.ch2MirrorCubes.dark ? 1 : 0) + (G.ch2MirrorCubes.gold ? 1 : 0) + (G.ch2MirrorCubes.white ? 1 : 0);
             el.innerHTML = `
                 <svg viewBox="0 0 800 500" preserveAspectRatio="xMidYMid meet" class="w-full h-full block">
-                    ${roomShellDefs('#292436', '#181521', '#261f30', '#38304a', '#211c2c', 'ch2_east')}
+                    ${roomShellDefs('#292436', '#181521', '#261f30', '#38304a', '#211c2c')}
                     ${drawXmasGarlandSVG(95, 705, 55)}
-
                     <g class="hotspot" onclick="openZoom('ch2_door')" filter="url(#rlShadow)">
                         <rect x="305" y="110" width="190" height="264" rx="4" fill="#352c45" stroke="#16110d" stroke-width="4.5"/>
                         <rect x="325" y="130" width="150" height="92" rx="3" fill="#1b1626" stroke="#16110d" stroke-width="2.5"/>
                         ${drawWreathSVG(400, 176, 24)}
-
                         <rect x="338" y="242" width="34" height="34" rx="4" fill="${G.ch2MirrorCubes.dark ? '#1c1a24' : '#14111a'}" stroke="#a699b8" stroke-width="2.2"/>
                         <rect x="383" y="242" width="34" height="34" rx="4" fill="${G.ch2MirrorCubes.gold ? '#b08328' : '#14111a'}" stroke="#e3b448" stroke-width="2.2"/>
                         <rect x="428" y="242" width="34" height="34" rx="4" fill="${G.ch2MirrorCubes.white ? '#cfc4b0' : '#14111a'}" stroke="#f5efe4" stroke-width="2.2"/>
-
                         <rect x="458" y="294" width="14" height="36" rx="2" fill="#c99e48" stroke="#16110d" stroke-width="2"/>
                         ${G.ch2DoorKnobInstalled ? `<circle cx="456" cy="312" r="7" fill="#93c5fd" stroke="#16110d" stroke-width="2"/>` : ''}
                         <text x="394" y="316" text-anchor="middle" fill="#e2d6f3" font-size="10.5" font-weight="900">${cnt}/3 KHỐI GƯƠNG</text>
@@ -2132,12 +2094,10 @@
         }
 
         function renderCh2South(el) {
-            const mirrorGoldyUrl = getCharUrl('goldy_mirror', getCharUrl('goldy_happy', 'image_b40ceb.png'));
             el.innerHTML = `
                 <svg viewBox="0 0 800 500" preserveAspectRatio="xMidYMid meet" class="w-full h-full block">
-                    ${roomShellDefs('#2a2538', '#191622', '#261f30', '#38304a', '#211c2c', 'ch2_south')}
+                    ${roomShellDefs('#2a2538', '#191622', '#261f30', '#38304a', '#211c2c')}
                     ${drawXmasGarlandSVG(95, 705, 55)}
-
                     <polygon points="55,315 745,315 790,462 10,462" fill="#473c57" stroke="#16110d" stroke-width="4.5"/>
                     <rect x="22" y="462" width="756" height="24" fill="#2c2438" stroke="#16110d" stroke-width="3"/>
 
@@ -2148,17 +2108,18 @@
 
                     <g class="hotspot" onclick="onCh2ClickUnderTable()">
                         <rect x="115" y="462" width="110" height="24" fill="#201a29"/>
-                        ${!G.ch2UnderTaken ? `<g transform="translate(150, 456) scale(0.55)">${getItemSvgArt('winding_key')}</g>` : ''}
+                        ${!G.ch2UnderTaken ? `<g transform="translate(150, 456) scale(0.55)">${ITEM_SVGS.winding_key}</g>` : ''}
                     </g>
 
-                    <g class="hotspot" onclick="openZoom('ch2_goldy')" transform="translate(278, 232)" opacity="0.9">
+                    <!-- BÓNG PHẢN CHIẾU GOLDY -->
+                    <g class="hotspot" onclick="openZoom('ch2_goldy')" transform="translate(278, 232)" opacity="0.92">
                         <circle cx="34" cy="36" r="20" fill="#b4a7c7" stroke="#16110d" stroke-width="2.5"/>
                         <circle cx="96" cy="36" r="20" fill="#b4a7c7" stroke="#16110d" stroke-width="2.5"/>
                         <circle cx="65" cy="70" r="40" fill="#d5cbe3" stroke="#16110d" stroke-width="2.5"/>
                         <circle cx="50" cy="64" r="5" fill="#16110d"/>
                         <circle cx="80" cy="64" r="5" fill="#16110d"/>
                         <ellipse cx="65" cy="76" rx="7" ry="4.5" fill="#16110d"/>
-                        <image href="${mirrorGoldyUrl}" x="5" y="5" width="120" height="120" preserveAspectRatio="xMidYMid meet" onerror="this.style.display='none'"/>
+                        <path d="M55 86 Q65 92 75 86" fill="none" stroke="#16110d" stroke-width="2.5" stroke-linecap="round"/>
                     </g>
 
                     <g class="hotspot" onclick="onCh2ClickMusicBox()">
@@ -2166,8 +2127,8 @@
                         ${!G.ch2BoxOpened
                             ? `<circle cx="255" cy="362" r="9" fill="#c99e48" stroke="#16110d" stroke-width="2"/>`
                             : `<g>
-                                 ${!G.ch2ClothTaken ? `<g transform="translate(136, 344) scale(0.6)">${getItemSvgArt('cloth')}</g>` : ''}
-                                 ${!G.ch2Weight7Taken ? `<g transform="translate(192, 344) scale(0.6)">${getItemSvgArt('weight_7')}</g>` : ''}
+                                 ${!G.ch2ClothTaken ? `<g transform="translate(136, 344) scale(0.6)">${ITEM_SVGS.cloth}</g>` : ''}
+                                 ${!G.ch2Weight7Taken ? `<g transform="translate(192, 344) scale(0.6)">${ITEM_SVGS.weight_7}</g>` : ''}
                                </g>`}
                     </g>
 
@@ -2257,17 +2218,18 @@
         }
 
         /* =========================================================
-           13. CHAPTER III — ĐÊM TIỆC GIÁNG SINH 00:00 (23:59)
+           12. CHAPTER III — ĐÊM TIỆC GIÁNG SINH 00:00 (23:59)
            ========================================================= */
         function renderCh3West(el) {
             const lit = G.ch3PowerOn;
             el.innerHTML = `
                 <svg viewBox="0 0 800 500" preserveAspectRatio="xMidYMid meet" class="w-full h-full block">
-                    ${roomShellDefs(lit ? '#5c665c' : '#2d332d', lit ? '#3d453d' : '#1d211d', '#292219', '#63523b', '#3b3022', 'ch3_west')}
+                    ${roomShellDefs(lit ? '#5c665c' : '#2d332d', lit ? '#3d453d' : '#1d211d', '#292219', '#63523b', '#3b3022')}
                     ${drawTubeLight(140, 22, 130)}
                     ${drawTubeLight(530, 22, 130)}
                     ${drawXmasGarlandSVG(95, 705, 55)}
 
+                    <!-- Tất Noel treo tường -->
                     <g class="hotspot" onclick="onCh3ClickStocking()" filter="url(#rlShadow)">
                         <rect x="138" y="102" width="108" height="16" rx="3" fill="#4f3622" stroke="#16110d" stroke-width="2.5"/>
                         <circle cx="192" cy="110" r="4" fill="#c99e48" stroke="#16110d" stroke-width="1.5"/>
@@ -2278,6 +2240,7 @@
                         ${!G.ch3StockingTaken ? `<circle cx="196" cy="104" r="5" fill="#e3b448" stroke="#16110d" stroke-width="1.5"/>` : ''}
                     </g>
 
+                    <!-- Bệ đỡ & Hộp Quà Secret Santa 2026 -->
                     <g filter="url(#rlShadow)">
                         <polygon points="270,348 630,348 655,392 245,392" fill="#4f3622" stroke="#16110d" stroke-width="3.5"/>
                         <rect x="255" y="392" width="390" height="26" fill="#362415" stroke="#16110d" stroke-width="3"/>
@@ -2306,18 +2269,16 @@
             const activeFw = G.ch3FireworkFrame >= 0 ? fwColors[G.ch3FireworkFrame] : null;
             el.innerHTML = `
                 <svg viewBox="0 0 800 500" preserveAspectRatio="xMidYMid meet" class="w-full h-full block">
-                    ${roomShellDefs(G.ch3PowerOn ? '#586157' : '#2b302b', G.ch3PowerOn ? '#394038' : '#1b1f1b', '#292219', '#63523b', '#3b3022', 'ch3_north')}
+                    ${roomShellDefs(G.ch3PowerOn ? '#586157' : '#2b302b', G.ch3PowerOn ? '#394038' : '#1b1f1b', '#292219', '#63523b', '#3b3022')}
                     ${drawACUnit(165, 62)}
                     ${drawXmasGarlandSVG(95, 705, 55)}
                     ${drawWreathSVG(412, 152, 20)}
 
+                    <!-- Cửa sổ xem pháo hoa đêm -->
                     <g class="hotspot" onclick="triggerCh3Fireworks()" filter="url(#rlShadow)">
                         <rect x="135" y="110" width="250" height="195" rx="4" fill="#0d1522" stroke="#16110d" stroke-width="4"/>
                         <rect x="142" y="117" width="236" height="181" fill="none" stroke="#235952" stroke-width="6"/>
                         <circle cx="332" cy="148" r="16" fill="#e8dcc4" opacity="0.75"/>
-                        <circle cx="172" cy="142" r="2" fill="#e8dcc4" opacity="0.7"/>
-                        <circle cx="215" cy="134" r="2.2" fill="#e8dcc4" opacity="0.7"/>
-                        <circle cx="295" cy="166" r="2" fill="#e8dcc4" opacity="0.7"/>
                         <line x1="260" y1="110" x2="260" y2="305" stroke="#16110d" stroke-width="5"/>
                         <line x1="135" y1="208" x2="385" y2="208" stroke="#16110d" stroke-width="5"/>
                         ${activeFw
@@ -2332,6 +2293,7 @@
                                <text x="260" y="279" text-anchor="middle" fill="#e8dcc4" font-size="11" font-weight="900">CHẠM XEM PHÁO HOA ĐÊM</text>`}
                     </g>
 
+                    <!-- Hộp khóa 4 màu -->
                     <g class="hotspot" onclick="openZoom('ch3_colorbox')" filter="url(#rlShadow)">
                         <rect x="445" y="138" width="215" height="235" rx="4" fill="#3a332c" stroke="#16110d" stroke-width="4"/>
                         <rect x="462" y="154" width="181" height="118" rx="3" fill="#241e18" stroke="#c99e48" stroke-width="2.5"/>
@@ -2352,10 +2314,11 @@
             const lit = G.ch3PowerOn;
             el.innerHTML = `
                 <svg viewBox="0 0 800 500" preserveAspectRatio="xMidYMid meet" class="w-full h-full block">
-                    ${roomShellDefs(lit ? '#596359' : '#2b302b', lit ? '#394038' : '#1b1f1b', '#292219', '#63523b', '#3b3022', 'ch3_east')}
+                    ${roomShellDefs(lit ? '#596359' : '#2b302b', lit ? '#394038' : '#1b1f1b', '#292219', '#63523b', '#3b3022')}
                     ${drawCeilingFan(220, 34)}
                     ${drawXmasGarlandSVG(95, 705, 55)}
 
+                    <!-- Tủ cầu dao điện -->
                     <g class="hotspot" onclick="openZoom('ch3_breaker')" filter="url(#rlShadow)">
                         <rect x="132" y="135" width="150" height="205" rx="4" fill="#3b3f42" stroke="#16110d" stroke-width="3.5"/>
                         <rect x="146" y="150" width="122" height="175" rx="2" fill="#2a2d30" stroke="#16110d" stroke-width="2"/>
@@ -2366,6 +2329,7 @@
                         </text>
                     </g>
 
+                    <!-- Biển Phòng 204 & Cửa 23:59 -->
                     <g filter="url(#rlShadow)">
                         <rect x="315" y="64" width="170" height="36" rx="6" fill="#24537d" stroke="#16110d" stroke-width="2.8"/>
                         <rect x="319" y="68" width="162" height="28" rx="4" fill="none" stroke="#e8dcc4" stroke-width="1.2"/>
@@ -2380,6 +2344,7 @@
                         <text x="400" y="261" text-anchor="middle" fill="#e3b448" font-family="monospace" font-size="14" font-weight="900">23:59</text>
                     </g>
 
+                    <!-- Cây Thông Noel 204 -->
                     <g class="hotspot" onclick="onCh3ClickTree()" filter="url(#rlShadow)">
                         ${G.ch3TreeLit ? `<circle cx="585" cy="215" r="115" fill="rgba(227,180,72,0.16)"/>` : ''}
                         <polygon points="585,105 510,200 660,200" fill="${G.ch3TreeLit ? '#24593c' : '#183626'}" stroke="#16110d" stroke-width="3"/>
@@ -2387,7 +2352,7 @@
                         <polygon points="585,212 482,332 688,332" fill="${G.ch3TreeLit ? '#31734f' : '#214732'}" stroke="#16110d" stroke-width="3"/>
                         <rect x="567" y="332" width="36" height="44" fill="#3d2614" stroke="#16110d" stroke-width="2.5"/>
                         ${G.ch3TreeLit
-                            ? `<g transform="translate(553, 72)">${getItemSvgArt('tree_star')}</g>
+                            ? `<g transform="translate(553, 72)">${ITEM_SVGS.tree_star}</g>
                                <circle cx="555" cy="180" r="7" fill="#9e2424" stroke="#16110d" stroke-width="1.5"/>
                                <circle cx="615" cy="185" r="7" fill="#e3b448" stroke="#16110d" stroke-width="1.5"/>
                                <circle cx="540" cy="245" r="7" fill="#4a829c" stroke="#16110d" stroke-width="1.5"/>
@@ -2402,12 +2367,12 @@
 
         function renderCh3South(el) {
             const eqs = ['10−8', '4×0', '1+1', '3×2'];
-            const santaGoldyUrl = getCharUrl('goldy_santa', getCharUrl('goldy_happy', 'image_b40ceb.png'));
             el.innerHTML = `
                 <svg viewBox="0 0 800 500" preserveAspectRatio="xMidYMid meet" class="w-full h-full block">
-                    ${roomShellDefs(G.ch3PowerOn ? '#565e54' : '#2b302b', G.ch3PowerOn ? '#373d36' : '#1b1f1b', '#292219', '#63523b', '#3b3022', 'ch3_south')}
+                    ${roomShellDefs(G.ch3PowerOn ? '#565e54' : '#2b302b', G.ch3PowerOn ? '#373d36' : '#1b1f1b', '#292219', '#63523b', '#3b3022')}
                     ${drawXmasGarlandSVG(95, 705, 55)}
 
+                    <!-- LÒ SƯỞI GIÁNG SINH -->
                     <g class="hotspot" onclick="onCh3ClickHearth()" filter="url(#rlShadow)">
                         <rect x="285" y="102" width="230" height="212" rx="4" fill="#4a423b" stroke="#16110d" stroke-width="4"/>
                         <rect x="275" y="94" width="250" height="16" rx="3" fill="#5e3e24" stroke="#16110d" stroke-width="3"/>
@@ -2417,23 +2382,26 @@
                             ? `<rect x="346" y="176" width="108" height="28" rx="3" fill="#2e2116" stroke="#c99e48" stroke-width="1.8"/>
                                <text x="400" y="194" text-anchor="middle" fill="#e3b448" font-size="11" font-weight="900">A↑  B↓  C↑  D↑</text>
                                <path class="flicker-candle" d="M388 216 Q422 262 388 298 Q354 262 388 216 Z" fill="#d96b27" stroke="#16110d" stroke-width="2.2"/>
-                               ${!G.ch3FuseTaken ? `<g transform="translate(422, 246) scale(0.62)">${getItemSvgArt('fuse_20a')}</g>` : ''}`
+                               ${!G.ch3FuseTaken ? `<g transform="translate(422, 246) scale(0.62)">${ITEM_SVGS.fuse_20a}</g>` : ''}`
                             : `<line x1="358" y1="286" x2="442" y2="262" stroke="#5c3b1e" stroke-width="9" stroke-linecap="round"/>
                                <line x1="358" y1="262" x2="442" y2="286" stroke="#472d16" stroke-width="9" stroke-linecap="round"/>
                                <text x="400" y="232" text-anchor="middle" fill="#9c8c74" font-size="11" font-weight="900">CỦI KHÔ</text>`}
                     </g>
 
+                    <!-- BÀN TIỆC 204 -->
                     <polygon points="55,315 745,315 790,462 10,462" fill="#6b4a2e" stroke="#16110d" stroke-width="4"/>
                     <polygon points="345,315 455,315 470,462 330,462" fill="#731f1f" opacity="0.88"/>
                     <line x1="345" y1="315" x2="330" y2="462" stroke="#c99e48" stroke-width="2.5"/>
                     <line x1="455" y1="315" x2="470" y2="462" stroke="#c99e48" stroke-width="2.5"/>
                     <rect x="22" y="462" width="756" height="24" fill="#422c1a" stroke="#16110d" stroke-width="3"/>
 
+                    <!-- NGĂN KÉO BÀN TIỆC 4 BIỂU TƯỢNG -->
                     <g class="hotspot" onclick="openZoom('ch3_drawer')">
                         <rect x="315" y="453" width="170" height="36" rx="3" fill="#3b2615" stroke="#c99e48" stroke-width="2.2"/>
                         <text x="400" y="476" text-anchor="middle" fill="#e3b448" font-size="11" font-weight="900">❄  🎄  🦌  🔔</text>
                     </g>
 
+                    <!-- GOLDY SANTA (BÊN TRÁI BÀN) -->
                     <g class="hotspot" onclick="openZoom('ch3_goldy')" transform="translate(88, 226)" filter="url(#rlShadow)">
                         <ellipse cx="60" cy="112" rx="44" ry="10" fill="rgba(0,0,0,0.42)"/>
                         <circle cx="32" cy="36" r="18" fill="#dfd0b4" stroke="#16110d" stroke-width="2.6"/>
@@ -2443,23 +2411,24 @@
                         <circle cx="74" cy="62" r="5" fill="#16110d"/>
                         <ellipse cx="60" cy="73" rx="6.5" ry="4.5" fill="#16110d"/>
                         <path d="M50 81 Q60 96 70 81 Z" fill="#b84a62" stroke="#16110d" stroke-width="1.6"/>
-                        <image href="${santaGoldyUrl}" x="5" y="8" width="110" height="110" preserveAspectRatio="xMidYMid meet" onerror="this.style.display='none'"/>
                         <polygon points="40,14 80,14 60,-14" fill="#8a2424" stroke="#16110d" stroke-width="2"/>
                         <rect x="37" y="11" width="46" height="7" rx="3" fill="#e8dcc4" stroke="#16110d" stroke-width="1.6"/>
                         <circle cx="60" cy="-14" r="5" fill="#e8dcc4" stroke="#16110d" stroke-width="1.6"/>
                         <path d="M35 98 Q60 112 85 98 L88 112 Q60 124 32 112 Z" fill="#8a2424" stroke="#16110d" stroke-width="2"/>
                     </g>
 
+                    <!-- BÁNH KEM GIÁNG SINH 204 -->
                     <g class="hotspot" onclick="onCh3ClickCake()" filter="url(#rlShadow)">
                         <ellipse cx="282" cy="396" rx="68" ry="20" fill="#e8dcc4" stroke="#16110d" stroke-width="3"/>
                         <rect x="228" y="344" width="108" height="50" rx="8" fill="#7d2222" stroke="#16110d" stroke-width="3"/>
                         <ellipse cx="282" cy="344" rx="54" ry="15" fill="#efe3c8" stroke="#16110d" stroke-width="2.5"/>
                         ${G.ch3CakeCut
                             ? `<line x1="252" y1="344" x2="312" y2="394" stroke="#16110d" stroke-width="3"/>
-                               ${!G.ch3StarTaken ? `<g transform="translate(262, 298) scale(0.64)">${getItemSvgArt('tree_star')}</g>` : ''}`
+                               ${!G.ch3StarTaken ? `<g transform="translate(262, 298) scale(0.64)">${ITEM_SVGS.tree_star}</g>` : ''}`
                             : `<circle cx="266" cy="342" r="4" fill="#9e2424"/><circle cx="298" cy="342" r="4" fill="#9e2424"/>`}
                     </g>
 
+                    <!-- 4 ĐĨA TIỆC CHE 4 PHÉP TÍNH -->
                     ${[0, 1, 2, 3].map(i => {
                         const px = 415 + i * 82;
                         const moved = G.ch3PlatesMoved[i];
@@ -2600,14 +2569,15 @@
         }
 
         /* =========================================================
-           14. TẤT CẢ MÀN HÌNH ZOOM CẬN CẢNH (CH.I, CH.II, CH.III)
+           13. TẤT CẢ MÀN HÌNH ZOOM CẬN CẢNH (CH.I, CH.II, CH.III)
            ========================================================= */
         function renderZoomView(el, label, zId) {
+            /* ---------- CHAPTER I: 3 TẤM KHẨU HIỆU ---------- */
             if (zId === 'ch1_slogans') {
                 label.textContent = 'Cận cảnh • 3 Khẩu Hiệu Phòng 204';
                 const boards = [
                     { idx: 0, l1: 'HỌC thêm', l2: 'LÀM giỏi', bg: 'bg-[#2b588c]', roman: 'IV' },
-                    { idx: 1, l1: 'KỸ NĂNG',  l2: 'TỐT',      bg: 'bg-[#8f3128]', roman: 'VII' },
+                    { idx: 1, l1: 'KỸ NĂNG',  l2: 'TỐT',     bg: 'bg-[#8f3128]', roman: 'VII' },
                     { idx: 2, l1: 'VỮNG',     l2: 'CHUYÊN MÔN', bg: 'bg-[#276942]', roman: 'III' }
                 ];
                 el.innerHTML = `
@@ -2624,7 +2594,7 @@
                                             ${b.idx === 1 && !G.matchesTaken
                                                 ? `<button type="button" onclick="event.stopPropagation(); G.matchesTaken=true; addItem('matches'); renderScene();"
                                                      class="mt-1.5 px-2 py-1 rounded bg-[#c99e48] text-[#14100c] font-black text-[10px] shadow cursor-pointer active:scale-95 flex items-center gap-1 mx-auto">
-                                                     <span class="w-4 h-4 inline-block inline-item-icon">${getItemHtmlArt('matches')}</span><span>Lấy diêm</span>
+                                                     <span class="w-4 h-4 inline-block inline-item-icon">${ITEM_SVGS.matches}</span><span>Lấy diêm</span>
                                                    </button>`
                                                 : ''}
                                         </div>
@@ -2650,37 +2620,38 @@
                         ${G.zoomFeedback ? `<div class="text-xs font-bold text-[#f2dfb6] bg-black/55 border border-[#c99e48]/55 rounded px-3 py-1.5 text-center max-w-xs">${G.zoomFeedback}</div>` : ''}
                     </div>
                 `;
-            } else if (zId === 'ch1_window') {
+            }
+            /* ---------- CHAPTER I: CỬA SỔ QUẠ NOEL ---------- */
+            else if (zId === 'ch1_window') {
                 label.textContent = 'Cận cảnh • Cửa Sổ Quạ Noel';
-                const crowUrl = getCharUrl('crow_santa');
                 el.innerHTML = `
                     <div class="zoom-backdrop">
                         <div class="w-60 h-44 rounded-lg bg-[#0d1522] border-4 border-[#235952] flex flex-col items-center justify-center relative p-3 shadow-2xl">
                             ${!G.crowDroppedKey
                                 ? `<button type="button" onclick="G.crowDroppedKey=true; SoundNoir.crowCaw(); setSubtitle('Quạ kêu vang rồi bay vút đi, đánh rơi chiếc Chìa khóa đồng!'); renderScene();"
                                      class="cursor-pointer hover:scale-105 transition flex flex-col items-center">
-                                     ${crowUrl
-                                         ? `<img src="${crowUrl}" alt="Quạ Noel" class="w-24 h-20 object-contain"/>`
-                                         : `<svg viewBox="0 0 100 80" class="w-24 h-20">
-                                              <ellipse cx="44" cy="48" rx="22" ry="16" fill="#14110e" stroke="#3b3632" stroke-width="2"/>
-                                              <circle cx="62" cy="34" r="12" fill="#14110e" stroke="#3b3632" stroke-width="2"/>
-                                              <polygon points="54,23 70,23 62,8" fill="#8a2424" stroke="#16110d" stroke-width="1.8"/>
-                                              <circle cx="62" cy="8" r="3" fill="#e8dcc4"/>
-                                              <polygon points="73,32 88,37 73,40" fill="#c99e48" stroke="#16110d" stroke-width="1.5"/>
-                                              <circle cx="65" cy="32" r="2.5" fill="#d94848"/>
-                                            </svg>`}
+                                     <svg viewBox="0 0 100 80" class="w-24 h-20">
+                                         <ellipse cx="44" cy="48" rx="22" ry="16" fill="#14110e" stroke="#3b3632" stroke-width="2"/>
+                                         <circle cx="62" cy="34" r="12" fill="#14110e" stroke="#3b3632" stroke-width="2"/>
+                                         <polygon points="54,23 70,23 62,8" fill="#8a2424" stroke="#16110d" stroke-width="1.8"/>
+                                         <circle cx="62" cy="8" r="3" fill="#e8dcc4"/>
+                                         <polygon points="73,32 88,37 73,40" fill="#c99e48" stroke="#16110d" stroke-width="1.5"/>
+                                         <circle cx="65" cy="32" r="2.5" fill="#d94848"/>
+                                     </svg>
                                    </button>
                                    <span class="text-[11px] text-[#cbbba0] mt-1">Chú quạ đội mũ Noel đang ngậm vật gì đó lấp lánh...</span>`
                                 : `${!G.brassKeyTaken
                                      ? `<button type="button" onclick="G.brassKeyTaken=true; addItem('brass_key'); renderScene();"
                                           class="px-4 py-2 rounded bg-[#c99e48] text-[#14100c] font-black text-xs cursor-pointer flex items-center gap-1.5">
-                                          <span class="w-5 h-5 inline-block inline-item-icon">${getItemHtmlArt('brass_key')}</span><span>Nhặt Chìa khóa đồng</span>
+                                          <span class="w-5 h-5 inline-block inline-item-icon">${ITEM_SVGS.brass_key}</span><span>Nhặt Chìa khóa đồng</span>
                                         </button>`
                                      : `<span class="text-xs text-[#9c8c74]">Ngoài cửa sổ chỉ còn tuyết rơi.</span>`}`}
                         </div>
                     </div>
                 `;
-            } else if (zId === 'ch1_letter') {
+            }
+            /* ---------- CHAPTER I: MẬT THƯ SÁP ĐỎ ---------- */
+            else if (zId === 'ch1_letter') {
                 label.textContent = 'Cận cảnh • Bức Thư Sáp Đỏ';
                 if (G.candleLit) {
                     addNote('Công Thức Két Sắt 204', 'Mã 4 số = [ (IV × VII) + III ] ghép với [ 04 ]');
@@ -2699,7 +2670,9 @@
                         </div>
                     </div>
                 `;
-            } else if (zId === 'ch1_safe') {
+            }
+            /* ---------- CHAPTER I: KÉT SẮT MẬT MÃ ---------- */
+            else if (zId === 'ch1_safe') {
                 label.textContent = 'Cận cảnh • Két Sắt Mật Mã';
                 el.innerHTML = `
                     <div class="zoom-backdrop">
@@ -2733,7 +2706,9 @@
                         ${G.zoomFeedback ? `<div class="mt-2.5 text-xs font-bold text-[#f2dfb6] bg-black/55 border border-[#c99e48]/55 rounded px-3 py-1.5 text-center max-w-xs">${G.zoomFeedback}</div>` : ''}
                     </div>
                 `;
-            } else if (zId === 'ch1_tv') {
+            }
+            /* ---------- CHAPTER I: TV CRT PHÒNG 204 ---------- */
+            else if (zId === 'ch1_tv') {
                 label.textContent = 'Cận cảnh • TV CRT Phòng 204';
                 const chScreens = [
                     'KÊNH 1: Giai điệu đàn Yamaha 6 dây:\nA2 → G3 → E4 → D3',
@@ -2757,12 +2732,10 @@
                                         : `<div class="text-xs font-black text-[#73685c] tracking-widest">NO SIGNAL</div>
                                            <div class="text-[10px] text-[#6e5f49] mt-1">Cổng ăng-ten bên phải chưa cắm cáp</div>`}
                                 </div>
-
                                 <div class="w-16 flex flex-col items-center justify-between bg-[#2b1d12] border-2 border-[#16110d] rounded-xl py-2 px-1">
-                                    <button type="button" onclick="rotateCh1TvDial()" title="Xoay núm cơ học chuyển kênh"
+                                    <button type="button" onclick="rotateCh1TvDial()"
                                         class="w-11 h-11 rounded-full bg-[#c99e48] border-2 border-[#16110d] flex items-center justify-center shadow cursor-pointer active:scale-95">
-                                        <div class="w-1.5 h-8 bg-[#16110d] rounded-full transition-transform duration-200"
-                                             style="transform: rotate(${dialAngles[G.tvChannel]}deg)"></div>
+                                        <div class="w-1.5 h-8 bg-[#16110d] rounded-full transition-transform duration-200" style="transform: rotate(${dialAngles[G.tvChannel]}deg)"></div>
                                     </button>
                                     <span class="text-[8px] font-black text-[#cbbba0]">CH DIAL</span>
                                     <button type="button" onclick="plugCh1Tv()"
@@ -2781,9 +2754,9 @@
                                 <div class="flex gap-1">
                                     ${[0, 1, 2].map(idx => `
                                         <button type="button" onclick="setCh1TvChannel(${idx})"
-                                            class="tactile-key px-2.5 py-1.5 rounded font-black text-[11px] cursor-pointer ${
-                                                G.tvPlugged && G.tvChannel === idx ? 'bg-[#c99e48] text-[#14100c]' : 'bg-[#2b241d] text-[#efe3c8]'
-                                            }">CH ${idx + 1}</button>
+                                            class="tactile-key px-2.5 py-1.5 rounded font-black text-[11px] cursor-pointer ${G.tvPlugged && G.tvChannel === idx ? 'bg-[#c99e48] text-[#14100c]' : 'bg-[#2b241d] text-[#efe3c8]'}">
+                                            CH ${idx + 1}
+                                        </button>
                                     `).join('')}
                                 </div>
                             </div>
@@ -2791,7 +2764,9 @@
                         ${G.zoomFeedback ? `<div class="mt-2.5 text-xs font-bold text-[#f2dfb6] bg-black/55 border border-[#c99e48]/55 rounded px-3 py-1.5 text-center max-w-xs">${G.zoomFeedback}</div>` : ''}
                     </div>
                 `;
-            } else if (zId === 'ch1_clock') {
+            }
+            /* ---------- CHAPTER I: ĐỒNG HỒ TREO TƯỜNG 204 ---------- */
+            else if (zId === 'ch1_clock') {
                 label.textContent = 'Cận cảnh • Đồng Hồ Treo Tường 204';
                 const hAng = ((G.clockHour % 12) + G.clockMin / 60) * 30;
                 const mAng = G.clockMin * 6;
@@ -2803,15 +2778,11 @@
                                 <span class="absolute right-2 text-[10px] font-black text-[#16110d]">3</span>
                                 <span class="absolute bottom-1 text-[10px] font-black text-[#16110d]">6</span>
                                 <span class="absolute left-2 text-[10px] font-black text-[#16110d]">9</span>
-
                                 ${G.clockGearInstalled
                                     ? `<div class="w-7 h-7 rounded-full border-2 border-dashed border-[#9e772e] opacity-70"></div>`
                                     : `<button type="button" onclick="installCh1ClockGear()" class="px-2 py-0.5 rounded bg-[#8a2424] text-[#efe3c8] text-[8px] font-black cursor-pointer">Thiếu bánh răng</button>`}
-
-                                <div class="absolute left-1/2 bottom-1/2 w-1.5 h-9 -ml-[3px] bg-[#16110d] rounded-full origin-bottom pointer-events-none"
-                                     style="transform: rotate(${hAng}deg)"></div>
-                                <div class="absolute left-1/2 bottom-1/2 w-1 h-12 -ml-[2px] bg-[#8a2424] rounded-full origin-bottom pointer-events-none"
-                                     style="transform: rotate(${mAng}deg)"></div>
+                                <div class="absolute left-1/2 bottom-1/2 w-1.5 h-9 -ml-[3px] bg-[#16110d] rounded-full origin-bottom pointer-events-none" style="transform: rotate(${hAng}deg)"></div>
+                                <div class="absolute left-1/2 bottom-1/2 w-1 h-12 -ml-[2px] bg-[#8a2424] rounded-full origin-bottom pointer-events-none" style="transform: rotate(${mAng}deg)"></div>
                                 <div class="w-3 h-3 rounded-full bg-[#c99e48] border border-[#16110d] z-10"></div>
                             </div>
 
@@ -2837,7 +2808,9 @@
                         ${G.zoomFeedback ? `<div class="mt-2.5 text-xs font-bold text-[#f2dfb6] bg-black/55 border border-[#c99e48]/55 rounded px-3 py-1.5 text-center max-w-xs">${G.zoomFeedback}</div>` : ''}
                     </div>
                 `;
-            } else if (zId === 'ch1_guitar') {
+            }
+            /* ---------- CHAPTER I: ĐÀN GUITAR YAMAHA 6 DÂY ---------- */
+            else if (zId === 'ch1_guitar') {
                 label.textContent = 'Cận cảnh • Đàn Guitar Yamaha 6 Dây';
                 const strings = [
                     { name: 'E2', freq: 164.8, thick: 'w-[3.5px]' },
@@ -2853,7 +2826,6 @@
                             <div class="w-28 h-28 rounded-full bg-[#140e09] border-4 border-[#c99e48] mx-auto my-2 flex items-center justify-center shadow-inner">
                                 <span class="text-[9px] font-serif-noir font-black text-[#cbbba0] tracking-widest">YAMAHA<br>204</span>
                             </div>
-
                             ${G.guitarSolved
                                 ? `${!G.greenCubeTaken
                                      ? `<button type="button" onclick="G.greenCubeTaken=true; addItem('cube_green'); renderScene();" class="tactile-key w-full py-2.5 rounded bg-[#2b593c] text-[#dcfce7] font-black text-xs cursor-pointer">Lấy Khối Thông II</button>`
@@ -2872,7 +2844,9 @@
                         </div>
                     </div>
                 `;
-            } else if (zId === 'ch1_drawer') {
+            }
+            /* ---------- CHAPTER I: NGĂN KÉO BÍ MẬT BÀN HỌP ---------- */
+            else if (zId === 'ch1_drawer') {
                 label.textContent = 'Cận cảnh • Ngăn Kéo Bí Mật Bàn Họp';
                 const symbols = ['❄️', '🎄', '🔔', '🦌'];
                 el.innerHTML = `
@@ -2885,8 +2859,7 @@
                                      ${!G.ch1DrawerTaken
                                          ? `<button type="button" onclick="G.ch1DrawerTaken=true; addItem('door_handle'); renderScene();"
                                               class="tactile-key w-full py-2.5 rounded bg-[#c99e48] text-[#14100c] font-black text-xs cursor-pointer flex items-center justify-center gap-2">
-                                              <span class="w-6 h-6 inline-block inline-item-icon">${getItemHtmlArt('door_handle')}</span>
-                                              <span>Lấy Tay nắm cửa đồng</span>
+                                              <span class="w-6 h-6 inline-block inline-item-icon">${ITEM_SVGS.door_handle}</span><span>Lấy Tay nắm cửa đồng</span>
                                             </button>`
                                          : `<div class="text-xs text-[#cbbba0]">Ngăn kéo đã trống.</div>`}
                                    </div>`
@@ -2898,44 +2871,52 @@
                                          </button>
                                      `).join('')}
                                    </div>
-                                   <button type="button" onclick="checkCh1Drawer()" class="tactile-key w-full py-2 rounded bg-[#c99e48] text-[#14100c] font-black text-xs cursor-pointer">
-                                     Kéo mở ngăn kéo
-                                   </button>`}
+                                   <button type="button" onclick="checkCh1Drawer()" class="tactile-key w-full py-2 rounded bg-[#c99e48] text-[#14100c] font-black text-xs cursor-pointer">Kéo mở ngăn kéo</button>`}
                         </div>
                         ${G.zoomFeedback ? `<div class="mt-2.5 text-xs font-bold text-[#f2dfb6] bg-black/55 border border-[#c99e48]/55 rounded px-3 py-1.5 text-center max-w-xs">${G.zoomFeedback}</div>` : ''}
                     </div>
                 `;
-            } else if (zId === 'ch1_goldy') {
+            }
+            /* ---------- CHAPTER I: GOLDY & THẺ CỔ ---------- */
+            else if (zId === 'ch1_goldy') {
                 label.textContent = 'Cận cảnh • Goldy & Thẻ Cổ Đồng';
                 addNote('Thẻ Cổ Goldy', 'Mặt dây chuyền đồng khắc biểu tượng: 🎄 (Cây Thông Noel)');
-                const goldyImgSrc = G.goldyFed
-                    ? getCharUrl('goldy_happy', 'image_b40ceb.png')
-                    : getCharUrl('goldy_angry', 'image_b40c2b.png');
                 el.innerHTML = `
                     <div class="zoom-backdrop">
                         <div class="w-full max-w-[288px] bg-[#211912] border-2 border-[#c99e48] rounded-xl p-4 text-center shadow-2xl">
                             <button type="button" onclick="onCh1InteractGoldyZoom()" class="mx-auto block cursor-pointer active:scale-95 transition">
-                                <img src="${goldyImgSrc}" alt="Goldy" class="w-28 h-28 object-contain mx-auto" onerror="this.style.display='none'">
+                                <svg viewBox="0 0 120 120" class="w-28 h-28 mx-auto">
+                                    <circle cx="28" cy="34" r="20" fill="#dfd0b4" stroke="#16110d" stroke-width="3"/>
+                                    <circle cx="92" cy="34" r="20" fill="#dfd0b4" stroke="#16110d" stroke-width="3"/>
+                                    <circle cx="60" cy="64" r="38" fill="#e8dcc4" stroke="#16110d" stroke-width="3"/>
+                                    <circle cx="46" cy="57" r="5.5" fill="#16110d"/>
+                                    <circle cx="74" cy="57" r="5.5" fill="#16110d"/>
+                                    <ellipse cx="60" cy="68" rx="6.5" ry="4.5" fill="#16110d"/>
+                                    ${G.goldyFed
+                                        ? `<path d="M50 74 Q60 91 70 74 Z" fill="#b84a62" stroke="#16110d" stroke-width="2"/>`
+                                        : `<path d="M36 46 L54 53 M84 46 L66 53" stroke="#7d2222" stroke-width="4.5" stroke-linecap="round"/>
+                                           <path d="M50 81 Q60 70 70 81" fill="none" stroke="#7d2222" stroke-width="4" stroke-linecap="round"/>`}
+                                    <polygon points="40,16 80,16 60,-8" fill="#8a2424" stroke="#16110d" stroke-width="2.2"/>
+                                    <rect x="37" y="13" width="46" height="7" rx="3" fill="#e8dcc4" stroke="#16110d" stroke-width="1.8"/>
+                                </svg>
                             </button>
                             <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#2e2116] border border-[#c99e48] text-xs font-black text-[#f2dfb6] my-2">
                                 <span>Thẻ cổ khắc hình:</span><span class="text-base">🎄</span>
                             </div>
                             ${G.goldyFed
                                 ? `${!G.redCubeTaken
-                                     ? `<button type="button" onclick="G.redCubeTaken=true; addItem('cube_red'); renderScene();"
-                                          class="tactile-key w-full py-2.5 rounded bg-[#7a2424] text-[#fee2e2] font-black text-xs cursor-pointer mt-1">
-                                          Nhặt Khối Santa III
-                                        </button>`
+                                     ? `<button type="button" onclick="G.redCubeTaken=true; addItem('cube_red'); renderScene();" class="tactile-key w-full py-2.5 rounded bg-[#7a2424] text-[#fee2e2] font-black text-xs cursor-pointer mt-1">Nhặt Khối Santa III</button>`
                                      : `<div class="text-xs text-[#69c98a] font-bold mt-1">Goldy vẫy đuôi vui vẻ!</div>`}`
-                                : `<button type="button" onclick="onCh1InteractGoldyZoom()"
-                                     class="tactile-key w-full py-2 rounded bg-[#3b2d1f] border border-[#c99e48] text-xs font-extrabold text-[#f2dfb6] cursor-pointer mt-1">
+                                : `<button type="button" onclick="onCh1InteractGoldyZoom()" class="tactile-key w-full py-2 rounded bg-[#3b2d1f] border border-[#c99e48] text-xs font-extrabold text-[#f2dfb6] cursor-pointer mt-1">
                                      ${G.selectedItem === 'soft_bone' ? '🍖 Đưa Bánh Thưởng Mềm cho Goldy' : '🖐️ Chạm xoa đầu Goldy'}
                                    </button>`}
                         </div>
                         ${G.zoomFeedback ? `<div class="mt-2.5 text-xs font-bold text-[#f2dfb6] bg-black/55 border border-[#c99e48]/55 rounded px-3 py-1.5 text-center max-w-xs">${G.zoomFeedback}</div>` : ''}
                     </div>
                 `;
-            } else if (zId === 'ch1_door') {
+            }
+            /* ---------- CHAPTER I: CÁNH CỬA PHÒNG 204 ---------- */
+            else if (zId === 'ch1_door') {
                 label.textContent = 'Cận cảnh • Cánh Cửa Phòng 204';
                 addNote('Vòng Nguyệt Quế Cửa Đông', 'Trên vòng nguyệt quế có gắn: 🔔 (Chuông Vàng) và 🦌 (Tuần Lộc)');
                 el.innerHTML = `
@@ -2944,7 +2925,6 @@
                             <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#142926] border border-[#c99e48] text-xs font-extrabold text-[#efe3c8] mb-3">
                                 <span>Vòng Nguyệt Quế gắn:</span><span>🔔 &amp; 🦌</span>
                             </div>
-
                             <div class="grid grid-cols-3 gap-2 mb-3">
                                 <button type="button" onclick="insertCh1DoorCube('blue')"
                                     class="tactile-key h-16 rounded-lg border-2 ${G.doorCubes.blue ? 'bg-[#315778] border-[#93c5fd]' : 'bg-[#121c1a] border-[#6ba4d4]'} flex flex-col items-center justify-center cursor-pointer">
@@ -2962,7 +2942,6 @@
                                     <span class="text-[9px] text-[#cbbba0]">${G.doorCubes.red ? 'Đã lắp' : 'Trống'}</span>
                                 </button>
                             </div>
-
                             <button type="button" onclick="onCh1DoorHandleAction()"
                                 class="tactile-key w-full py-2.5 rounded-lg ${G.doorHandleInstalled ? 'bg-[#c99e48] text-[#14100c]' : 'bg-[#142926] text-[#f2dfb6] border border-[#c99e48]'} font-black text-xs cursor-pointer">
                                 ${G.doorHandleInstalled ? '🚪 Vặn tay nắm mở cửa thoát ra!' : '🔧 Lắp Tay nắm cửa đồng vào ổ khóa'}
@@ -2971,7 +2950,10 @@
                         ${G.zoomFeedback ? `<div class="mt-2.5 text-xs font-bold text-[#f2dfb6] bg-black/55 border border-[#c99e48]/55 rounded px-3 py-1.5 text-center max-w-xs">${G.zoomFeedback}</div>` : ''}
                     </div>
                 `;
-            } else if (zId === 'ch2_board') {
+            }
+
+            /* ---------- CHAPTER II ZOOMS ---------- */
+            else if (zId === 'ch2_board') {
                 label.textContent = 'Cận cảnh • Bảng Trắng Dính Mực';
                 if (G.ch2BoardCleaned) {
                     addNote('Hệ Phương Trình Bảng Trắng', '★ + ★ + ☾ = 16 | ☾ + ❄ = 11 | ★ − ❄ = 1 (Mã: ★ ☾ ❄)');
@@ -3029,13 +3011,11 @@
                             <div class="text-xs font-extrabold text-[#e3b448] mb-3">Đĩa trái: ${totalW}g  •  Đối trọng phải: 11g</div>
                             <div class="relative h-20 flex items-center justify-center mb-3">
                                 <div class="w-2.5 h-16 bg-[#c99e48] border border-[#16110d]"></div>
-                                <div class="absolute top-3 w-48 h-2 bg-[#e3b448] border border-[#16110d] rounded transition-transform duration-300"
-                                     style="transform: rotate(${tiltDeg}deg)">
+                                <div class="absolute top-3 w-48 h-2 bg-[#e3b448] border border-[#16110d] rounded transition-transform duration-300" style="transform: rotate(${tiltDeg}deg)">
                                     <span class="absolute -left-2 top-2 px-1.5 py-0.5 rounded bg-[#14111a] border border-[#c99e48] text-[10px] font-black text-[#efe3c8]">${totalW}g</span>
                                     <span class="absolute -right-2 top-2 px-1.5 py-0.5 rounded bg-[#14111a] border border-[#c99e48] text-[10px] font-black text-[#e3b448]">11g</span>
                                 </div>
                             </div>
-
                             ${!G.ch2ScaleMelted
                                 ? `<button type="button" onclick="meltCh2Scale()" class="tactile-key w-full py-2.5 rounded bg-[#244354] border border-[#7dd3fc] text-xs font-extrabold text-[#e0f2fe] cursor-pointer">
                                      🧊 Đĩa cân trái bị đóng băng cứng!
@@ -3044,9 +3024,7 @@
                                     ? `${!G.ch2GoldCubeTaken
                                          ? `<button type="button" onclick="G.ch2GoldCubeTaken=true; addItem('mirror_cube_gold'); renderScene();" class="tactile-key w-full py-2.5 rounded bg-[#b08328] text-[#14100c] font-black text-xs cursor-pointer">Lấy Khối Gương Vàng</button>`
                                          : `<div class="text-xs text-[#e3b448] font-bold">Cân đã thăng bằng 11g = 11g!</div>`}`
-                                    : `<button type="button" onclick="placeCh2Weight()" class="tactile-key w-full py-2 rounded bg-[#c99e48] text-[#14100c] font-black text-xs cursor-pointer">
-                                         ⚖️ Đặt quả cân đang cầm lên đĩa trái
-                                       </button>`}
+                                    : `<button type="button" onclick="placeCh2Weight()" class="tactile-key w-full py-2 rounded bg-[#c99e48] text-[#14100c] font-black text-xs cursor-pointer">⚖️ Đặt quả cân đang cầm lên đĩa trái</button>`}
                         </div>
                         ${G.zoomFeedback ? `<div class="mt-2.5 text-xs font-bold text-[#f2dfb6] bg-black/55 border border-[#c99e48]/55 rounded px-3 py-1.5 text-center max-w-xs">${G.zoomFeedback}</div>` : ''}
                     </div>
@@ -3095,12 +3073,7 @@
                 `;
             } else if (zId === 'ch2_drawer') {
                 label.textContent = 'Cận cảnh • Ngăn Kéo La Bàn Gương';
-                const dirs = [
-                    { k: 'up', lbl: '▲' },
-                    { k: 'left', lbl: '◀' },
-                    { k: 'down', lbl: '▼' },
-                    { k: 'right', lbl: '▶' }
-                ];
+                const dirs = [{ k: 'up', lbl: '▲' }, { k: 'left', lbl: '◀' }, { k: 'down', lbl: '▼' }, { k: 'right', lbl: '▶' }];
                 el.innerHTML = `
                     <div class="zoom-backdrop">
                         <div class="w-full max-w-[288px] bg-[#241d30] border-4 border-[#16110d] rounded-xl p-4 text-center shadow-2xl">
@@ -3113,10 +3086,7 @@
                                      : `<div class="text-xs text-[#cbbba0]">Ngăn kéo gương đã trống.</div>`}`
                                 : `<div class="text-xs font-extrabold text-[#e2d6f3] mb-2">Bấm đúng thứ tự 4 hướng la bàn (${G.ch2DrawerSeq.length}/4):</div>
                                    <div class="grid grid-cols-2 gap-2">
-                                     ${dirs.map(d => `
-                                         <button type="button" onclick="pressCh2Compass('${d.k}')"
-                                             class="tactile-key py-3 rounded bg-[#352b47] border border-[#9f86c0] text-lg font-black text-[#efe3c8] cursor-pointer">${d.lbl}</button>
-                                     `).join('')}
+                                     ${dirs.map(d => `<button type="button" onclick="pressCh2Compass('${d.k}')" class="tactile-key py-3 rounded bg-[#352b47] border border-[#9f86c0] text-lg font-black text-[#efe3c8] cursor-pointer">${d.lbl}</button>`).join('')}
                                    </div>`}
                         </div>
                     </div>
@@ -3143,7 +3113,6 @@
                                     <span class="text-[9px] text-[#4a4035]">${G.ch2MirrorCubes.white ? 'Trắng' : 'Trống'}</span>
                                 </button>
                             </div>
-
                             <button type="button" onclick="onCh2DoorKnobAction()"
                                 class="tactile-key w-full py-2.5 rounded-lg ${G.ch2DoorKnobInstalled ? 'bg-[#9f86c0] text-[#120e17]' : 'bg-[#1b1626] text-[#e2d6f3] border border-[#9f86c0]'} font-black text-xs cursor-pointer">
                                 ${G.ch2DoorKnobInstalled ? '🚪 Vặn tay nắm pha lê rời khỏi gương!' : '💎 Lắp Tay nắm pha lê vào cửa gương'}
@@ -3152,7 +3121,10 @@
                         ${G.zoomFeedback ? `<div class="mt-2.5 text-xs font-bold text-[#f2dfb6] bg-black/55 border border-[#c99e48]/55 rounded px-3 py-1.5 text-center max-w-xs">${G.zoomFeedback}</div>` : ''}
                     </div>
                 `;
-            } else if (zId === 'ch3_colorbox') {
+            }
+
+            /* ---------- CHAPTER III ZOOMS ---------- */
+            else if (zId === 'ch3_colorbox') {
                 label.textContent = 'Cận cảnh • Tủ Khóa 4 Màu Pháo Hoa';
                 const btns = [
                     { id: 'blue',   label: 'Xanh Dương', bg: 'bg-[#2b588c] border-[#7dd3fc]' },
@@ -3166,28 +3138,20 @@
                             <div class="text-xs font-extrabold text-[#e3b448] mb-2">Hộp Khóa Ánh Sáng Đêm Giao Thừa</div>
                             <div class="flex justify-center gap-2 mb-3">
                                 ${[0, 1, 2, 3].map(idx => `
-                                    <span class="w-3.5 h-3.5 rounded-full border border-[#16110d] ${
-                                        G.ch3ColorUnlocked || idx < G.ch3ColorSeq.length
-                                            ? 'bg-[#69c98a] shadow-[0_0_8px_#69c98a]'
-                                            : 'bg-[#14110e]'
-                                    }"></span>
+                                    <span class="w-3.5 h-3.5 rounded-full border border-[#16110d] ${G.ch3ColorUnlocked || idx < G.ch3ColorSeq.length ? 'bg-[#69c98a] shadow-[0_0_8px_#69c98a]' : 'bg-[#14110e]'}"></span>
                                 `).join('')}
                             </div>
-
                             ${G.ch3ColorUnlocked
                                 ? `${!G.ch3KnifeTaken
                                      ? `<button type="button" onclick="G.ch3KnifeTaken=true; addItem('cake_knife'); renderScene();"
                                           class="tactile-key w-full py-3 rounded bg-[#c99e48] text-[#14100c] font-black text-xs cursor-pointer flex items-center justify-center gap-2">
-                                          <span class="w-6 h-6 inline-block inline-item-icon">${getItemHtmlArt('cake_knife')}</span>
-                                          <span>Lấy Dao cắt bánh bạc</span>
+                                          <span class="w-6 h-6 inline-block inline-item-icon">${ITEM_SVGS.cake_knife}</span><span>Lấy Dao cắt bánh bạc</span>
                                         </button>`
                                      : `<div class="text-xs text-[#cbbba0] py-3">Tủ khóa màu đã trống.</div>`}`
                                 : `<div class="grid grid-cols-2 gap-2">
                                      ${btns.map(b => `
                                          <button type="button" onclick="pressCh3Color('${b.id}')"
-                                             class="tactile-key py-3 rounded-lg border-2 ${b.bg} font-black text-xs text-[#efe3c8] cursor-pointer">
-                                             ${b.label}
-                                         </button>
+                                             class="tactile-key py-3 rounded-lg border-2 ${b.bg} font-black text-xs text-[#efe3c8] cursor-pointer">${b.label}</button>
                                      `).join('')}
                                    </div>`}
                         </div>
@@ -3214,35 +3178,33 @@
                                      <span class="w-2.5 h-2.5 rounded-full bg-[#9aa5ad] border border-[#16110d] absolute bottom-2 left-2"></span>
                                      <span class="w-2.5 h-2.5 rounded-full bg-[#9aa5ad] border border-[#16110d] absolute bottom-2 right-2"></span>
                                      <div class="text-xs font-bold text-[#cbbba0] mb-3">Nắp tủ cầu dao đang bắt chặt 4 con ốc</div>
-                                     <button type="button" onclick="openCh3Breaker()"
-                                         class="tactile-key px-4 py-2 rounded bg-[#c99e48] text-[#14100c] font-black text-xs cursor-pointer">
+                                     <button type="button" onclick="openCh3Breaker()" class="tactile-key px-4 py-2 rounded bg-[#c99e48] text-[#14100c] font-black text-xs cursor-pointer">
                                          Tháo ốc mở nắp tủ điện
                                      </button>
                                    </div>`
                                 : `<div class="mb-3 p-2 rounded-lg bg-[#17191c] border border-[#6e583f] flex items-center justify-between gap-2">
-                                       <span class="text-[11px] font-extrabold text-[#e8dcc4]">Khay Cầu Chì:</span>
-                                       ${G.ch3FuseInserted
-                                           ? `<span class="px-2.5 py-1 rounded bg-[#2b593c] border border-[#69c98a] text-[11px] font-black text-[#dcfce7]">⚡ Cầu chì 20A: ĐÃ LẮP</span>`
-                                           : `<button type="button" onclick="insertCh3Fuse()"
-                                                class="tactile-key px-3 py-1.5 rounded bg-[#7d2222] text-[#f2dfb6] font-black text-[11px] cursor-pointer">
-                                                Lắp Cầu chì 20A
-                                              </button>`}
+                                     <span class="text-[11px] font-extrabold text-[#e8dcc4]">Khay Cầu Chì:</span>
+                                     ${G.ch3FuseInserted
+                                         ? `<span class="px-2.5 py-1 rounded bg-[#2b593c] border border-[#69c98a] text-[11px] font-black text-[#dcfce7]">⚡ Cầu chì 20A: ĐÃ LẮP</span>`
+                                         : `<button type="button" onclick="insertCh3Fuse()" class="tactile-key px-3 py-1.5 rounded bg-[#7d2222] text-[#f2dfb6] font-black text-[11px] cursor-pointer">
+                                              Lắp Cầu chì 20A
+                                            </button>`}
                                    </div>
 
                                    <div class="grid grid-cols-4 gap-2 mb-2.5">
-                                       ${labels.map((lb, idx) => {
-                                           const isUp = G.ch3Switches[idx];
-                                           return `
-                                               <button type="button" onclick="toggleCh3Switch(${idx})"
-                                                   class="p-2 rounded-lg bg-[#14110e] border-2 ${isUp ? 'border-[#69c98a]' : 'border-[#6e583f]'} flex flex-col items-center cursor-pointer active:scale-95">
-                                                   <span class="text-xs font-black text-[#efe3c8] mb-1">${lb}</span>
-                                                   <div class="w-6 h-12 rounded bg-[#26221e] border border-[#16110d] p-0.5 flex flex-col ${isUp ? 'justify-start' : 'justify-end'}">
-                                                       <div class="w-full h-5 rounded-sm ${isUp ? 'bg-[#3b8c5a]' : 'bg-[#8a2424]'} border border-[#16110d]"></div>
-                                                   </div>
-                                                   <span class="text-xs font-black mt-1 ${isUp ? 'text-[#69c98a]' : 'text-[#d97757]'}">${isUp ? '↑' : '↓'}</span>
-                                               </button>
-                                           `;
-                                       }).join('')}
+                                     ${labels.map((lb, idx) => {
+                                         const isUp = G.ch3Switches[idx];
+                                         return `
+                                             <button type="button" onclick="toggleCh3Switch(${idx})"
+                                                 class="p-2 rounded-lg bg-[#14110e] border-2 ${isUp ? 'border-[#69c98a]' : 'border-[#6e583f]'} flex flex-col items-center cursor-pointer active:scale-95">
+                                                 <span class="text-xs font-black text-[#efe3c8] mb-1">${lb}</span>
+                                                 <div class="w-6 h-12 rounded bg-[#26221e] border border-[#16110d] p-0.5 flex flex-col ${isUp ? 'justify-start' : 'justify-end'}">
+                                                     <div class="w-full h-5 rounded-sm ${isUp ? 'bg-[#3b8c5a]' : 'bg-[#8a2424]'} border border-[#16110d]"></div>
+                                                 </div>
+                                                 <span class="text-xs font-black mt-1 ${isUp ? 'text-[#69c98a]' : 'text-[#d97757]'}">${isUp ? '↑' : '↓'}</span>
+                                             </button>
+                                         `;
+                                     }).join('')}
                                    </div>`}
                         </div>
                         ${G.zoomFeedback ? `<div class="mt-2.5 text-xs font-bold text-[#f2dfb6] bg-black/55 border border-[#c99e48]/55 rounded px-3 py-1.5 text-center max-w-xs">${G.zoomFeedback}</div>` : ''}
@@ -3251,11 +3213,21 @@
             } else if (zId === 'ch3_goldy') {
                 label.textContent = 'Cận cảnh • Goldy Santa & Khăn Quàng Thêu';
                 addNote('Khăn Quàng Thêu Goldy Santa', 'Họa tiết trên khăn quàng: ❄ = 2  |  🎄 = 4  |  🦌 = 1  |  🔔 = 3');
-                const santaUrl = getCharUrl('goldy_santa', getCharUrl('goldy_happy', 'image_b40ceb.png'));
                 el.innerHTML = `
                     <div class="zoom-backdrop">
                         <div class="w-full max-w-[295px] bg-[#241814] border-2 border-[#c99e48] rounded-xl p-4 text-center shadow-2xl">
-                            <img src="${santaUrl}" alt="Goldy Santa" class="w-24 h-24 object-contain mx-auto mb-2" onerror="this.style.display='none'">
+                            <svg viewBox="0 0 120 120" class="w-24 h-24 mx-auto mb-2">
+                                <circle cx="28" cy="34" r="20" fill="#dfd0b4" stroke="#16110d" stroke-width="3"/>
+                                <circle cx="92" cy="34" r="20" fill="#dfd0b4" stroke="#16110d" stroke-width="3"/>
+                                <circle cx="60" cy="64" r="38" fill="#e8dcc4" stroke="#16110d" stroke-width="3"/>
+                                <circle cx="46" cy="57" r="5.5" fill="#16110d"/>
+                                <circle cx="74" cy="57" r="5.5" fill="#16110d"/>
+                                <ellipse cx="60" cy="68" rx="6.5" ry="4.5" fill="#16110d"/>
+                                <path d="M50 74 Q60 91 70 74 Z" fill="#b84a62" stroke="#16110d" stroke-width="2"/>
+                                <polygon points="40,16 80,16 60,-8" fill="#8a2424" stroke="#16110d" stroke-width="2.2"/>
+                                <rect x="37" y="13" width="46" height="7" rx="3" fill="#e8dcc4" stroke="#16110d" stroke-width="1.8"/>
+                                <path d="M32 95 Q60 110 88 95 L92 112 Q60 122 28 112 Z" fill="#8a2424" stroke="#16110d" stroke-width="2.2"/>
+                            </svg>
                             <div class="text-xs font-extrabold text-[#e3b448] mb-2">Họa Tiết Thêu Trên Khăn Quàng Đỏ:</div>
                             <div class="grid grid-cols-4 gap-1.5 bg-[#140e0c] border border-[#c99e48]/60 rounded-lg p-2.5 mb-2">
                                 <div><div class="text-lg">❄</div><div class="text-xs font-black text-[#efe3c8]">× 2</div></div>
@@ -3277,8 +3249,7 @@
                                 ? `${!G.ch3DrawerTaken
                                      ? `<button type="button" onclick="G.ch3DrawerTaken=true; addItem('santa_gold_key'); renderScene();"
                                           class="tactile-key w-full py-2.5 rounded bg-[#e3b448] text-[#14100c] font-black text-xs cursor-pointer flex items-center justify-center gap-2">
-                                          <span class="w-6 h-6 inline-block inline-item-icon">${getItemHtmlArt('santa_gold_key')}</span>
-                                          <span>Lấy Chìa khóa vàng Santa</span>
+                                          <span class="w-6 h-6 inline-block inline-item-icon">${ITEM_SVGS.santa_gold_key}</span><span>Lấy Chìa khóa vàng Santa</span>
                                         </button>`
                                      : `<div class="text-xs text-[#cbbba0]">Ngăn kéo bàn tiệc đã trống.</div>`}`
                                 : `<div class="grid grid-cols-4 gap-2 mb-3">
@@ -3304,7 +3275,6 @@
                                 class="tactile-key w-full py-2 mb-2.5 rounded border ${G.ch3GiftKeyInserted ? 'bg-[#2b593c] border-[#69c98a] text-[#dcfce7]' : 'bg-[#21110e] border-[#c99e48] text-[#f2dfb6]'} text-xs font-extrabold cursor-pointer">
                                 ${G.ch3GiftKeyInserted ? '🔑 Ổ khóa vàng: ĐÃ MỞ CHỐT' : '🔒 Cắm Chìa khóa vàng vào ổ khóa bên cạnh'}
                             </button>
-
                             ${!G.ch3PowerOn
                                 ? `<div class="text-xs font-bold text-[#f2b8b5] py-4 bg-black/35 rounded">Bàn phím điện tử đang mất điện! Hãy khôi phục điện 220V ở Tường Đông trước.</div>`
                                 : `<div class="bg-[#120b0b] border-2 border-[#c99e48] rounded py-2 mb-3 font-mono text-xl font-black text-[#e3b448] tracking-[0.35em]">
@@ -3324,7 +3294,7 @@
         }
 
         /* =========================================================
-           15. HÀM XỬ LÝ CHI TIẾT CÁC BẢNG ZOOM & CƠ CHẾ TƯƠNG TÁC
+           14. HÀM XỬ LÝ CHI TIẾT CÁC BẢNG ZOOM
            ========================================================= */
         function onCh1InteractBoard(idx) {
             if (!G.boardUnscrewed[idx]) {
@@ -3351,9 +3321,8 @@
 
         function pressCh1SafeKey(k) {
             SoundNoir.click();
-            if (k === 'C') {
-                G.safeInput = '';
-            } else if (k === 'OK') {
+            if (k === 'C') G.safeInput = '';
+            else if (k === 'OK') {
                 if (G.safeInput === '3104') {
                     G.safeUnlocked = true;
                     SoundNoir.solve();
@@ -3363,9 +3332,7 @@
                     setSubtitle(`Sai mật mã "${G.safeInput}"!`);
                     G.safeInput = '';
                 }
-            } else if (G.safeInput.length < 4) {
-                G.safeInput += k;
-            }
+            } else if (G.safeInput.length < 4) G.safeInput += k;
             renderScene();
         }
 
@@ -3566,6 +3533,7 @@
             }
         }
 
+        /* ---------- CHAPTER II ZOOM HANDLERS ---------- */
         function cleanCh2Board() {
             if (G.selectedItem === 'cloth') {
                 removeItem('cloth');
@@ -3591,9 +3559,7 @@
                     setSubtitle(`Sai mật mã "${G.ch2SafeInput}"!`);
                     G.ch2SafeInput = '';
                 }
-            } else if (G.ch2SafeInput.length < 3) {
-                G.ch2SafeInput += k;
-            }
+            } else if (G.ch2SafeInput.length < 3) G.ch2SafeInput += k;
             renderScene();
         }
 
@@ -3714,6 +3680,7 @@
             }
         }
 
+        /* ---------- CHAPTER III ZOOM HANDLERS ---------- */
         function pressCh3Color(col) {
             SoundNoir.click();
             G.ch3ColorSeq.push(col);
@@ -3820,14 +3787,12 @@
                     setSubtitle(`Sai mật mã "${G.ch3GiftInput}"!`);
                     G.ch3GiftInput = '';
                 }
-            } else if (G.ch3GiftInput.length < 4) {
-                G.ch3GiftInput += k;
-            }
+            } else if (G.ch3GiftInput.length < 4) G.ch3GiftInput += k;
             renderScene();
         }
 
         /* =========================================================
-           16. BÀN PHÍM PC & VUỐT NGANG TRÊN ĐIỆN THOẠI
+           15. BÀN PHÍM PC, VUỐT NGANG MOBILE & FULL-SCREEN LANDSCAPE
            ========================================================= */
         window.addEventListener('keydown', (e) => {
             if (!G.started || G.finished) return;
@@ -3863,16 +3828,63 @@
             const c1 = document.getElementById('coverCube1');
             const c2 = document.getElementById('coverCube2');
             const c3 = document.getElementById('coverCube3');
-            if (c1) c1.innerHTML = getItemHtmlArt('cube_blue');
-            if (c2) c2.innerHTML = getItemHtmlArt('cube_green');
-            if (c3) c3.innerHTML = getItemHtmlArt('cube_red');
+            if (c1) c1.innerHTML = ITEM_SVGS.cube_blue;
+            if (c2) c2.innerHTML = ITEM_SVGS.cube_green;
+            if (c3) c3.innerHTML = ITEM_SVGS.cube_red;
         }
+
+        function isFullscreenActive() {
+            return Boolean(document.fullscreenElement || document.webkitFullscreenElement);
+        }
+
+        function updateFullscreenButtons() {
+            const active = isFullscreenActive();
+            const mBtn = document.getElementById('menuFsBtn');
+            const hBtn = document.getElementById('hudFsBtn');
+            if (mBtn) mBtn.textContent = active ? '⛶ Đang Toàn Màn Hình Ngang ✓' : '⛶ Bật Toàn Màn Hình Ngang';
+            if (hBtn) hBtn.textContent = active ? '🗗' : '⛶';
+        }
+
+        async function enterLandscapeFullscreen() {
+            try {
+                const el = document.documentElement;
+                if (!isFullscreenActive()) {
+                    if (el.requestFullscreen) await el.requestFullscreen();
+                    else if (el.webkitRequestFullscreen) await el.webkitRequestFullscreen();
+                }
+            } catch (e) {}
+
+            try {
+                if (screen.orientation && screen.orientation.lock) {
+                    await screen.orientation.lock('landscape');
+                }
+            } catch (e) {}
+
+            updateFullscreenButtons();
+        }
+
+        async function toggleFullscreen() {
+            SoundNoir.init();
+            SoundNoir.click();
+            if (isFullscreenActive()) {
+                try {
+                    if (document.exitFullscreen) await document.exitFullscreen();
+                    else if (document.webkitExitFullscreen) await document.webkitExitFullscreen();
+                } catch (e) {}
+            } else {
+                await enterLandscapeFullscreen();
+            }
+            updateFullscreenButtons();
+        }
+
+        document.addEventListener('fullscreenchange', updateFullscreenButtons);
+        document.addEventListener('webkitfullscreenchange', updateFullscreenButtons);
 
         window.addEventListener('DOMContentLoaded', () => {
             initCoverArt();
-            AssetLoader.init();
             initAmbientSnowAndDust();
             initMobileSwipeTurn();
+            updateFullscreenButtons();
         });
     </script>
 </body>
