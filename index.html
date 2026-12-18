@@ -144,17 +144,39 @@
             top: 50%;
             transform: translateY(-50%);
             z-index: 25;
-            width: 34px;
-            height: 66px;
-            background: linear-gradient(180deg, rgba(28, 22, 17, 0.9), rgba(14, 11, 8, 0.95));
-            border: 1.5px solid rgba(201, 158, 72, 0.8);
+            width: 44px;
+            height: 84px;
+            background: linear-gradient(180deg, rgba(28, 22, 17, 0.92), rgba(14, 11, 8, 0.96));
+            border: 2px solid rgba(201, 158, 72, 0.85);
             color: var(--rl-paper);
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 16px;
+            font-size: 20px;
             cursor: pointer;
             transition: background 0.16s ease, border-color 0.16s ease;
+        }
+        @media (min-width: 640px) {
+            .nav-arrow-btn {
+                width: 54px;
+                height: 104px;
+                font-size: 25px;
+            }
+        }
+        .nav-arrow-btn:hover {
+            background: rgba(35, 89, 82, 0.92);
+            border-color: #f5dfb0;
+            color: #fff;
+        }
+        .nav-arrow-left {
+            left: 0;
+            border-left: none;
+            border-radius: 0 12px 12px 0;
+        }
+        .nav-arrow-right {
+            right: 0;
+            border-right: none;
+            border-radius: 12px 0 0 12px;
         }
         @media (min-width: 640px) {
             .nav-arrow-btn {
@@ -244,16 +266,16 @@
         .zoom-backdrop {
             width: 100%;
             min-height: 100%;
-            background: radial-gradient(circle at center, rgba(34, 28, 22, 0.96) 0%, rgba(12, 10, 8, 0.99) 100%);
+            background: radial-gradient(circle at center, rgba(34, 28, 22, 0.97) 0%, rgba(12, 10, 8, 0.99) 100%);
             display: flex;
             flex-direction: column;
             align-items: center;
             justify-content: center;
-            padding: 3.1rem 0.85rem 2.4rem;
+            padding: 3.35rem 1rem 2.6rem;
         }
 
         .tactile-key {
-            box-shadow: 0 3px 0 #0d0a08, inset 0 1px 0 rgba(255, 255, 255, 0.2);
+            box-shadow: 0 3px 0 #0d0a08, inset 0 1px 0 rgba(255, 255, 255, 0.22);
             transition: transform 0.06s ease, box-shadow 0.06s ease, filter 0.1s ease;
         }
         .tactile-key:active {
@@ -469,7 +491,7 @@
     <!-- =============================================================
          MÀN HÌNH 2: FULL-SCREEN LANDSCAPE (PHÒNG CHÍNH + TÚI ĐỒ DỌC)
          ============================================================= -->
-    <div id="gameScreen" class="hidden fixed inset-0 z-10 w-screen h-[100dvh] flex flex-row items-stretch justify-between safe-screen-pad gap-1.5 sm:gap-2 overflow-hidden">
+    <div id="gameScreen" class="hidden fixed inset-0 z-10 w-full h-[100dvh] flex flex-row items-stretch justify-between safe-screen-pad gap-1.5 sm:gap-2 overflow-hidden">
 
         <!-- KHU VỰC TRÁI / TRUNG TÂM: KHUNG PHÒNG FULL-SCREEN + HUD NỔI -->
         <main class="flex-1 min-w-0 h-full relative flex items-center justify-center">
@@ -477,31 +499,31 @@
                 <div id="sceneContainer" class="room-stage-8x5"></div>
 
                 <!-- 1. THANH HUD NỔI GỌN Ở MÉP TRÊN PHÒNG -->
-                <header class="absolute top-2 left-2 right-2 z-25 pointer-events-none flex items-center justify-between gap-1.5">
-                    <div class="pointer-events-auto flex items-center gap-1.5 min-w-0 bg-[#17130f]/90 backdrop-blur-sm border border-[#6e583f] rounded-lg px-2 py-1 shadow-lg">
+                <header class="absolute top-2 left-2 right-2 z-25 pointer-events-none flex items-center justify-between gap-2">
+                    <div class="pointer-events-auto flex items-center gap-2 min-w-0 bg-[#17130f]/92 backdrop-blur-sm border-2 border-[#6e583f] rounded-xl px-2.5 py-1.5 shadow-lg">
                         <button type="button" onclick="returnToMenu()"
-                            class="px-2 py-0.5 rounded bg-[#261f18] hover:bg-[#362c22] border border-[#6e583f] text-[10px] sm:text-xs font-bold text-[#e6d7bd] cursor-pointer shrink-0">
+                            class="px-2.5 py-1 rounded-lg bg-[#261f18] hover:bg-[#362c22] border border-[#6e583f] text-xs sm:text-sm font-bold text-[#e6d7bd] cursor-pointer shrink-0">
                             ☰ Menu
                         </button>
-                        <span id="hudChapterBadge" class="px-1.5 py-0.5 rounded bg-[#235952]/85 border border-[#62a89e]/60 text-[#d5ede9] text-[10px] sm:text-xs font-extrabold shrink-0">
+                        <span id="hudChapterBadge" class="px-2 py-0.5 rounded bg-[#235952]/85 border border-[#62a89e]/60 text-[#d5ede9] text-xs sm:text-sm font-extrabold shrink-0">
                             CH.I
                         </span>
-                        <span id="hudWallLabel" class="text-[11px] sm:text-sm font-extrabold text-[#f2dfb6] truncate">
+                        <span id="hudWallLabel" class="text-xs sm:text-base font-extrabold text-[#f2dfb6] truncate">
                             Tường Tây • TV &amp; Khẩu Hiệu
                         </span>
                     </div>
 
-                    <div class="pointer-events-auto flex items-center gap-1.5 shrink-0 bg-[#17130f]/90 backdrop-blur-sm border border-[#6e583f] rounded-lg px-2 py-1 shadow-lg">
+                    <div class="pointer-events-auto flex items-center gap-2 shrink-0 bg-[#17130f]/92 backdrop-blur-sm border-2 border-[#6e583f] rounded-xl px-2.5 py-1.5 shadow-lg">
                         <button type="button" onclick="openJournal()"
-                            class="px-2 py-0.5 rounded bg-[#2b2114] hover:bg-[#3d2f1d] border border-[#c99e48] text-[#f2dfb6] text-[10px] sm:text-xs font-extrabold flex items-center gap-1 cursor-pointer active:scale-95">
+                            class="px-3 py-1 rounded-lg bg-[#2b2114] hover:bg-[#3d2f1d] border border-[#c99e48] text-[#f2dfb6] text-xs sm:text-sm font-extrabold flex items-center gap-1.5 cursor-pointer active:scale-95">
                             <span>📓</span><span>Sổ Tay</span>
-                            <span id="journalCountBadge" class="px-1.5 rounded-full bg-[#c99e48] text-[#14100c] text-[10px] font-black">0</span>
+                            <span id="journalCountBadge" class="px-1.5 rounded-full bg-[#c99e48] text-[#14100c] text-xs font-black">0</span>
                         </button>
                         <button type="button" id="hudFsBtn" onclick="toggleFullscreen()"
-                            class="w-7 h-7 rounded bg-[#261f18] hover:bg-[#362c22] border border-[#6e583f] flex items-center justify-center text-xs text-[#f2dfb6] cursor-pointer"
+                            class="w-8 h-8 sm:w-9 sm:h-9 rounded-lg bg-[#261f18] hover:bg-[#362c22] border border-[#6e583f] flex items-center justify-center text-sm sm:text-base text-[#f2dfb6] cursor-pointer"
                             title="Bật/Tắt Toàn màn hình">⛶</button>
                         <button type="button" id="hudAudioBtn" onclick="toggleAudio()"
-                            class="w-7 h-7 rounded bg-[#261f18] hover:bg-[#362c22] border border-[#6e583f] flex items-center justify-center text-xs cursor-pointer"
+                            class="w-8 h-8 sm:w-9 sm:h-9 rounded-lg bg-[#261f18] hover:bg-[#362c22] border border-[#6e583f] flex items-center justify-center text-sm sm:text-base cursor-pointer"
                             title="Bật/Tắt âm thanh">🔊</button>
                     </div>
                 </header>
@@ -512,14 +534,14 @@
 
                 <!-- Nút lùi ra khỏi màn hình Zoom cận cảnh -->
                 <button id="btnZoomOut" type="button" onclick="closeZoom()"
-                    class="hidden absolute top-12 left-2.5 z-30 px-3 py-1.5 rounded bg-[#17130f]/95 hover:bg-[#235952] border border-[#c99e48] text-[#f2dfb6] text-xs font-extrabold flex items-center gap-1 shadow-xl cursor-pointer active:scale-95">
+                    class="hidden absolute top-14 sm:top-16 left-3 z-30 px-4 py-2 sm:px-5 sm:py-2.5 rounded-xl bg-[#17130f]/95 hover:bg-[#235952] border-2 border-[#c99e48] text-[#f2dfb6] text-xs sm:text-sm font-extrabold flex items-center gap-1.5 shadow-xl cursor-pointer active:scale-95">
                     <span>▼</span><span>Lùi ra</span>
                 </button>
 
                 <!-- 2. DẢI PHỤ ĐỀ QUAN SÁT NỔI Ở ĐÁY KHUNG PHÒNG -->
-                <div id="subtitleBox" class="absolute inset-x-10 bottom-2 z-20 pointer-events-none flex justify-center">
+                <div id="subtitleBox" class="absolute inset-x-12 bottom-2 z-20 pointer-events-none flex justify-center">
                     <div id="subtitleText"
-                        class="px-3 py-1 rounded-lg bg-[#14100c]/92 backdrop-blur-sm border border-[#c99e48]/60 text-[#efe3c8] text-[10px] sm:text-xs italic text-center max-w-full shadow-xl leading-snug">
+                        class="px-4 py-1.5 rounded-xl bg-[#14100c]/92 backdrop-blur-sm border border-[#c99e48]/65 text-[#efe3c8] text-xs sm:text-sm italic text-center max-w-full shadow-xl leading-snug">
                         ...
                     </div>
                 </div>
@@ -2752,6 +2774,7 @@
 
         /* =========================================================
            13. TẤT CẢ MÀN HÌNH ZOOM CẬN CẢNH (CH.I, CH.II, CH.III)
+           Phóng to toàn bộ bảng câu đố & nút tương tác dễ bấm
            ========================================================= */
         function renderZoomView(el, label, zId) {
             /* ---------- CHAPTER I: 3 TẤM KHẨU HIỆU ---------- */
@@ -2764,34 +2787,34 @@
                 ];
                 el.innerHTML = `
                     <div class="zoom-backdrop">
-                        <div class="grid grid-cols-3 gap-2.5 max-w-sm w-full mt-5 mb-3">
+                        <div class="grid grid-cols-3 gap-3 sm:gap-4 max-w-md sm:max-w-xl w-full mb-3">
                             ${boards.map(b => {
                                 const unscrewed = G.boardUnscrewed[b.idx];
                                 const flipped = G.boardFlipped[b.idx];
                                 return `
-                                    <div class="relative h-32 sm:h-36 rounded-lg bg-[#1c1611] border-2 border-[#c99e48]/70 flex flex-col items-center justify-center p-2 shadow-inner overflow-visible">
+                                    <div class="relative h-40 sm:h-48 rounded-xl bg-[#1c1611] border-2 border-[#c99e48]/80 flex flex-col items-center justify-center p-2.5 shadow-inner overflow-visible">
                                         <div class="text-center">
-                                            <div class="text-[9px] text-[#9c8c74] uppercase tracking-wider">Khắc tường</div>
-                                            <div class="font-serif-noir text-2xl sm:text-3xl font-black text-[#e3b448] drop-shadow">${b.roman}</div>
+                                            <div class="text-[10px] sm:text-xs text-[#9c8c74] uppercase tracking-wider">Khắc tường</div>
+                                            <div class="font-serif-noir text-3xl sm:text-5xl font-black text-[#e3b448] drop-shadow">${b.roman}</div>
                                             ${b.idx === 1 && !G.matchesTaken
                                                 ? `<button type="button" onclick="event.stopPropagation(); G.matchesTaken=true; addItem('matches'); renderScene();"
-                                                     class="mt-1.5 px-2 py-1 rounded bg-[#c99e48] text-[#14100c] font-black text-[10px] shadow cursor-pointer active:scale-95 flex items-center gap-1 mx-auto">
-                                                     <span class="w-4 h-4 inline-block inline-item-icon">${ITEM_SVGS.matches}</span><span>Lấy diêm</span>
+                                                     class="mt-2 px-3 py-1.5 rounded-lg bg-[#c99e48] text-[#14100c] font-black text-xs sm:text-sm shadow cursor-pointer active:scale-95 flex items-center gap-1.5 mx-auto">
+                                                     <span class="w-5 h-5 inline-block inline-item-icon">${ITEM_SVGS.matches}</span><span>Lấy diêm</span>
                                                    </button>`
                                                 : ''}
                                         </div>
 
                                         <button type="button" onclick="onCh1InteractBoard(${b.idx})"
-                                            class="slogan-board-card ${flipped ? 'flipped-up' : ''} absolute inset-0 rounded-lg ${b.bg} border-2 border-[#efe3c8] flex flex-col items-center justify-center p-1.5 text-center font-black text-[11px] sm:text-xs text-[#efe3c8] shadow-xl cursor-pointer">
+                                            class="slogan-board-card ${flipped ? 'flipped-up' : ''} absolute inset-0 rounded-xl ${b.bg} border-2 border-[#efe3c8] flex flex-col items-center justify-center p-2 text-center font-black text-sm sm:text-base text-[#efe3c8] shadow-xl cursor-pointer">
                                             ${!unscrewed ? `
-                                                <span class="w-2 h-2 rounded-full bg-[#c99e48] border border-[#16110d] absolute top-1.5 left-1.5"></span>
-                                                <span class="w-2 h-2 rounded-full bg-[#c99e48] border border-[#16110d] absolute top-1.5 right-1.5"></span>
-                                                <span class="w-2 h-2 rounded-full bg-[#c99e48] border border-[#16110d] absolute bottom-1.5 left-1.5"></span>
-                                                <span class="w-2 h-2 rounded-full bg-[#c99e48] border border-[#16110d] absolute bottom-1.5 right-1.5"></span>
+                                                <span class="w-3 h-3 rounded-full bg-[#c99e48] border border-[#16110d] absolute top-2 left-2"></span>
+                                                <span class="w-3 h-3 rounded-full bg-[#c99e48] border border-[#16110d] absolute top-2 right-2"></span>
+                                                <span class="w-3 h-3 rounded-full bg-[#c99e48] border border-[#16110d] absolute bottom-2 left-2"></span>
+                                                <span class="w-3 h-3 rounded-full bg-[#c99e48] border border-[#16110d] absolute bottom-2 right-2"></span>
                                             ` : ''}
                                             <span>${b.l1}</span>
                                             <span>${b.l2}</span>
-                                            <span class="mt-2 text-[9px] font-bold opacity-80 bg-black/30 px-1.5 py-0.5 rounded">
+                                            <span class="mt-2.5 text-[11px] sm:text-xs font-bold opacity-90 bg-black/35 px-2.5 py-1 rounded-md">
                                                 ${!unscrewed ? '🔩 Bắt ốc' : (flipped ? '▼ Hạ bảng' : '▲ Lật lên')}
                                             </span>
                                         </button>
@@ -2799,7 +2822,7 @@
                                 `;
                             }).join('')}
                         </div>
-                        ${G.zoomFeedback ? `<div class="text-xs font-bold text-[#f2dfb6] bg-black/55 border border-[#c99e48]/55 rounded px-3 py-1.5 text-center max-w-xs">${G.zoomFeedback}</div>` : ''}
+                        ${G.zoomFeedback ? `<div class="text-xs sm:text-sm font-bold text-[#f2dfb6] bg-black/65 border border-[#c99e48]/65 rounded-lg px-4 py-2 text-center max-w-md">${G.zoomFeedback}</div>` : ''}
                     </div>
                 `;
             }
@@ -2808,11 +2831,11 @@
                 label.textContent = 'Cận cảnh • Cửa Sổ Quạ Noel';
                 el.innerHTML = `
                     <div class="zoom-backdrop">
-                        <div class="w-60 h-44 rounded-lg bg-[#0d1522] border-4 border-[#235952] flex flex-col items-center justify-center relative p-3 shadow-2xl">
+                        <div class="w-80 sm:w-96 h-52 sm:h-60 my-auto rounded-2xl bg-[#0d1522] border-4 border-[#235952] flex flex-col items-center justify-center relative p-4 shadow-2xl">
                             ${!G.crowDroppedKey
                                 ? `<button type="button" onclick="G.crowDroppedKey=true; SoundNoir.crowCaw(); setSubtitle('Quạ kêu vang rồi bay vút đi, đánh rơi chiếc Chìa khóa đồng!'); renderScene();"
-                                     class="cursor-pointer hover:scale-105 transition flex flex-col items-center">
-                                     <svg viewBox="0 0 100 80" class="w-24 h-20">
+                                     class="cursor-pointer hover:scale-105 transition flex flex-col items-center p-2">
+                                     <svg viewBox="0 0 100 80" class="w-32 h-28 sm:w-36 sm:h-32">
                                          <ellipse cx="44" cy="48" rx="22" ry="16" fill="#14110e" stroke="#3b3632" stroke-width="2"/>
                                          <circle cx="62" cy="34" r="12" fill="#14110e" stroke="#3b3632" stroke-width="2"/>
                                          <polygon points="54,23 70,23 62,8" fill="#8a2424" stroke="#16110d" stroke-width="1.8"/>
@@ -2821,13 +2844,13 @@
                                          <circle cx="65" cy="32" r="2.5" fill="#d94848"/>
                                      </svg>
                                    </button>
-                                   <span class="text-[11px] text-[#cbbba0] mt-1">Chú quạ đội mũ Noel đang ngậm vật gì đó lấp lánh...</span>`
+                                   <span class="text-xs sm:text-sm text-[#cbbba0] mt-1 font-semibold">Chú quạ đội mũ Noel đang ngậm vật gì đó lấp lánh...</span>`
                                 : `${!G.brassKeyTaken
                                      ? `<button type="button" onclick="G.brassKeyTaken=true; addItem('brass_key'); renderScene();"
-                                          class="px-4 py-2 rounded bg-[#c99e48] text-[#14100c] font-black text-xs cursor-pointer flex items-center gap-1.5">
-                                          <span class="w-5 h-5 inline-block inline-item-icon">${ITEM_SVGS.brass_key}</span><span>Nhặt Chìa khóa đồng</span>
+                                          class="tactile-key px-5 py-3 rounded-xl bg-[#c99e48] text-[#14100c] font-black text-sm sm:text-base cursor-pointer flex items-center gap-2">
+                                          <span class="w-7 h-7 inline-block inline-item-icon">${ITEM_SVGS.brass_key}</span><span>Nhặt Chìa khóa đồng</span>
                                         </button>`
-                                     : `<span class="text-xs text-[#9c8c74]">Ngoài cửa sổ chỉ còn tuyết rơi.</span>`}`}
+                                     : `<span class="text-sm text-[#9c8c74]">Ngoài cửa sổ chỉ còn tuyết rơi.</span>`}`}
                         </div>
                     </div>
                 `;
@@ -2840,15 +2863,15 @@
                 }
                 el.innerHTML = `
                     <div class="zoom-backdrop">
-                        <div class="max-w-sm w-full bg-[#e8dcc4] text-[#1c1611] rounded-lg p-4 border-4 border-[#5c3b1e] shadow-2xl text-left">
-                            <div class="font-serif-noir font-black text-base border-b border-[#5c3b1e]/35 pb-1 mb-2">Mật Thư Đêm Noel 204</div>
-                            <p class="text-xs leading-relaxed mb-2">"Muốn mở Két Sắt, hãy tháo ốc và lật 3 tấm khẩu hiệu trên Tường Tây để tìm 3 số La Mã..."</p>
+                        <div class="max-w-md sm:max-w-lg w-full my-auto bg-[#e8dcc4] text-[#1c1611] rounded-2xl p-5 sm:p-6 border-4 border-[#5c3b1e] shadow-2xl text-left">
+                            <div class="font-serif-noir font-black text-lg sm:text-xl border-b border-[#5c3b1e]/35 pb-1.5 mb-2.5">Mật Thư Đêm Noel 204</div>
+                            <p class="text-sm sm:text-base leading-relaxed mb-3">"Muốn mở Két Sắt, hãy tháo ốc và lật 3 tấm khẩu hiệu trên Tường Tây để tìm 3 số La Mã..."</p>
                             ${G.candleLit
-                                ? `<div class="p-2.5 rounded bg-[#8a2424]/15 border border-[#8a2424] text-xs font-black text-[#6e1919]">
+                                ? `<div class="p-3.5 rounded-xl bg-[#8a2424]/15 border-2 border-[#8a2424] text-sm sm:text-base font-black text-[#6e1919]">
                                      🔥 Dòng mực ẩn hiện lên dưới ánh nến:<br>
                                      Mã Két Sắt (4 số) = [ (IV × VII) + III ] ghép với [ 04 ]
                                    </div>`
-                                : `<div class="text-[11px] italic text-[#6e5f49]">Phần giấy dưới trống trơn... có vẻ được viết bằng mực tàng hình phản ứng với nhiệt.</div>`}
+                                : `<div class="text-xs sm:text-sm italic text-[#6e5f49]">Phần giấy dưới trống trơn... có vẻ được viết bằng mực tàng hình phản ứng với nhiệt.</div>`}
                         </div>
                     </div>
                 `;
@@ -2858,34 +2881,34 @@
                 label.textContent = 'Cận cảnh • Két Sắt Mật Mã';
                 el.innerHTML = `
                     <div class="zoom-backdrop">
-                        <div class="w-full max-w-[288px] bg-gradient-to-b from-[#2e3332] to-[#1d2120] border-4 border-[#16110d] rounded-xl p-4 text-center shadow-2xl">
-                            <div class="flex items-center justify-between mb-2">
-                                <span class="text-[10px] font-black tracking-widest text-[#cbbba0]">VAULT 204</span>
-                                <span class="w-3 h-3 rounded-full ${G.safeUnlocked ? 'bg-[#69c98a] shadow-[0_0_8px_#69c98a]' : 'bg-[#9e2424]'} border border-[#16110d]"></span>
+                        <div class="w-full max-w-[360px] sm:max-w-[420px] my-auto bg-gradient-to-b from-[#2e3332] to-[#1d2120] border-4 border-[#16110d] rounded-2xl p-4 sm:p-5 text-center shadow-2xl">
+                            <div class="flex items-center justify-between mb-2.5">
+                                <span class="text-xs font-black tracking-widest text-[#cbbba0]">VAULT 204</span>
+                                <span class="w-3.5 h-3.5 rounded-full ${G.safeUnlocked ? 'bg-[#69c98a] shadow-[0_0_8px_#69c98a]' : 'bg-[#9e2424]'} border border-[#16110d]"></span>
                             </div>
                             ${G.safeUnlocked
-                                ? `<div class="py-3">
-                                     <div class="text-sm font-black text-[#69c98a] mb-3">🔓 CHỐT KÉT ĐÃ MỞ!</div>
+                                ? `<div class="py-4">
+                                     <div class="text-base sm:text-lg font-black text-[#69c98a] mb-3.5">🔓 CHỐT KÉT ĐÃ MỞ!</div>
                                      ${!G.safeItemsTaken
                                          ? `<button type="button" onclick="G.safeItemsTaken=true; addItem('scissors'); addItem('battery_9v'); addItem('tv_cable'); renderScene();"
-                                              class="tactile-key w-full py-2.5 rounded bg-[#c99e48] text-[#14100c] font-black text-xs cursor-pointer">
+                                              class="tactile-key w-full py-3.5 rounded-xl bg-[#c99e48] text-[#14100c] font-black text-sm sm:text-base cursor-pointer">
                                               🎒 Lấy Kéo sắc, Pin 9V &amp; Cáp TV
                                             </button>`
-                                         : `<div class="text-xs text-[#9c8c74]">Đã lấy toàn bộ đồ trong két.</div>`}
+                                         : `<div class="text-sm text-[#9c8c74]">Đã lấy toàn bộ đồ trong két.</div>`}
                                    </div>`
-                                : `<div class="bg-[#111413] border-2 border-[#6e583f] rounded py-2 mb-3 font-mono text-xl font-black text-[#e3b448] tracking-[0.35em] shadow-inner">
+                                : `<div class="bg-[#111413] border-2 border-[#6e583f] rounded-xl py-2.5 mb-3.5 font-mono text-2xl sm:text-3xl font-black text-[#e3b448] tracking-[0.35em] shadow-inner">
                                      ${G.safeInput.padEnd(4, '•')}
                                    </div>
-                                   <div class="grid grid-cols-3 gap-1.5">
+                                   <div class="grid grid-cols-3 gap-2">
                                      ${[1,2,3,4,5,6,7,8,9,'C',0,'OK'].map(k => `
                                          <button type="button" onclick="pressCh1SafeKey('${k}')"
-                                             class="tactile-key py-2 rounded font-black text-xs cursor-pointer border border-[#16110d] ${
+                                             class="tactile-key py-3 sm:py-3.5 rounded-xl font-black text-base sm:text-lg cursor-pointer border-2 border-[#16110d] ${
                                                  k === 'OK' ? 'bg-[#2b593c] text-[#dcfce7]' : k === 'C' ? 'bg-[#7d2222] text-[#fee2e2]' : 'bg-[#3b3632] text-[#efe3c8]'
                                              }">${k}</button>
                                      `).join('')}
                                    </div>`}
                         </div>
-                        ${G.zoomFeedback ? `<div class="mt-2.5 text-xs font-bold text-[#f2dfb6] bg-black/55 border border-[#c99e48]/55 rounded px-3 py-1.5 text-center max-w-xs">${G.zoomFeedback}</div>` : ''}
+                        ${G.zoomFeedback ? `<div class="mt-2.5 text-xs sm:text-sm font-bold text-[#f2dfb6] bg-black/65 border border-[#c99e48]/65 rounded-lg px-4 py-2 text-center max-w-md">${G.zoomFeedback}</div>` : ''}
                     </div>
                 `;
             }
@@ -2905,45 +2928,45 @@
                 const dialAngles = [-42, 0, 42];
                 el.innerHTML = `
                     <div class="zoom-backdrop">
-                        <div class="w-full max-w-[330px] bg-gradient-to-b from-[#5e4128] to-[#3d2918] border-4 border-[#16110d] rounded-2xl p-3.5 shadow-2xl">
-                            <div class="flex gap-2.5 items-stretch mb-3">
-                                <div class="flex-1 bg-[#122422] border-4 border-[#16110d] rounded-2xl p-2.5 min-h-[118px] flex flex-col justify-center text-center shadow-inner relative overflow-hidden">
+                        <div class="w-full max-w-[430px] sm:max-w-[500px] my-auto bg-gradient-to-b from-[#5e4128] to-[#3d2918] border-4 border-[#16110d] rounded-2xl p-4 shadow-2xl">
+                            <div class="flex gap-3 items-stretch mb-3.5">
+                                <div class="flex-1 bg-[#122422] border-4 border-[#16110d] rounded-2xl p-3.5 min-h-[140px] sm:min-h-[164px] flex flex-col justify-center text-center shadow-inner relative overflow-hidden">
                                     ${G.tvPlugged
-                                        ? `<div class="text-[9px] font-black text-[#e3b448] tracking-widest mb-1">CH-0${G.tvChannel + 1}</div>
-                                           <pre class="whitespace-pre-line font-sans text-[11px] sm:text-xs font-bold text-[#a7f3d0] leading-snug">${chScreens[G.tvChannel]}</pre>`
-                                        : `<div class="text-xs font-black text-[#73685c] tracking-widest">NO SIGNAL</div>
-                                           <div class="text-[10px] text-[#6e5f49] mt-1">Cổng ăng-ten bên phải chưa cắm cáp</div>`}
+                                        ? `<div class="text-xs font-black text-[#e3b448] tracking-widest mb-1.5">CH-0${G.tvChannel + 1}</div>
+                                           <pre class="whitespace-pre-line font-sans text-xs sm:text-sm font-bold text-[#a7f3d0] leading-relaxed">${chScreens[G.tvChannel]}</pre>`
+                                        : `<div class="text-sm sm:text-base font-black text-[#73685c] tracking-widest">NO SIGNAL</div>
+                                           <div class="text-xs text-[#8f806a] mt-1">Cổng ăng-ten bên phải chưa cắm cáp</div>`}
                                 </div>
-                                <div class="w-16 flex flex-col items-center justify-between bg-[#2b1d12] border-2 border-[#16110d] rounded-xl py-2 px-1">
+                                <div class="w-20 sm:w-24 flex flex-col items-center justify-between bg-[#2b1d12] border-2 border-[#16110d] rounded-xl py-2.5 px-1.5">
                                     <button type="button" onclick="rotateCh1TvDial()"
-                                        class="w-11 h-11 rounded-full bg-[#c99e48] border-2 border-[#16110d] flex items-center justify-center shadow cursor-pointer active:scale-95">
-                                        <div class="w-1.5 h-8 bg-[#16110d] rounded-full transition-transform duration-200" style="transform: rotate(${dialAngles[G.tvChannel]}deg)"></div>
+                                        class="w-14 h-14 sm:w-16 sm:h-16 rounded-full bg-[#c99e48] border-2 border-[#16110d] flex items-center justify-center shadow cursor-pointer active:scale-95">
+                                        <div class="w-2 h-10 bg-[#16110d] rounded-full transition-transform duration-200" style="transform: rotate(${dialAngles[G.tvChannel]}deg)"></div>
                                     </button>
-                                    <span class="text-[8px] font-black text-[#cbbba0]">CH DIAL</span>
+                                    <span class="text-[10px] font-black text-[#cbbba0]">CH DIAL</span>
                                     <button type="button" onclick="plugCh1Tv()"
-                                        class="w-10 h-10 rounded-full ${G.tvPlugged ? 'bg-[#2b593c] border-[#69c98a]' : 'bg-[#14110e] border-[#c99e48]'} border-2 flex flex-col items-center justify-center cursor-pointer active:scale-95">
-                                        <span class="w-3 h-3 rounded-full bg-[#6e583f] border border-[#16110d]"></span>
-                                        <span class="text-[7px] font-black text-[#efe3c8] mt-0.5">${G.tvPlugged ? 'RF ON' : 'CẮM RF'}</span>
+                                        class="w-12 h-12 sm:w-14 sm:h-14 rounded-full ${G.tvPlugged ? 'bg-[#2b593c] border-[#69c98a]' : 'bg-[#14110e] border-[#c99e48]'} border-2 flex flex-col items-center justify-center cursor-pointer active:scale-95">
+                                        <span class="w-3.5 h-3.5 rounded-full bg-[#6e583f] border border-[#16110d]"></span>
+                                        <span class="text-[9px] font-black text-[#efe3c8] mt-0.5">${G.tvPlugged ? 'RF ON' : 'CẮM RF'}</span>
                                     </button>
                                 </div>
                             </div>
 
-                            <div class="bg-[#1c1611] border border-[#6e583f] rounded-lg p-2 flex items-center justify-between gap-1.5">
+                            <div class="bg-[#1c1611] border-2 border-[#6e583f] rounded-xl p-2.5 flex items-center justify-between gap-2">
                                 <button type="button" onclick="activateCh1Remote()"
-                                    class="tactile-key px-2 py-1.5 rounded ${G.tvRemoteActivated ? 'bg-[#2b593c] text-[#dcfce7]' : 'bg-[#3b3632] text-[#f2dfb6]'} text-[10px] font-extrabold cursor-pointer">
+                                    class="tactile-key px-3 py-2 sm:px-4 sm:py-2.5 rounded-lg ${G.tvRemoteActivated ? 'bg-[#2b593c] text-[#dcfce7]' : 'bg-[#3b3632] text-[#f2dfb6]'} text-xs sm:text-sm font-extrabold cursor-pointer">
                                     🎛️ ${G.tvRemoteActivated ? 'Remote: BẬT' : 'Dùng Remote'}
                                 </button>
-                                <div class="flex gap-1">
+                                <div class="flex gap-1.5">
                                     ${[0, 1, 2].map(idx => `
                                         <button type="button" onclick="setCh1TvChannel(${idx})"
-                                            class="tactile-key px-2.5 py-1.5 rounded font-black text-[11px] cursor-pointer ${G.tvPlugged && G.tvChannel === idx ? 'bg-[#c99e48] text-[#14100c]' : 'bg-[#2b241d] text-[#efe3c8]'}">
+                                            class="tactile-key px-3.5 py-2 sm:px-4 sm:py-2.5 rounded-lg font-black text-xs sm:text-sm cursor-pointer ${G.tvPlugged && G.tvChannel === idx ? 'bg-[#c99e48] text-[#14100c]' : 'bg-[#2b241d] text-[#efe3c8]'}">
                                             CH ${idx + 1}
                                         </button>
                                     `).join('')}
                                 </div>
                             </div>
                         </div>
-                        ${G.zoomFeedback ? `<div class="mt-2.5 text-xs font-bold text-[#f2dfb6] bg-black/55 border border-[#c99e48]/55 rounded px-3 py-1.5 text-center max-w-xs">${G.zoomFeedback}</div>` : ''}
+                        ${G.zoomFeedback ? `<div class="mt-2.5 text-xs sm:text-sm font-bold text-[#f2dfb6] bg-black/65 border border-[#c99e48]/65 rounded-lg px-4 py-2 text-center max-w-md">${G.zoomFeedback}</div>` : ''}
                     </div>
                 `;
             }
@@ -2954,40 +2977,40 @@
                 const mAng = G.clockMin * 6;
                 el.innerHTML = `
                     <div class="zoom-backdrop">
-                        <div class="w-full max-w-[288px] bg-gradient-to-b from-[#33261b] to-[#1f1710] border-4 border-[#16110d] rounded-xl p-3.5 text-center shadow-2xl">
-                            <div class="relative w-36 h-36 mx-auto mb-2.5 rounded-full bg-[#e8dcc4] border-[6px] border-[#5c3b1e] shadow-inner flex items-center justify-center">
-                                <span class="absolute top-1 text-[10px] font-black text-[#16110d]">12</span>
-                                <span class="absolute right-2 text-[10px] font-black text-[#16110d]">3</span>
-                                <span class="absolute bottom-1 text-[10px] font-black text-[#16110d]">6</span>
-                                <span class="absolute left-2 text-[10px] font-black text-[#16110d]">9</span>
+                        <div class="w-full max-w-[370px] sm:max-w-[430px] my-auto bg-gradient-to-b from-[#33261b] to-[#1f1710] border-4 border-[#16110d] rounded-2xl p-4 sm:p-5 text-center shadow-2xl">
+                            <div class="relative w-44 h-44 sm:w-52 sm:h-52 mx-auto mb-3 rounded-full bg-[#e8dcc4] border-[7px] border-[#5c3b1e] shadow-inner flex items-center justify-center">
+                                <span class="absolute top-1.5 text-xs sm:text-sm font-black text-[#16110d]">12</span>
+                                <span class="absolute right-2.5 text-xs sm:text-sm font-black text-[#16110d]">3</span>
+                                <span class="absolute bottom-1.5 text-xs sm:text-sm font-black text-[#16110d]">6</span>
+                                <span class="absolute left-2.5 text-xs sm:text-sm font-black text-[#16110d]">9</span>
                                 ${G.clockGearInstalled
-                                    ? `<div class="w-7 h-7 rounded-full border-2 border-dashed border-[#9e772e] opacity-70"></div>`
-                                    : `<button type="button" onclick="installCh1ClockGear()" class="px-2 py-0.5 rounded bg-[#8a2424] text-[#efe3c8] text-[8px] font-black cursor-pointer">Thiếu bánh răng</button>`}
-                                <div class="absolute left-1/2 bottom-1/2 w-1.5 h-9 -ml-[3px] bg-[#16110d] rounded-full origin-bottom pointer-events-none" style="transform: rotate(${hAng}deg)"></div>
-                                <div class="absolute left-1/2 bottom-1/2 w-1 h-12 -ml-[2px] bg-[#8a2424] rounded-full origin-bottom pointer-events-none" style="transform: rotate(${mAng}deg)"></div>
-                                <div class="w-3 h-3 rounded-full bg-[#c99e48] border border-[#16110d] z-10"></div>
+                                    ? `<div class="w-9 h-9 rounded-full border-2 border-dashed border-[#9e772e] opacity-75"></div>`
+                                    : `<button type="button" onclick="installCh1ClockGear()" class="px-2.5 py-1 rounded-lg bg-[#8a2424] text-[#efe3c8] text-[10px] sm:text-xs font-black cursor-pointer">Thiếu bánh răng</button>`}
+                                <div class="absolute left-1/2 bottom-1/2 w-2 h-11 sm:h-13 -ml-[4px] bg-[#16110d] rounded-full origin-bottom pointer-events-none" style="transform: rotate(${hAng}deg)"></div>
+                                <div class="absolute left-1/2 bottom-1/2 w-1.5 h-15 sm:h-18 -ml-[3px] bg-[#8a2424] rounded-full origin-bottom pointer-events-none" style="transform: rotate(${mAng}deg)"></div>
+                                <div class="w-4 h-4 rounded-full bg-[#c99e48] border-2 border-[#16110d] z-10"></div>
                             </div>
 
-                            <div class="text-xl font-mono font-black text-[#f2dfb6] mb-2">
+                            <div class="text-2xl sm:text-3xl font-mono font-black text-[#f2dfb6] mb-3">
                                 ${String(G.clockHour).padStart(2,'0')}:${String(G.clockMin).padStart(2,'0')}
                             </div>
 
                             ${!G.clockGearInstalled
-                                ? `<button type="button" onclick="installCh1ClockGear()" class="tactile-key w-full py-2 rounded bg-[#3b3024] border border-[#c99e48] text-xs font-extrabold text-[#f2dfb6] cursor-pointer">
+                                ? `<button type="button" onclick="installCh1ClockGear()" class="tactile-key w-full py-3 rounded-xl bg-[#3b3024] border-2 border-[#c99e48] text-sm sm:text-base font-extrabold text-[#f2dfb6] cursor-pointer">
                                      ⚙️ Lắp bánh răng vào trục đồng hồ
                                    </button>`
                                 : G.clockSolved
                                     ? `${!G.blueCubeTaken
-                                         ? `<button type="button" onclick="G.blueCubeTaken=true; addItem('cube_blue'); renderScene();" class="tactile-key w-full py-2.5 rounded bg-[#315778] text-[#e0f2fe] font-black text-xs cursor-pointer">Lấy Khối Tuyết I</button>`
-                                         : `<div class="text-xs text-[#69c98a] font-bold">Đồng hồ đã chạy đúng giờ!</div>`}`
-                                    : `<div class="flex justify-center gap-1.5 mb-2">
-                                         <button type="button" onclick="G.clockHour=(G.clockHour%12)+1; SoundNoir.dialTick(); renderScene();" class="tactile-key px-2.5 py-1.5 rounded bg-[#2e241b] border border-[#6e583f] text-xs font-black cursor-pointer">+1 Giờ</button>
-                                         <button type="button" onclick="G.clockMin=(G.clockMin+10)%60; SoundNoir.dialTick(); renderScene();" class="tactile-key px-2.5 py-1.5 rounded bg-[#2e241b] border border-[#6e583f] text-xs font-black cursor-pointer">+10 Phút</button>
-                                         <button type="button" onclick="G.clockMin=(G.clockMin+1)%60; SoundNoir.dialTick(); renderScene();" class="tactile-key px-2.5 py-1.5 rounded bg-[#2e241b] border border-[#6e583f] text-xs font-black cursor-pointer">+1 Phút</button>
+                                         ? `<button type="button" onclick="G.blueCubeTaken=true; addItem('cube_blue'); renderScene();" class="tactile-key w-full py-3.5 rounded-xl bg-[#315778] text-[#e0f2fe] font-black text-sm sm:text-base cursor-pointer">Lấy Khối Tuyết I</button>`
+                                         : `<div class="text-sm text-[#69c98a] font-bold">Đồng hồ đã chạy đúng giờ!</div>`}`
+                                    : `<div class="flex justify-center gap-2 mb-3">
+                                         <button type="button" onclick="G.clockHour=(G.clockHour%12)+1; SoundNoir.dialTick(); renderScene();" class="tactile-key flex-1 py-2.5 rounded-xl bg-[#2e241b] border-2 border-[#6e583f] text-xs sm:text-sm font-black cursor-pointer">+1 Giờ</button>
+                                         <button type="button" onclick="G.clockMin=(G.clockMin+10)%60; SoundNoir.dialTick(); renderScene();" class="tactile-key flex-1 py-2.5 rounded-xl bg-[#2e241b] border-2 border-[#6e583f] text-xs sm:text-sm font-black cursor-pointer">+10 Phút</button>
+                                         <button type="button" onclick="G.clockMin=(G.clockMin+1)%60; SoundNoir.dialTick(); renderScene();" class="tactile-key flex-1 py-2.5 rounded-xl bg-[#2e241b] border-2 border-[#6e583f] text-xs sm:text-sm font-black cursor-pointer">+1 Phút</button>
                                        </div>
-                                       <button type="button" onclick="checkCh1Clock()" class="tactile-key w-full py-2 rounded bg-[#c99e48] text-[#14100c] font-black text-xs cursor-pointer">Gạt chốt xác nhận giờ</button>`}
+                                       <button type="button" onclick="checkCh1Clock()" class="tactile-key w-full py-3 rounded-xl bg-[#c99e48] text-[#14100c] font-black text-sm sm:text-base cursor-pointer">Gạt chốt xác nhận giờ</button>`}
                         </div>
-                        ${G.zoomFeedback ? `<div class="mt-2.5 text-xs font-bold text-[#f2dfb6] bg-black/55 border border-[#c99e48]/55 rounded px-3 py-1.5 text-center max-w-xs">${G.zoomFeedback}</div>` : ''}
+                        ${G.zoomFeedback ? `<div class="mt-2.5 text-xs sm:text-sm font-bold text-[#f2dfb6] bg-black/65 border border-[#c99e48]/65 rounded-lg px-4 py-2 text-center max-w-md">${G.zoomFeedback}</div>` : ''}
                     </div>
                 `;
             }
@@ -2995,34 +3018,34 @@
             else if (zId === 'ch1_guitar') {
                 label.textContent = 'Cận cảnh • Đàn Guitar Yamaha 6 Dây';
                 const strings = [
-                    { name: 'E2', freq: 164.8, thick: 'w-[3.5px]' },
-                    { name: 'A2', freq: 220.0, thick: 'w-[3px]' },
-                    { name: 'D3', freq: 293.7, thick: 'w-[2.5px]' },
-                    { name: 'G3', freq: 392.0, thick: 'w-[2px]' },
-                    { name: 'B3', freq: 493.9, thick: 'w-[1.5px]' },
-                    { name: 'E4', freq: 659.3, thick: 'w-[1.2px]' }
+                    { name: 'E2', freq: 164.8, thick: 'w-[4.5px]' },
+                    { name: 'A2', freq: 220.0, thick: 'w-[4px]' },
+                    { name: 'D3', freq: 293.7, thick: 'w-[3.5px]' },
+                    { name: 'G3', freq: 392.0, thick: 'w-[3px]' },
+                    { name: 'B3', freq: 493.9, thick: 'w-[2.5px]' },
+                    { name: 'E4', freq: 659.3, thick: 'w-[2px]' }
                 ];
                 el.innerHTML = `
                     <div class="zoom-backdrop">
-                        <div class="w-full max-w-[288px] bg-gradient-to-b from-[#6e3a14] to-[#42210a] border-4 border-[#16110d] rounded-2xl p-3.5 text-center shadow-2xl relative overflow-hidden">
-                            <div class="w-28 h-28 rounded-full bg-[#140e09] border-4 border-[#c99e48] mx-auto my-2 flex items-center justify-center shadow-inner">
-                                <span class="text-[9px] font-serif-noir font-black text-[#cbbba0] tracking-widest">YAMAHA<br>204</span>
+                        <div class="w-full max-w-[390px] sm:max-w-[460px] my-auto bg-gradient-to-b from-[#6e3a14] to-[#42210a] border-4 border-[#16110d] rounded-2xl p-4 sm:p-5 text-center shadow-2xl relative overflow-hidden">
+                            <div class="w-36 h-36 sm:w-44 sm:h-44 rounded-full bg-[#140e09] border-4 border-[#c99e48] mx-auto my-2 flex items-center justify-center shadow-inner">
+                                <span class="text-xs font-serif-noir font-black text-[#cbbba0] tracking-widest">YAMAHA<br>204</span>
                             </div>
                             ${G.guitarSolved
                                 ? `${!G.greenCubeTaken
-                                     ? `<button type="button" onclick="G.greenCubeTaken=true; addItem('cube_green'); renderScene();" class="tactile-key w-full py-2.5 rounded bg-[#2b593c] text-[#dcfce7] font-black text-xs cursor-pointer">Lấy Khối Thông II</button>`
-                                     : `<div class="text-xs text-[#69c98a] font-bold">Hộp đàn đã trống.</div>`}`
-                                : `<div class="grid grid-cols-6 gap-1 -mt-28 mb-2 relative z-10">
+                                     ? `<button type="button" onclick="G.greenCubeTaken=true; addItem('cube_green'); renderScene();" class="tactile-key w-full py-3.5 rounded-xl bg-[#2b593c] text-[#dcfce7] font-black text-sm sm:text-base cursor-pointer">Lấy Khối Thông II</button>`
+                                     : `<div class="text-sm text-[#69c98a] font-bold">Hộp đàn đã trống.</div>`}`
+                                : `<div class="grid grid-cols-6 gap-1.5 -mt-36 sm:-mt-44 mb-3 relative z-10">
                                      ${strings.map((s, idx) => `
                                          <button type="button" onclick="pluckCh1String(${idx}, '${s.name}', ${s.freq})"
-                                             class="h-32 rounded bg-black/20 hover:bg-amber-300/15 flex flex-col items-center justify-between py-1.5 cursor-pointer group">
-                                             <span class="px-1.5 py-0.5 rounded bg-[#1c1209] border border-[#c99e48] text-[10px] font-black text-[#f2dfb6] group-active:scale-90">${s.name}</span>
-                                             <div class="${s.thick} flex-1 my-1 bg-gradient-to-r from-[#e8dcc4] to-[#c99e48] ${G.lastPluckedIdx === idx ? 'string-twang' : ''}"></div>
-                                             <span class="w-2 h-2 rounded-full bg-[#c99e48] border border-[#16110d]"></span>
+                                             class="h-40 sm:h-48 rounded-lg bg-black/25 hover:bg-amber-300/20 flex flex-col items-center justify-between py-2 cursor-pointer group">
+                                             <span class="px-2 py-1 rounded-md bg-[#1c1209] border-2 border-[#c99e48] text-xs sm:text-sm font-black text-[#f2dfb6] group-active:scale-90">${s.name}</span>
+                                             <div class="${s.thick} flex-1 my-1.5 bg-gradient-to-r from-[#e8dcc4] to-[#c99e48] ${G.lastPluckedIdx === idx ? 'string-twang' : ''}"></div>
+                                             <span class="w-2.5 h-2.5 rounded-full bg-[#c99e48] border border-[#16110d]"></span>
                                          </button>
                                      `).join('')}
                                    </div>
-                                   <div class="text-[11px] font-bold text-[#f2dfb6] bg-black/45 rounded py-1 px-2">Đã gảy: ${G.guitarSeq.join(' → ') || '...'}</div>`}
+                                   <div class="text-xs sm:text-sm font-bold text-[#f2dfb6] bg-black/50 rounded-lg py-2 px-3">Đã gảy: ${G.guitarSeq.join(' → ') || '...'}</div>`}
                         </div>
                     </div>
                 `;
@@ -3033,29 +3056,29 @@
                 const symbols = ['❄️', '🎄', '🔔', '🦌'];
                 el.innerHTML = `
                     <div class="zoom-backdrop">
-                        <div class="w-full max-w-[288px] bg-gradient-to-b from-[#4f3622] to-[#332214] border-4 border-[#16110d] rounded-xl p-4 text-center shadow-2xl">
-                            <div class="text-xs font-extrabold text-[#e3b448] mb-3">Khóa Bánh Răng Biểu Tượng Noel</div>
+                        <div class="w-full max-w-[370px] sm:max-w-[430px] my-auto bg-gradient-to-b from-[#4f3622] to-[#332214] border-4 border-[#16110d] rounded-2xl p-4 sm:p-5 text-center shadow-2xl">
+                            <div class="text-sm sm:text-base font-extrabold text-[#e3b448] mb-3.5">Khóa Bánh Răng Biểu Tượng Noel</div>
                             ${G.ch1DrawerUnlocked
                                 ? `<div class="py-2">
-                                     <div class="text-xs font-black text-[#69c98a] mb-3">🔓 NGĂN KÉO ĐÃ BẬT MỞ!</div>
+                                     <div class="text-sm sm:text-base font-black text-[#69c98a] mb-3.5">🔓 NGĂN KÉO ĐÃ BẬT MỞ!</div>
                                      ${!G.ch1DrawerTaken
                                          ? `<button type="button" onclick="G.ch1DrawerTaken=true; addItem('door_handle'); renderScene();"
-                                              class="tactile-key w-full py-2.5 rounded bg-[#c99e48] text-[#14100c] font-black text-xs cursor-pointer flex items-center justify-center gap-2">
-                                              <span class="w-6 h-6 inline-block inline-item-icon">${ITEM_SVGS.door_handle}</span><span>Lấy Tay nắm cửa đồng</span>
+                                              class="tactile-key w-full py-3.5 rounded-xl bg-[#c99e48] text-[#14100c] font-black text-sm sm:text-base cursor-pointer flex items-center justify-center gap-2">
+                                              <span class="w-7 h-7 inline-block inline-item-icon">${ITEM_SVGS.door_handle}</span><span>Lấy Tay nắm cửa đồng</span>
                                             </button>`
-                                         : `<div class="text-xs text-[#cbbba0]">Ngăn kéo đã trống.</div>`}
+                                         : `<div class="text-sm text-[#cbbba0]">Ngăn kéo đã trống.</div>`}
                                    </div>`
-                                : `<div class="grid grid-cols-3 gap-2.5 mb-3">
+                                : `<div class="grid grid-cols-3 gap-3 mb-4">
                                      ${[0, 1, 2].map(idx => `
                                          <button type="button" onclick="cycleCh1DrawerDial(${idx})"
-                                             class="tactile-key py-3 rounded-lg bg-[#24180e] border-2 border-[#c99e48] text-2xl cursor-pointer">
+                                             class="tactile-key py-4 sm:py-5 rounded-xl bg-[#24180e] border-2 border-[#c99e48] text-3xl sm:text-4xl cursor-pointer">
                                              ${symbols[G.ch1DrawerDials[idx]]}
                                          </button>
                                      `).join('')}
                                    </div>
-                                   <button type="button" onclick="checkCh1Drawer()" class="tactile-key w-full py-2 rounded bg-[#c99e48] text-[#14100c] font-black text-xs cursor-pointer">Kéo mở ngăn kéo</button>`}
+                                   <button type="button" onclick="checkCh1Drawer()" class="tactile-key w-full py-3 rounded-xl bg-[#c99e48] text-[#14100c] font-black text-sm sm:text-base cursor-pointer">Kéo mở ngăn kéo</button>`}
                         </div>
-                        ${G.zoomFeedback ? `<div class="mt-2.5 text-xs font-bold text-[#f2dfb6] bg-black/55 border border-[#c99e48]/55 rounded px-3 py-1.5 text-center max-w-xs">${G.zoomFeedback}</div>` : ''}
+                        ${G.zoomFeedback ? `<div class="mt-2.5 text-xs sm:text-sm font-bold text-[#f2dfb6] bg-black/65 border border-[#c99e48]/65 rounded-lg px-4 py-2 text-center max-w-md">${G.zoomFeedback}</div>` : ''}
                     </div>
                 `;
             }
@@ -3065,9 +3088,9 @@
                 addNote('Thẻ Cổ Goldy', 'Mặt dây chuyền đồng khắc biểu tượng: 🎄 (Cây Thông Noel)');
                 el.innerHTML = `
                     <div class="zoom-backdrop">
-                        <div class="w-full max-w-[288px] bg-[#211912] border-2 border-[#c99e48] rounded-xl p-4 text-center shadow-2xl">
+                        <div class="w-full max-w-[360px] sm:max-w-[420px] my-auto bg-[#211912] border-2 border-[#c99e48] rounded-2xl p-4 sm:p-5 text-center shadow-2xl">
                             <button type="button" onclick="onCh1InteractGoldyZoom()" class="mx-auto block cursor-pointer active:scale-95 transition">
-                                <svg viewBox="0 0 120 120" class="w-28 h-28 mx-auto">
+                                <svg viewBox="0 0 120 120" class="w-32 h-32 sm:w-36 sm:h-36 mx-auto">
                                     <circle cx="28" cy="34" r="20" fill="#dfd0b4" stroke="#16110d" stroke-width="3"/>
                                     <circle cx="92" cy="34" r="20" fill="#dfd0b4" stroke="#16110d" stroke-width="3"/>
                                     <circle cx="60" cy="64" r="38" fill="#e8dcc4" stroke="#16110d" stroke-width="3"/>
@@ -3082,18 +3105,18 @@
                                     <rect x="37" y="13" width="46" height="7" rx="3" fill="#e8dcc4" stroke="#16110d" stroke-width="1.8"/>
                                 </svg>
                             </button>
-                            <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#2e2116] border border-[#c99e48] text-xs font-black text-[#f2dfb6] my-2">
-                                <span>Thẻ cổ khắc hình:</span><span class="text-base">🎄</span>
+                            <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#2e2116] border border-[#c99e48] text-sm sm:text-base font-black text-[#f2dfb6] my-2.5">
+                                <span>Thẻ cổ khắc hình:</span><span class="text-xl">🎄</span>
                             </div>
                             ${G.goldyFed
                                 ? `${!G.redCubeTaken
-                                     ? `<button type="button" onclick="G.redCubeTaken=true; addItem('cube_red'); renderScene();" class="tactile-key w-full py-2.5 rounded bg-[#7a2424] text-[#fee2e2] font-black text-xs cursor-pointer mt-1">Nhặt Khối Santa III</button>`
-                                     : `<div class="text-xs text-[#69c98a] font-bold mt-1">Goldy vẫy đuôi vui vẻ!</div>`}`
-                                : `<button type="button" onclick="onCh1InteractGoldyZoom()" class="tactile-key w-full py-2 rounded bg-[#3b2d1f] border border-[#c99e48] text-xs font-extrabold text-[#f2dfb6] cursor-pointer mt-1">
+                                     ? `<button type="button" onclick="G.redCubeTaken=true; addItem('cube_red'); renderScene();" class="tactile-key w-full py-3.5 rounded-xl bg-[#7a2424] text-[#fee2e2] font-black text-sm sm:text-base cursor-pointer mt-1">Nhặt Khối Santa III</button>`
+                                     : `<div class="text-sm text-[#69c98a] font-bold mt-1">Goldy vẫy đuôi vui vẻ!</div>`}`
+                                : `<button type="button" onclick="onCh1InteractGoldyZoom()" class="tactile-key w-full py-3 rounded-xl bg-[#3b2d1f] border-2 border-[#c99e48] text-sm sm:text-base font-extrabold text-[#f2dfb6] cursor-pointer mt-1">
                                      ${G.selectedItem === 'soft_bone' ? '🍖 Đưa Bánh Thưởng Mềm cho Goldy' : '🖐️ Chạm xoa đầu Goldy'}
                                    </button>`}
                         </div>
-                        ${G.zoomFeedback ? `<div class="mt-2.5 text-xs font-bold text-[#f2dfb6] bg-black/55 border border-[#c99e48]/55 rounded px-3 py-1.5 text-center max-w-xs">${G.zoomFeedback}</div>` : ''}
+                        ${G.zoomFeedback ? `<div class="mt-2.5 text-xs sm:text-sm font-bold text-[#f2dfb6] bg-black/65 border border-[#c99e48]/65 rounded-lg px-4 py-2 text-center max-w-md">${G.zoomFeedback}</div>` : ''}
                     </div>
                 `;
             }
@@ -3103,33 +3126,33 @@
                 addNote('Vòng Nguyệt Quế Cửa Đông', 'Trên vòng nguyệt quế có gắn: 🔔 (Chuông Vàng) và 🦌 (Tuần Lộc)');
                 el.innerHTML = `
                     <div class="zoom-backdrop">
-                        <div class="w-full max-w-[295px] bg-[#235952] border-4 border-[#16110d] rounded-xl p-4 text-center shadow-2xl">
-                            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#142926] border border-[#c99e48] text-xs font-extrabold text-[#efe3c8] mb-3">
-                                <span>Vòng Nguyệt Quế gắn:</span><span>🔔 &amp; 🦌</span>
+                        <div class="w-full max-w-[380px] sm:max-w-[440px] my-auto bg-[#235952] border-4 border-[#16110d] rounded-2xl p-4 sm:p-5 text-center shadow-2xl">
+                            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#142926] border border-[#c99e48] text-xs sm:text-sm font-extrabold text-[#efe3c8] mb-3.5">
+                                <span>Vòng Nguyệt Quế gắn:</span><span class="text-base">🔔 &amp; 🦌</span>
                             </div>
-                            <div class="grid grid-cols-3 gap-2 mb-3">
+                            <div class="grid grid-cols-3 gap-2.5 mb-3.5">
                                 <button type="button" onclick="insertCh1DoorCube('blue')"
-                                    class="tactile-key h-16 rounded-lg border-2 ${G.doorCubes.blue ? 'bg-[#315778] border-[#93c5fd]' : 'bg-[#121c1a] border-[#6ba4d4]'} flex flex-col items-center justify-center cursor-pointer">
-                                    <span class="font-serif-noir font-black text-sm text-[#efe3c8]">I</span>
-                                    <span class="text-[9px] text-[#cbbba0]">${G.doorCubes.blue ? 'Đã lắp' : 'Trống'}</span>
+                                    class="tactile-key h-20 sm:h-24 rounded-xl border-2 ${G.doorCubes.blue ? 'bg-[#315778] border-[#93c5fd]' : 'bg-[#121c1a] border-[#6ba4d4]'} flex flex-col items-center justify-center cursor-pointer">
+                                    <span class="font-serif-noir font-black text-lg sm:text-xl text-[#efe3c8]">I</span>
+                                    <span class="text-xs text-[#cbbba0] mt-0.5">${G.doorCubes.blue ? 'Đã lắp' : 'Trống'}</span>
                                 </button>
                                 <button type="button" onclick="insertCh1DoorCube('green')"
-                                    class="tactile-key h-16 rounded-lg border-2 ${G.doorCubes.green ? 'bg-[#2b593c] border-[#86efac]' : 'bg-[#121c1a] border-[#6ec28e]'} flex flex-col items-center justify-center cursor-pointer">
-                                    <span class="font-serif-noir font-black text-sm text-[#efe3c8]">II</span>
-                                    <span class="text-[9px] text-[#cbbba0]">${G.doorCubes.green ? 'Đã lắp' : 'Trống'}</span>
+                                    class="tactile-key h-20 sm:h-24 rounded-xl border-2 ${G.doorCubes.green ? 'bg-[#2b593c] border-[#86efac]' : 'bg-[#121c1a] border-[#6ec28e]'} flex flex-col items-center justify-center cursor-pointer">
+                                    <span class="font-serif-noir font-black text-lg sm:text-xl text-[#efe3c8]">II</span>
+                                    <span class="text-xs text-[#cbbba0] mt-0.5">${G.doorCubes.green ? 'Đã lắp' : 'Trống'}</span>
                                 </button>
                                 <button type="button" onclick="insertCh1DoorCube('red')"
-                                    class="tactile-key h-16 rounded-lg border-2 ${G.doorCubes.red ? 'bg-[#7a2424] border-[#fca5a5]' : 'bg-[#121c1a] border-[#e06c6c]'} flex flex-col items-center justify-center cursor-pointer">
-                                    <span class="font-serif-noir font-black text-sm text-[#efe3c8]">III</span>
-                                    <span class="text-[9px] text-[#cbbba0]">${G.doorCubes.red ? 'Đã lắp' : 'Trống'}</span>
+                                    class="tactile-key h-20 sm:h-24 rounded-xl border-2 ${G.doorCubes.red ? 'bg-[#7a2424] border-[#fca5a5]' : 'bg-[#121c1a] border-[#e06c6c]'} flex flex-col items-center justify-center cursor-pointer">
+                                    <span class="font-serif-noir font-black text-lg sm:text-xl text-[#efe3c8]">III</span>
+                                    <span class="text-xs text-[#cbbba0] mt-0.5">${G.doorCubes.red ? 'Đã lắp' : 'Trống'}</span>
                                 </button>
                             </div>
                             <button type="button" onclick="onCh1DoorHandleAction()"
-                                class="tactile-key w-full py-2.5 rounded-lg ${G.doorHandleInstalled ? 'bg-[#c99e48] text-[#14100c]' : 'bg-[#142926] text-[#f2dfb6] border border-[#c99e48]'} font-black text-xs cursor-pointer">
+                                class="tactile-key w-full py-3.5 rounded-xl ${G.doorHandleInstalled ? 'bg-[#c99e48] text-[#14100c]' : 'bg-[#142926] text-[#f2dfb6] border-2 border-[#c99e48]'} font-black text-sm sm:text-base cursor-pointer">
                                 ${G.doorHandleInstalled ? '🚪 Vặn tay nắm mở cửa thoát ra!' : '🔧 Lắp Tay nắm cửa đồng vào ổ khóa'}
                             </button>
                         </div>
-                        ${G.zoomFeedback ? `<div class="mt-2.5 text-xs font-bold text-[#f2dfb6] bg-black/55 border border-[#c99e48]/55 rounded px-3 py-1.5 text-center max-w-xs">${G.zoomFeedback}</div>` : ''}
+                        ${G.zoomFeedback ? `<div class="mt-2.5 text-xs sm:text-sm font-bold text-[#f2dfb6] bg-black/65 border border-[#c99e48]/65 rounded-lg px-4 py-2 text-center max-w-md">${G.zoomFeedback}</div>` : ''}
                     </div>
                 `;
             }
@@ -3142,45 +3165,45 @@
                 }
                 el.innerHTML = `
                     <div class="zoom-backdrop">
-                        <div class="w-full max-w-[295px] bg-[#e2dacb] text-[#16110d] border-4 border-[#3b3024] rounded-lg p-4 text-center shadow-2xl">
+                        <div class="w-full max-w-[380px] sm:max-w-[440px] my-auto bg-[#e2dacb] text-[#16110d] border-4 border-[#3b3024] rounded-2xl p-5 sm:p-6 text-center shadow-2xl">
                             ${G.ch2BoardCleaned
-                                ? `<div class="space-y-1.5 font-black text-sm">
+                                ? `<div class="space-y-2 font-black text-base sm:text-lg">
                                      <div>★ + ★ + ☾ = 16</div>
                                      <div>☾ + ❄ = 11</div>
                                      <div>★ − ❄ = 1</div>
-                                     <div class="text-xs text-[#6e1919] pt-2 border-t border-[#8a795d]">Mật mã Két Gương = ★ ☾ ❄</div>
+                                     <div class="text-sm text-[#6e1919] pt-2.5 border-t-2 border-[#8a795d]">Mật mã Két Gương = ★ ☾ ❄</div>
                                    </div>`
-                                : `<div class="py-5">
-                                     <div class="text-xs font-black mb-3">Lớp mực đen đặc che kín các phép tính!</div>
-                                     <button type="button" onclick="cleanCh2Board()" class="tactile-key px-4 py-2 rounded bg-[#2e241b] text-[#efe3c8] text-xs font-extrabold cursor-pointer">🧽 Dùng khăn lau sạch mặt bảng</button>
+                                : `<div class="py-6">
+                                     <div class="text-sm sm:text-base font-black mb-4">Lớp mực đen đặc che kín các phép tính!</div>
+                                     <button type="button" onclick="cleanCh2Board()" class="tactile-key px-5 py-3 rounded-xl bg-[#2e241b] text-[#efe3c8] text-sm sm:text-base font-extrabold cursor-pointer">🧽 Dùng khăn lau sạch mặt bảng</button>
                                    </div>`}
                         </div>
-                        ${G.zoomFeedback ? `<div class="mt-2.5 text-xs font-bold text-[#f2dfb6] bg-black/55 border border-[#c99e48]/55 rounded px-3 py-1.5 text-center max-w-xs">${G.zoomFeedback}</div>` : ''}
+                        ${G.zoomFeedback ? `<div class="mt-2.5 text-xs sm:text-sm font-bold text-[#f2dfb6] bg-black/65 border border-[#c99e48]/65 rounded-lg px-4 py-2 text-center max-w-md">${G.zoomFeedback}</div>` : ''}
                     </div>
                 `;
             } else if (zId === 'ch2_safe') {
                 label.textContent = 'Cận cảnh • Két Sắt Gương 3 Số';
                 el.innerHTML = `
                     <div class="zoom-backdrop">
-                        <div class="w-full max-w-[280px] bg-[#241f30] border-4 border-[#16110d] rounded-xl p-4 text-center shadow-2xl">
+                        <div class="w-full max-w-[360px] sm:max-w-[420px] my-auto bg-[#241f30] border-4 border-[#16110d] rounded-2xl p-4 sm:p-5 text-center shadow-2xl">
                             ${G.ch2SafeUnlocked
                                 ? `${!G.ch2SafeItemsTaken
                                      ? `<button type="button" onclick="G.ch2SafeItemsTaken=true; addItem('tea_leaves'); addItem('red_filter'); renderScene();"
-                                          class="tactile-key w-full py-2.5 rounded bg-[#9f86c0] text-[#120e17] font-black text-xs cursor-pointer">
+                                          class="tactile-key w-full py-3.5 rounded-xl bg-[#9f86c0] text-[#120e17] font-black text-sm sm:text-base cursor-pointer">
                                           🎒 Lấy Trà thảo mộc &amp; Kính lọc đỏ
                                         </button>`
-                                     : `<div class="text-xs text-[#cbbba0]">Két gương đã trống.</div>`}`
-                                : `<div class="bg-[#120f18] border-2 border-[#6e583f] rounded py-2 mb-3 font-mono text-xl font-black text-[#e2d6f3] tracking-[0.35em]">
+                                     : `<div class="text-sm text-[#cbbba0]">Két gương đã trống.</div>`}`
+                                : `<div class="bg-[#120f18] border-2 border-[#6e583f] rounded-xl py-2.5 mb-3.5 font-mono text-2xl sm:text-3xl font-black text-[#e2d6f3] tracking-[0.35em]">
                                      ${G.ch2SafeInput.padEnd(3, '•')}
                                    </div>
-                                   <div class="grid grid-cols-3 gap-1.5">
+                                   <div class="grid grid-cols-3 gap-2">
                                      ${[1,2,3,4,5,6,7,8,9,'C',0,'OK'].map(k => `
                                          <button type="button" onclick="pressCh2SafeKey('${k}')"
-                                             class="tactile-key py-2 rounded font-black text-xs cursor-pointer ${k==='OK'?'bg-[#2b593c] text-white':k==='C'?'bg-[#7d2222] text-white':'bg-[#352e45] text-[#efe3c8]'}">${k}</button>
+                                             class="tactile-key py-3 sm:py-3.5 rounded-xl font-black text-base sm:text-lg cursor-pointer ${k==='OK'?'bg-[#2b593c] text-white':k==='C'?'bg-[#7d2222] text-white':'bg-[#352e45] text-[#efe3c8]'}">${k}</button>
                                      `).join('')}
                                    </div>`}
                         </div>
-                        ${G.zoomFeedback ? `<div class="mt-2.5 text-xs font-bold text-[#f2dfb6] bg-black/55 border border-[#c99e48]/55 rounded px-3 py-1.5 text-center max-w-xs">${G.zoomFeedback}</div>` : ''}
+                        ${G.zoomFeedback ? `<div class="mt-2.5 text-xs sm:text-sm font-bold text-[#f2dfb6] bg-black/65 border border-[#c99e48]/65 rounded-lg px-4 py-2 text-center max-w-md">${G.zoomFeedback}</div>` : ''}
                     </div>
                 `;
             } else if (zId === 'ch2_scale') {
@@ -3189,51 +3212,51 @@
                 const tiltDeg = G.ch2ScaleSolved ? 0 : Math.min(16, Math.max(-16, (11 - totalW) * 1.4));
                 el.innerHTML = `
                     <div class="zoom-backdrop">
-                        <div class="w-full max-w-[295px] bg-[#211b2b] border-4 border-[#16110d] rounded-xl p-4 text-center shadow-2xl">
-                            <div class="text-xs font-extrabold text-[#e3b448] mb-3">Đĩa trái: ${totalW}g  •  Đối trọng phải: 11g</div>
-                            <div class="relative h-20 flex items-center justify-center mb-3">
-                                <div class="w-2.5 h-16 bg-[#c99e48] border border-[#16110d]"></div>
-                                <div class="absolute top-3 w-48 h-2 bg-[#e3b448] border border-[#16110d] rounded transition-transform duration-300" style="transform: rotate(${tiltDeg}deg)">
-                                    <span class="absolute -left-2 top-2 px-1.5 py-0.5 rounded bg-[#14111a] border border-[#c99e48] text-[10px] font-black text-[#efe3c8]">${totalW}g</span>
-                                    <span class="absolute -right-2 top-2 px-1.5 py-0.5 rounded bg-[#14111a] border border-[#c99e48] text-[10px] font-black text-[#e3b448]">11g</span>
+                        <div class="w-full max-w-[380px] sm:max-w-[440px] my-auto bg-[#211b2b] border-4 border-[#16110d] rounded-2xl p-4 sm:p-5 text-center shadow-2xl">
+                            <div class="text-sm sm:text-base font-extrabold text-[#e3b448] mb-3.5">Đĩa trái: ${totalW}g  •  Đối trọng phải: 11g</div>
+                            <div class="relative h-24 flex items-center justify-center mb-4">
+                                <div class="w-3 h-20 bg-[#c99e48] border border-[#16110d]"></div>
+                                <div class="absolute top-3 w-60 sm:w-68 h-2.5 bg-[#e3b448] border border-[#16110d] rounded transition-transform duration-300" style="transform: rotate(${tiltDeg}deg)">
+                                    <span class="absolute -left-2 top-3 px-2 py-0.5 rounded bg-[#14111a] border border-[#c99e48] text-xs font-black text-[#efe3c8]">${totalW}g</span>
+                                    <span class="absolute -right-2 top-3 px-2 py-0.5 rounded bg-[#14111a] border border-[#c99e48] text-xs font-black text-[#e3b448]">11g</span>
                                 </div>
                             </div>
                             ${!G.ch2ScaleMelted
-                                ? `<button type="button" onclick="meltCh2Scale()" class="tactile-key w-full py-2.5 rounded bg-[#244354] border border-[#7dd3fc] text-xs font-extrabold text-[#e0f2fe] cursor-pointer">
+                                ? `<button type="button" onclick="meltCh2Scale()" class="tactile-key w-full py-3.5 rounded-xl bg-[#244354] border-2 border-[#7dd3fc] text-sm sm:text-base font-extrabold text-[#e0f2fe] cursor-pointer">
                                      🧊 Đĩa cân trái bị đóng băng cứng!
                                    </button>`
                                 : G.ch2ScaleSolved
                                     ? `${!G.ch2GoldCubeTaken
-                                         ? `<button type="button" onclick="G.ch2GoldCubeTaken=true; addItem('mirror_cube_gold'); renderScene();" class="tactile-key w-full py-2.5 rounded bg-[#b08328] text-[#14100c] font-black text-xs cursor-pointer">Lấy Khối Gương Vàng</button>`
-                                         : `<div class="text-xs text-[#e3b448] font-bold">Cân đã thăng bằng 11g = 11g!</div>`}`
-                                    : `<button type="button" onclick="placeCh2Weight()" class="tactile-key w-full py-2 rounded bg-[#c99e48] text-[#14100c] font-black text-xs cursor-pointer">⚖️ Đặt quả cân đang cầm lên đĩa trái</button>`}
+                                         ? `<button type="button" onclick="G.ch2GoldCubeTaken=true; addItem('mirror_cube_gold'); renderScene();" class="tactile-key w-full py-3.5 rounded-xl bg-[#b08328] text-[#14100c] font-black text-sm sm:text-base cursor-pointer">Lấy Khối Gương Vàng</button>`
+                                         : `<div class="text-sm text-[#e3b448] font-bold">Cân đã thăng bằng 11g = 11g!</div>`}`
+                                    : `<button type="button" onclick="placeCh2Weight()" class="tactile-key w-full py-3 rounded-xl bg-[#c99e48] text-[#14100c] font-black text-sm sm:text-base cursor-pointer">⚖️ Đặt quả cân đang cầm lên đĩa trái</button>`}
                         </div>
-                        ${G.zoomFeedback ? `<div class="mt-2.5 text-xs font-bold text-[#f2dfb6] bg-black/55 border border-[#c99e48]/55 rounded px-3 py-1.5 text-center max-w-xs">${G.zoomFeedback}</div>` : ''}
+                        ${G.zoomFeedback ? `<div class="mt-2.5 text-xs sm:text-sm font-bold text-[#f2dfb6] bg-black/65 border border-[#c99e48]/65 rounded-lg px-4 py-2 text-center max-w-md">${G.zoomFeedback}</div>` : ''}
                     </div>
                 `;
             } else if (zId === 'ch2_darkroom') {
                 label.textContent = 'Cận cảnh • Buồng Tối Rửa Ảnh';
                 el.innerHTML = `
                     <div class="zoom-backdrop">
-                        <div class="w-full max-w-[295px] bg-[#1c1524] border-4 border-[#16110d] rounded-xl p-4 text-center shadow-2xl">
-                            <div class="w-12 h-12 rounded-full mx-auto mb-3 border-2 border-[#16110d] ${G.ch2FilterInstalled ? 'bg-[#9e2424] shadow-[0_0_22px_#9e2424]' : 'bg-[#2e2936]'}"></div>
+                        <div class="w-full max-w-[380px] sm:max-w-[440px] my-auto bg-[#1c1524] border-4 border-[#16110d] rounded-2xl p-5 text-center shadow-2xl">
+                            <div class="w-16 h-16 rounded-full mx-auto mb-4 border-2 border-[#16110d] ${G.ch2FilterInstalled ? 'bg-[#9e2424] shadow-[0_0_24px_#9e2424]' : 'bg-[#2e2936]'}"></div>
                             ${!G.ch2FilterInstalled
-                                ? `<button type="button" onclick="installCh2RedFilter()" class="tactile-key w-full py-2.5 rounded bg-[#2d2438] border border-[#9e2424] text-xs font-extrabold text-[#fca5a5] cursor-pointer">
+                                ? `<button type="button" onclick="installCh2RedFilter()" class="tactile-key w-full py-3.5 rounded-xl bg-[#2d2438] border-2 border-[#9e2424] text-sm sm:text-base font-extrabold text-[#fca5a5] cursor-pointer">
                                      💡 Lắp kính lọc đỏ cho đèn buồng tối
                                    </button>`
                                 : !G.ch2FilmPlaced
-                                    ? `<button type="button" onclick="placeCh2Film()" class="tactile-key w-full py-2.5 rounded bg-[#362c24] border border-[#c99e48] text-xs font-extrabold text-[#f2dfb6] cursor-pointer">
+                                    ? `<button type="button" onclick="placeCh2Film()" class="tactile-key w-full py-3.5 rounded-xl bg-[#362c24] border-2 border-[#c99e48] text-sm sm:text-base font-extrabold text-[#f2dfb6] cursor-pointer">
                                          🎞️ Đặt Cuộn phim âm bản vào khay rửa
                                        </button>`
                                     : !G.ch2PhotoDeveloped
-                                        ? `<button type="button" onclick="G.ch2PhotoDeveloped=true; SoundNoir.solve(); renderScene();" class="tactile-key w-full py-2.5 rounded bg-[#8a2424] text-[#efe3c8] font-black text-xs cursor-pointer">
+                                        ? `<button type="button" onclick="G.ch2PhotoDeveloped=true; SoundNoir.solve(); renderScene();" class="tactile-key w-full py-3.5 rounded-xl bg-[#8a2424] text-[#efe3c8] font-black text-sm sm:text-base cursor-pointer">
                                              🧪 Lắc khay thuốc hiện hình
                                            </button>`
                                         : `${!G.ch2WhiteCubeTaken
-                                             ? `<button type="button" onclick="G.ch2WhiteCubeTaken=true; addItem('mirror_cube_white'); renderScene();" class="tactile-key w-full py-2.5 rounded bg-[#e8dcc4] text-[#14100c] font-black text-xs cursor-pointer">Lấy Khối Gương Trắng</button>`
-                                             : `<div class="text-xs text-[#cbbba0]">Đã rửa xong phim âm bản!</div>`}`}
+                                             ? `<button type="button" onclick="G.ch2WhiteCubeTaken=true; addItem('mirror_cube_white'); renderScene();" class="tactile-key w-full py-3.5 rounded-xl bg-[#e8dcc4] text-[#14100c] font-black text-sm sm:text-base cursor-pointer">Lấy Khối Gương Trắng</button>`
+                                             : `<div class="text-sm text-[#cbbba0]">Đã rửa xong phim âm bản!</div>`}`}
                         </div>
-                        ${G.zoomFeedback ? `<div class="mt-2.5 text-xs font-bold text-[#f2dfb6] bg-black/55 border border-[#c99e48]/55 rounded px-3 py-1.5 text-center max-w-xs">${G.zoomFeedback}</div>` : ''}
+                        ${G.zoomFeedback ? `<div class="mt-2.5 text-xs sm:text-sm font-bold text-[#f2dfb6] bg-black/65 border border-[#c99e48]/65 rounded-lg px-4 py-2 text-center max-w-md">${G.zoomFeedback}</div>` : ''}
                     </div>
                 `;
             } else if (zId === 'ch2_shadow') {
@@ -3241,15 +3264,15 @@
                 addNote('Bóng Đen 204 (Gương Bắc)', 'Thực thể bóng tối sợ hơi nóng tinh khiết của trà thảo mộc đun sôi.');
                 el.innerHTML = `
                     <div class="zoom-backdrop">
-                        <div class="w-full max-w-[305px] bg-[#0d0a12] border-4 border-[#16110d] rounded-xl p-4 text-center shadow-[0_0_40px_rgba(0,0,0,0.95)] relative overflow-hidden">
-                            <div class="text-[10px] font-serif-noir tracking-[0.22em] text-[#8f7da8] mb-2">
+                        <div class="w-full max-w-[380px] sm:max-w-[440px] my-auto bg-[#0d0a12] border-4 border-[#16110d] rounded-2xl p-4 sm:p-5 text-center shadow-[0_0_40px_rgba(0,0,0,0.95)] relative overflow-hidden">
+                            <div class="text-xs font-serif-noir tracking-[0.22em] text-[#8f7da8] mb-2">
                                 "${G.ch2KettleBoiled ? 'BÓNG TỐI ĐÃ TAN BIẾN...' : '204... KHÔNG THỂ THOÁT...'}"
                             </div>
 
                             ${!G.ch2KettleBoiled
                                 ? `<button type="button" onclick="SoundNoir.horrorWhisper(); setSubtitle('Thực thể Bóng Đen rít lên lạnh sống lưng... hơi nóng từ ấm trà bên dưới làm nó lùi lại!'); renderScene();"
                                      class="mx-auto block cursor-pointer active:scale-95 transition">
-                                     <svg viewBox="0 0 180 180" class="w-36 h-36 mx-auto shadow-corrupted">
+                                     <svg viewBox="0 0 180 180" class="w-40 h-40 sm:w-44 sm:h-44 mx-auto shadow-corrupted">
                                          <path d="M46 172 Q34 120 52 76 Q38 35 66 12 Q90 -4 114 12 Q142 35 128 76 Q146 120 134 172 Z"
                                                fill="#050408" stroke="#3b2d52" stroke-width="3"/>
                                          <path d="M56 135 L30 105 L56 96 M124 135 L150 105 L124 96 M72 48 L52 24 M108 48 L128 24"
@@ -3266,29 +3289,29 @@
                                      </svg>
                                    </button>`
                                 : `<div class="py-4">
-                                     <div class="text-xs font-black text-[#c4b5fd] mb-2">Bóng Đen 204 đã tan thành tro bụi!</div>
+                                     <div class="text-sm font-black text-[#c4b5fd] mb-3">Bóng Đen 204 đã tan thành tro bụi!</div>
                                      ${!G.ch2DarkCubeTaken
                                          ? `<button type="button" onclick="G.ch2DarkCubeTaken=true; addItem('mirror_cube_dark'); renderScene();"
-                                              class="tactile-key w-full py-2.5 rounded bg-[#2e2947] border border-[#c4b5fd] text-[#e2d6f3] font-black text-xs cursor-pointer">
+                                              class="tactile-key w-full py-3.5 rounded-xl bg-[#2e2947] border-2 border-[#c4b5fd] text-[#e2d6f3] font-black text-sm sm:text-base cursor-pointer">
                                               Lấy Khối Gương Đen
                                             </button>`
-                                         : `<div class="text-xs text-[#9c8c74]">Góc tường đã trống.</div>`}
+                                         : `<div class="text-sm text-[#9c8c74]">Góc tường đã trống.</div>`}
                                    </div>`}
 
                             ${!G.ch2KettleBoiled
-                                ? `<div class="mt-2 pt-2.5 border-t border-[#2d223d] flex items-center justify-between gap-2 bg-[#16111f] rounded-lg p-2">
-                                     <span class="text-[11px] font-bold text-[#cbbba0]">Ấm trà đồng:</span>
+                                ? `<div class="mt-2.5 pt-2.5 border-t border-[#2d223d] flex items-center justify-between gap-2 bg-[#16111f] rounded-xl p-2.5">
+                                     <span class="text-xs sm:text-sm font-bold text-[#cbbba0]">Ấm trà đồng:</span>
                                      ${!G.ch2KettleTea
-                                         ? `<button type="button" onclick="onCh2ClickShadowKettle()" class="tactile-key px-3 py-1.5 rounded bg-[#2e2947] border border-[#c99e48] text-[11px] font-extrabold text-[#f2dfb6] cursor-pointer">
+                                         ? `<button type="button" onclick="onCh2ClickShadowKettle()" class="tactile-key px-4 py-2 rounded-lg bg-[#2e2947] border border-[#c99e48] text-xs sm:text-sm font-extrabold text-[#f2dfb6] cursor-pointer">
                                               🍃 Thả Trà thảo mộc
                                             </button>`
-                                         : `<button type="button" onclick="onCh2ClickShadowKettle()" class="tactile-key px-3 py-1.5 rounded bg-[#8a2424] border border-[#e3b448] text-[11px] font-extrabold text-[#efe3c8] cursor-pointer">
+                                         : `<button type="button" onclick="onCh2ClickShadowKettle()" class="tactile-key px-4 py-2 rounded-lg bg-[#8a2424] border border-[#e3b448] text-xs sm:text-sm font-extrabold text-[#efe3c8] cursor-pointer">
                                               🕯️ Đun sôi ấm trà
                                             </button>`}
                                    </div>`
                                 : ''}
                         </div>
-                        ${G.zoomFeedback ? `<div class="mt-2.5 text-xs font-bold text-[#f2dfb6] bg-black/55 border border-[#c99e48]/55 rounded px-3 py-1.5 text-center max-w-xs">${G.zoomFeedback}</div>` : ''}
+                        ${G.zoomFeedback ? `<div class="mt-2.5 text-xs sm:text-sm font-bold text-[#f2dfb6] bg-black/65 border border-[#c99e48]/65 rounded-lg px-4 py-2 text-center max-w-md">${G.zoomFeedback}</div>` : ''}
                     </div>
                 `;
             } else if (zId === 'ch2_goldy') {
@@ -3296,15 +3319,15 @@
                 addNote('Dấu Chân La Bàn Gương', '4 dấu chân quanh bóng phản chiếu Goldy chỉ thứ tự: ◀ (Tây) → ▲ (Bắc) → ▶ (Đông) → ▼ (Nam)');
                 el.innerHTML = `
                     <div class="zoom-backdrop">
-                        <div class="w-full max-w-[288px] bg-[#211b2b] border-2 border-[#9f86c0] rounded-xl p-4 text-center shadow-2xl">
-                            <div class="text-xs font-extrabold text-[#e2d6f3] mb-2">4 Dấu Chân Phát Sáng Quanh Bóng Gương:</div>
-                            <div class="grid grid-cols-4 gap-1.5 bg-[#14101a] border border-[#6e583f] rounded-lg p-2.5 mb-2">
-                                <div><div class="text-lg">🐾</div><div class="text-xs font-black text-[#e3b448]">1. ◀</div></div>
-                                <div><div class="text-lg">🐾</div><div class="text-xs font-black text-[#e3b448]">2. ▲</div></div>
-                                <div><div class="text-lg">🐾</div><div class="text-xs font-black text-[#e3b448]">3. ▶</div></div>
-                                <div><div class="text-lg">🐾</div><div class="text-xs font-black text-[#e3b448]">4. ▼</div></div>
+                        <div class="w-full max-w-[370px] sm:max-w-[430px] my-auto bg-[#211b2b] border-2 border-[#9f86c0] rounded-2xl p-5 text-center shadow-2xl">
+                            <div class="text-sm sm:text-base font-extrabold text-[#e2d6f3] mb-3">4 Dấu Chân Phát Sáng Quanh Bóng Gương:</div>
+                            <div class="grid grid-cols-4 gap-2 bg-[#14101a] border border-[#6e583f] rounded-xl p-3 mb-2.5">
+                                <div><div class="text-2xl">🐾</div><div class="text-sm font-black text-[#e3b448]">1. ◀</div></div>
+                                <div><div class="text-2xl">🐾</div><div class="text-sm font-black text-[#e3b448]">2. ▲</div></div>
+                                <div><div class="text-2xl">🐾</div><div class="text-sm font-black text-[#e3b448]">3. ▶</div></div>
+                                <div><div class="text-2xl">🐾</div><div class="text-sm font-black text-[#e3b448]">4. ▼</div></div>
                             </div>
-                            <div class="text-[11px] text-[#cbbba0]">Thứ tự 4 hướng được ghi vào Sổ Tay!</div>
+                            <div class="text-xs sm:text-sm text-[#cbbba0]">Thứ tự 4 hướng được ghi vào Sổ Tay!</div>
                         </div>
                     </div>
                 `;
@@ -3313,17 +3336,17 @@
                 const dirs = [{ k: 'up', lbl: '▲' }, { k: 'left', lbl: '◀' }, { k: 'down', lbl: '▼' }, { k: 'right', lbl: '▶' }];
                 el.innerHTML = `
                     <div class="zoom-backdrop">
-                        <div class="w-full max-w-[288px] bg-[#241d30] border-4 border-[#16110d] rounded-xl p-4 text-center shadow-2xl">
+                        <div class="w-full max-w-[370px] sm:max-w-[430px] my-auto bg-[#241d30] border-4 border-[#16110d] rounded-2xl p-4 sm:p-5 text-center shadow-2xl">
                             ${G.ch2DrawerUnlocked
                                 ? `${!G.ch2DrawerTaken
                                      ? `<button type="button" onclick="G.ch2DrawerTaken=true; addItem('film_roll'); addItem('mirror_knob'); renderScene();"
-                                          class="tactile-key w-full py-2.5 rounded bg-[#9f86c0] text-[#120e17] font-black text-xs cursor-pointer">
+                                          class="tactile-key w-full py-3.5 rounded-xl bg-[#9f86c0] text-[#120e17] font-black text-sm sm:text-base cursor-pointer">
                                           🎒 Lấy Cuộn phim âm bản &amp; Tay nắm pha lê
                                         </button>`
-                                     : `<div class="text-xs text-[#cbbba0]">Ngăn kéo gương đã trống.</div>`}`
-                                : `<div class="text-xs font-extrabold text-[#e2d6f3] mb-2">Bấm đúng thứ tự 4 hướng la bàn (${G.ch2DrawerSeq.length}/4):</div>
-                                   <div class="grid grid-cols-2 gap-2">
-                                     ${dirs.map(d => `<button type="button" onclick="pressCh2Compass('${d.k}')" class="tactile-key py-3 rounded bg-[#352b47] border border-[#9f86c0] text-lg font-black text-[#efe3c8] cursor-pointer">${d.lbl}</button>`).join('')}
+                                     : `<div class="text-sm text-[#cbbba0]">Ngăn kéo gương đã trống.</div>`}`
+                                : `<div class="text-sm sm:text-base font-extrabold text-[#e2d6f3] mb-3">Bấm đúng thứ tự 4 hướng la bàn (${G.ch2DrawerSeq.length}/4):</div>
+                                   <div class="grid grid-cols-2 gap-3">
+                                     ${dirs.map(d => `<button type="button" onclick="pressCh2Compass('${d.k}')" class="tactile-key py-4 sm:py-5 rounded-xl bg-[#352b47] border-2 border-[#9f86c0] text-2xl sm:text-3xl font-black text-[#efe3c8] cursor-pointer">${d.lbl}</button>`).join('')}
                                    </div>`}
                         </div>
                     </div>
@@ -3332,30 +3355,30 @@
                 label.textContent = 'Cận cảnh • Cánh Cửa Phản Chiếu';
                 el.innerHTML = `
                     <div class="zoom-backdrop">
-                        <div class="w-full max-w-[295px] bg-[#352c45] border-4 border-[#16110d] rounded-xl p-4 text-center shadow-2xl">
-                            <div class="grid grid-cols-3 gap-2 mb-3">
+                        <div class="w-full max-w-[380px] sm:max-w-[440px] my-auto bg-[#352c45] border-4 border-[#16110d] rounded-2xl p-4 sm:p-5 text-center shadow-2xl">
+                            <div class="grid grid-cols-3 gap-2.5 mb-3.5">
                                 <button type="button" onclick="insertCh2MirrorCube('dark')"
-                                    class="tactile-key h-16 rounded-lg border-2 ${G.ch2MirrorCubes.dark ? 'bg-[#1c1a24] border-[#c4b5fd]' : 'bg-[#14111a] border-[#6e583f]'} flex flex-col items-center justify-center cursor-pointer">
-                                    <span class="font-bold text-sm text-[#e2d6f3]">☾</span>
-                                    <span class="text-[9px] text-[#cbbba0]">${G.ch2MirrorCubes.dark ? 'Đen' : 'Trống'}</span>
+                                    class="tactile-key h-20 sm:h-24 rounded-xl border-2 ${G.ch2MirrorCubes.dark ? 'bg-[#1c1a24] border-[#c4b5fd]' : 'bg-[#14111a] border-[#6e583f]'} flex flex-col items-center justify-center cursor-pointer">
+                                    <span class="font-bold text-lg text-[#e2d6f3]">☾</span>
+                                    <span class="text-xs text-[#cbbba0] mt-0.5">${G.ch2MirrorCubes.dark ? 'Đen' : 'Trống'}</span>
                                 </button>
                                 <button type="button" onclick="insertCh2MirrorCube('gold')"
-                                    class="tactile-key h-16 rounded-lg border-2 ${G.ch2MirrorCubes.gold ? 'bg-[#b08328] border-[#fef3c7]' : 'bg-[#14111a] border-[#6e583f]'} flex flex-col items-center justify-center cursor-pointer">
-                                    <span class="font-bold text-sm text-[#fef3c7]">★</span>
-                                    <span class="text-[9px] text-[#cbbba0]">${G.ch2MirrorCubes.gold ? 'Vàng' : 'Trống'}</span>
+                                    class="tactile-key h-20 sm:h-24 rounded-xl border-2 ${G.ch2MirrorCubes.gold ? 'bg-[#b08328] border-[#fef3c7]' : 'bg-[#14111a] border-[#6e583f]'} flex flex-col items-center justify-center cursor-pointer">
+                                    <span class="font-bold text-lg text-[#fef3c7]">★</span>
+                                    <span class="text-xs text-[#cbbba0] mt-0.5">${G.ch2MirrorCubes.gold ? 'Vàng' : 'Trống'}</span>
                                 </button>
                                 <button type="button" onclick="insertCh2MirrorCube('white')"
-                                    class="tactile-key h-16 rounded-lg border-2 ${G.ch2MirrorCubes.white ? 'bg-[#cfc4b0] border-[#ffffff]' : 'bg-[#14111a] border-[#6e583f]'} flex flex-col items-center justify-center cursor-pointer">
-                                    <span class="font-bold text-sm text-[#16110d]">❄</span>
-                                    <span class="text-[9px] text-[#4a4035]">${G.ch2MirrorCubes.white ? 'Trắng' : 'Trống'}</span>
+                                    class="tactile-key h-20 sm:h-24 rounded-xl border-2 ${G.ch2MirrorCubes.white ? 'bg-[#cfc4b0] border-[#ffffff]' : 'bg-[#14111a] border-[#6e583f]'} flex flex-col items-center justify-center cursor-pointer">
+                                    <span class="font-bold text-lg text-[#16110d]">❄</span>
+                                    <span class="text-xs text-[#4a4035] mt-0.5">${G.ch2MirrorCubes.white ? 'Trắng' : 'Trống'}</span>
                                 </button>
                             </div>
                             <button type="button" onclick="onCh2DoorKnobAction()"
-                                class="tactile-key w-full py-2.5 rounded-lg ${G.ch2DoorKnobInstalled ? 'bg-[#9f86c0] text-[#120e17]' : 'bg-[#1b1626] text-[#e2d6f3] border border-[#9f86c0]'} font-black text-xs cursor-pointer">
+                                class="tactile-key w-full py-3.5 rounded-xl ${G.ch2DoorKnobInstalled ? 'bg-[#9f86c0] text-[#120e17]' : 'bg-[#1b1626] text-[#e2d6f3] border-2 border-[#9f86c0]'} font-black text-sm sm:text-base cursor-pointer">
                                 ${G.ch2DoorKnobInstalled ? '🚪 Vặn tay nắm pha lê rời khỏi gương!' : '💎 Lắp Tay nắm pha lê vào cửa gương'}
                             </button>
                         </div>
-                        ${G.zoomFeedback ? `<div class="mt-2.5 text-xs font-bold text-[#f2dfb6] bg-black/55 border border-[#c99e48]/55 rounded px-3 py-1.5 text-center max-w-xs">${G.zoomFeedback}</div>` : ''}
+                        ${G.zoomFeedback ? `<div class="mt-2.5 text-xs sm:text-sm font-bold text-[#f2dfb6] bg-black/65 border border-[#c99e48]/65 rounded-lg px-4 py-2 text-center max-w-md">${G.zoomFeedback}</div>` : ''}
                     </div>
                 `;
             }
@@ -3371,28 +3394,28 @@
                 ];
                 el.innerHTML = `
                     <div class="zoom-backdrop">
-                        <div class="w-full max-w-[288px] bg-gradient-to-b from-[#3a332c] to-[#211c17] border-4 border-[#16110d] rounded-xl p-4 text-center shadow-2xl">
-                            <div class="text-xs font-extrabold text-[#e3b448] mb-2">Hộp Khóa Ánh Sáng Đêm Giao Thừa</div>
-                            <div class="flex justify-center gap-2 mb-3">
+                        <div class="w-full max-w-[380px] sm:max-w-[440px] my-auto bg-gradient-to-b from-[#3a332c] to-[#211c17] border-4 border-[#16110d] rounded-2xl p-4 sm:p-5 text-center shadow-2xl">
+                            <div class="text-sm sm:text-base font-extrabold text-[#e3b448] mb-2.5">Hộp Khóa Ánh Sáng Đêm Giao Thừa</div>
+                            <div class="flex justify-center gap-2.5 mb-3.5">
                                 ${[0, 1, 2, 3].map(idx => `
-                                    <span class="w-3.5 h-3.5 rounded-full border border-[#16110d] ${G.ch3ColorUnlocked || idx < G.ch3ColorSeq.length ? 'bg-[#69c98a] shadow-[0_0_8px_#69c98a]' : 'bg-[#14110e]'}"></span>
+                                    <span class="w-4 h-4 rounded-full border border-[#16110d] ${G.ch3ColorUnlocked || idx < G.ch3ColorSeq.length ? 'bg-[#69c98a] shadow-[0_0_8px_#69c98a]' : 'bg-[#14110e]'}"></span>
                                 `).join('')}
                             </div>
                             ${G.ch3ColorUnlocked
                                 ? `${!G.ch3KnifeTaken
                                      ? `<button type="button" onclick="G.ch3KnifeTaken=true; addItem('cake_knife'); addItem('vinyl_record'); renderScene();"
-                                          class="tactile-key w-full py-3 rounded bg-[#c99e48] text-[#14100c] font-black text-xs cursor-pointer flex items-center justify-center gap-2">
-                                          <span class="w-6 h-6 inline-block inline-item-icon">${ITEM_SVGS.cake_knife}</span><span>Lấy Dao bạc &amp; Đĩa than 204</span>
+                                          class="tactile-key w-full py-3.5 rounded-xl bg-[#c99e48] text-[#14100c] font-black text-sm sm:text-base cursor-pointer flex items-center justify-center gap-2">
+                                          <span class="w-7 h-7 inline-block inline-item-icon">${ITEM_SVGS.cake_knife}</span><span>Lấy Dao bạc &amp; Đĩa than 204</span>
                                         </button>`
-                                     : `<div class="text-xs text-[#cbbba0] py-3">Tủ khóa màu đã trống.</div>`}`
-                                : `<div class="grid grid-cols-2 gap-2">
+                                     : `<div class="text-sm text-[#cbbba0] py-3">Tủ khóa màu đã trống.</div>`}`
+                                : `<div class="grid grid-cols-2 gap-3">
                                      ${btns.map(b => `
                                          <button type="button" onclick="pressCh3Color('${b.id}')"
-                                             class="tactile-key py-3 rounded-lg border-2 ${b.bg} font-black text-xs text-[#efe3c8] cursor-pointer">${b.label}</button>
+                                             class="tactile-key py-4 sm:py-5 rounded-xl border-2 ${b.bg} font-black text-sm sm:text-base text-[#efe3c8] cursor-pointer">${b.label}</button>
                                      `).join('')}
                                    </div>`}
                         </div>
-                        ${G.zoomFeedback ? `<div class="mt-2.5 text-xs font-bold text-[#f2dfb6] bg-black/55 border border-[#c99e48]/55 rounded px-3 py-1.5 text-center max-w-xs">${G.zoomFeedback}</div>` : ''}
+                        ${G.zoomFeedback ? `<div class="mt-2.5 text-xs sm:text-sm font-bold text-[#f2dfb6] bg-black/65 border border-[#c99e48]/65 rounded-lg px-4 py-2 text-center max-w-md">${G.zoomFeedback}</div>` : ''}
                     </div>
                 `;
             } else if (zId === 'ch3_gramophone') {
@@ -3404,37 +3427,37 @@
                 ];
                 el.innerHTML = `
                     <div class="zoom-backdrop">
-                        <div class="w-full max-w-[300px] bg-gradient-to-b from-[#543720] to-[#2e1d10] border-4 border-[#16110d] rounded-xl p-4 text-center shadow-2xl">
-                            <div class="text-xs font-extrabold text-[#e3b448] mb-2">Máy Hát Đĩa Than Giáng Sinh 204</div>
+                        <div class="w-full max-w-[390px] sm:max-w-[450px] my-auto bg-gradient-to-b from-[#543720] to-[#2e1d10] border-4 border-[#16110d] rounded-2xl p-4 sm:p-5 text-center shadow-2xl">
+                            <div class="text-sm sm:text-base font-extrabold text-[#e3b448] mb-2.5">Máy Hát Đĩa Than Giáng Sinh 204</div>
                             ${!G.ch3PowerOn
-                                ? `<div class="text-xs font-bold text-[#f2b8b5] py-5 bg-black/35 rounded">Mô-tơ máy hát chưa có điện! Hãy khôi phục điện 220V ở Tường Đông trước.</div>`
+                                ? `<div class="text-xs sm:text-sm font-bold text-[#f2b8b5] py-5 px-3 bg-black/35 rounded-xl">Mô-tơ máy hát chưa có điện! Hãy khôi phục điện 220V ở Tường Đông trước.</div>`
                                 : !G.ch3VinylPlaced
-                                    ? `<button type="button" onclick="placeCh3Vinyl()" class="tactile-key w-full py-3 rounded bg-[#24180e] border border-[#c99e48] text-xs font-extrabold text-[#f2dfb6] cursor-pointer">
+                                    ? `<button type="button" onclick="placeCh3Vinyl()" class="tactile-key w-full py-3.5 rounded-xl bg-[#24180e] border-2 border-[#c99e48] text-sm sm:text-base font-extrabold text-[#f2dfb6] cursor-pointer">
                                          💿 Đặt Đĩa than Giáng sinh lên mâm xoay
                                        </button>`
                                     : G.ch3GramophoneSolved
                                         ? `<div class="py-2">
-                                             <div class="text-xs font-black text-[#69c98a] mb-2.5">🎵 GIAI ĐIỆU NOEL VANG LÊN — HỘC BÍ MẬT MỞ!</div>
+                                             <div class="text-xs sm:text-sm font-black text-[#69c98a] mb-3">🎵 GIAI ĐIỆU NOEL VANG LÊN — HỘC BÍ MẬT MỞ!</div>
                                              ${!G.ch3GramophoneKeyTaken
                                                  ? `<button type="button" onclick="G.ch3GramophoneKeyTaken=true; addItem('santa_gold_key'); renderScene();"
-                                                      class="tactile-key w-full py-2.5 rounded bg-[#e3b448] text-[#14100c] font-black text-xs cursor-pointer flex items-center justify-center gap-2">
-                                                      <span class="w-6 h-6 inline-block inline-item-icon">${ITEM_SVGS.santa_gold_key}</span><span>Lấy Chìa khóa vàng Santa</span>
+                                                      class="tactile-key w-full py-3.5 rounded-xl bg-[#e3b448] text-[#14100c] font-black text-sm sm:text-base cursor-pointer flex items-center justify-center gap-2">
+                                                      <span class="w-7 h-7 inline-block inline-item-icon">${ITEM_SVGS.santa_gold_key}</span><span>Lấy Chìa khóa vàng Santa</span>
                                                     </button>`
-                                                 : `<div class="text-xs text-[#cbbba0]">Hộc máy hát đã trống.</div>`}
+                                                 : `<div class="text-sm text-[#cbbba0]">Hộc máy hát đã trống.</div>`}
                                            </div>`
-                                        : `<div class="text-[11px] text-[#cbbba0] mb-2">Chỉnh 3 bộ đếm tần số theo số lượng quả châu trên Cây Thông:</div>
-                                           <div class="grid grid-cols-3 gap-2 mb-3">
+                                        : `<div class="text-xs sm:text-sm text-[#cbbba0] mb-3">Chỉnh 3 bộ đếm tần số theo số lượng quả châu trên Cây Thông:</div>
+                                           <div class="grid grid-cols-3 gap-2.5 mb-3.5">
                                              ${orbColors.map((ob, idx) => `
                                                  <button type="button" onclick="G.ch3GramophoneDials[${idx}]=(G.ch3GramophoneDials[${idx}]+1)%6; SoundNoir.dialTick(); renderScene();"
-                                                     class="tactile-key py-2.5 rounded-lg border-2 ${ob.bg} flex flex-col items-center cursor-pointer">
-                                                     <span class="text-base">${ob.icon}</span>
-                                                     <span class="text-base font-black text-[#efe3c8] mt-1">${G.ch3GramophoneDials[idx]}</span>
+                                                     class="tactile-key py-3.5 sm:py-4 rounded-xl border-2 ${ob.bg} flex flex-col items-center cursor-pointer">
+                                                     <span class="text-xl sm:text-2xl">${ob.icon}</span>
+                                                     <span class="text-lg sm:text-xl font-black text-[#efe3c8] mt-1">${G.ch3GramophoneDials[idx]}</span>
                                                  </button>
                                              `).join('')}
                                            </div>
-                                           <button type="button" onclick="checkCh3Gramophone()" class="tactile-key w-full py-2 rounded bg-[#c99e48] text-[#14100c] font-black text-xs cursor-pointer">Hạ kim phát đĩa nhạc</button>`}
+                                           <button type="button" onclick="checkCh3Gramophone()" class="tactile-key w-full py-3 rounded-xl bg-[#c99e48] text-[#14100c] font-black text-sm sm:text-base cursor-pointer">Hạ kim phát đĩa nhạc</button>`}
                         </div>
-                        ${G.zoomFeedback ? `<div class="mt-2.5 text-xs font-bold text-[#f2dfb6] bg-black/55 border border-[#c99e48]/55 rounded px-3 py-1.5 text-center max-w-xs">${G.zoomFeedback}</div>` : ''}
+                        ${G.zoomFeedback ? `<div class="mt-2.5 text-xs sm:text-sm font-bold text-[#f2dfb6] bg-black/65 border border-[#c99e48]/65 rounded-lg px-4 py-2 text-center max-w-md">${G.zoomFeedback}</div>` : ''}
                     </div>
                 `;
             } else if (zId === 'ch3_breaker') {
@@ -3442,51 +3465,51 @@
                 const labels = ['A', 'B', 'C', 'D'];
                 el.innerHTML = `
                     <div class="zoom-backdrop">
-                        <div class="w-full max-w-[300px] bg-gradient-to-b from-[#3b3f42] to-[#232629] border-4 border-[#16110d] rounded-xl p-3.5 text-center shadow-2xl">
-                            <div class="flex items-center justify-between bg-[#14110e] border border-[#6e583f] rounded px-2.5 py-1.5 mb-2.5">
-                                <span class="text-[10px] font-black text-[#cbbba0]">ĐỒNG HỒ ĐIỆN ÁP</span>
-                                <span class="font-mono text-sm font-black ${G.ch3PowerOn ? 'text-[#69c98a]' : 'text-[#d9534f]'}">
+                        <div class="w-full max-w-[390px] sm:max-w-[450px] my-auto bg-gradient-to-b from-[#3b3f42] to-[#232629] border-4 border-[#16110d] rounded-2xl p-4 sm:p-5 text-center shadow-2xl">
+                            <div class="flex items-center justify-between bg-[#14110e] border border-[#6e583f] rounded-lg px-3 py-2 mb-3">
+                                <span class="text-xs font-black text-[#cbbba0]">ĐỒNG HỒ ĐIỆN ÁP</span>
+                                <span class="font-mono text-base sm:text-lg font-black ${G.ch3PowerOn ? 'text-[#69c98a]' : 'text-[#d9534f]'}">
                                     ${G.ch3PowerOn ? '220V • ON' : '000V • OFF'}
                                 </span>
                             </div>
 
                             ${!G.ch3BreakerOpened
-                                ? `<div class="py-5 px-2 rounded-lg bg-[#2a2d30] border-2 border-[#16110d] relative">
-                                     <span class="w-2.5 h-2.5 rounded-full bg-[#9aa5ad] border border-[#16110d] absolute top-2 left-2"></span>
-                                     <span class="w-2.5 h-2.5 rounded-full bg-[#9aa5ad] border border-[#16110d] absolute top-2 right-2"></span>
-                                     <span class="w-2.5 h-2.5 rounded-full bg-[#9aa5ad] border border-[#16110d] absolute bottom-2 left-2"></span>
-                                     <span class="w-2.5 h-2.5 rounded-full bg-[#9aa5ad] border border-[#16110d] absolute bottom-2 right-2"></span>
-                                     <div class="text-xs font-bold text-[#cbbba0] mb-3">Nắp tủ cầu dao đang bắt chặt 4 con ốc</div>
-                                     <button type="button" onclick="openCh3Breaker()" class="tactile-key px-4 py-2 rounded bg-[#c99e48] text-[#14100c] font-black text-xs cursor-pointer">
+                                ? `<div class="py-6 px-3 rounded-xl bg-[#2a2d30] border-2 border-[#16110d] relative">
+                                     <span class="w-3 h-3 rounded-full bg-[#9aa5ad] border border-[#16110d] absolute top-2.5 left-2.5"></span>
+                                     <span class="w-3 h-3 rounded-full bg-[#9aa5ad] border border-[#16110d] absolute top-2.5 right-2.5"></span>
+                                     <span class="w-3 h-3 rounded-full bg-[#9aa5ad] border border-[#16110d] absolute bottom-2.5 left-2.5"></span>
+                                     <span class="w-3 h-3 rounded-full bg-[#9aa5ad] border border-[#16110d] absolute bottom-2.5 right-2.5"></span>
+                                     <div class="text-xs sm:text-sm font-bold text-[#cbbba0] mb-3.5">Nắp tủ cầu dao đang bắt chặt 4 con ốc</div>
+                                     <button type="button" onclick="openCh3Breaker()" class="tactile-key px-5 py-3 rounded-xl bg-[#c99e48] text-[#14100c] font-black text-sm sm:text-base cursor-pointer">
                                          Tháo ốc mở nắp tủ điện
                                      </button>
                                    </div>`
-                                : `<div class="mb-3 p-2 rounded-lg bg-[#17191c] border border-[#6e583f] flex items-center justify-between gap-2">
-                                     <span class="text-[11px] font-extrabold text-[#e8dcc4]">Khay Cầu Chì:</span>
+                                : `<div class="mb-3.5 p-2.5 rounded-xl bg-[#17191c] border border-[#6e583f] flex items-center justify-between gap-2">
+                                     <span class="text-xs sm:text-sm font-extrabold text-[#e8dcc4]">Khay Cầu Chì:</span>
                                      ${G.ch3FuseInserted
-                                         ? `<span class="px-2.5 py-1 rounded bg-[#2b593c] border border-[#69c98a] text-[11px] font-black text-[#dcfce7]">⚡ Cầu chì 20A: ĐÃ LẮP</span>`
-                                         : `<button type="button" onclick="insertCh3Fuse()" class="tactile-key px-3 py-1.5 rounded bg-[#7d2222] text-[#f2dfb6] font-black text-[11px] cursor-pointer">
+                                         ? `<span class="px-3 py-1.5 rounded-lg bg-[#2b593c] border border-[#69c98a] text-xs sm:text-sm font-black text-[#dcfce7]">⚡ Cầu chì 20A: ĐÃ LẮP</span>`
+                                         : `<button type="button" onclick="insertCh3Fuse()" class="tactile-key px-4 py-2 rounded-lg bg-[#7d2222] text-[#f2dfb6] font-black text-xs sm:text-sm cursor-pointer">
                                               Lắp Cầu chì 20A
                                             </button>`}
                                    </div>
 
-                                   <div class="grid grid-cols-4 gap-2 mb-2.5">
+                                   <div class="grid grid-cols-4 gap-2.5 mb-2">
                                      ${labels.map((lb, idx) => {
                                          const isUp = G.ch3Switches[idx];
                                          return `
                                              <button type="button" onclick="toggleCh3Switch(${idx})"
-                                                 class="p-2 rounded-lg bg-[#14110e] border-2 ${isUp ? 'border-[#69c98a]' : 'border-[#6e583f]'} flex flex-col items-center cursor-pointer active:scale-95">
-                                                 <span class="text-xs font-black text-[#efe3c8] mb-1">${lb}</span>
-                                                 <div class="w-6 h-12 rounded bg-[#26221e] border border-[#16110d] p-0.5 flex flex-col ${isUp ? 'justify-start' : 'justify-end'}">
-                                                     <div class="w-full h-5 rounded-sm ${isUp ? 'bg-[#3b8c5a]' : 'bg-[#8a2424]'} border border-[#16110d]"></div>
+                                                 class="p-2.5 sm:p-3 rounded-xl bg-[#14110e] border-2 ${isUp ? 'border-[#69c98a]' : 'border-[#6e583f]'} flex flex-col items-center cursor-pointer active:scale-95">
+                                                 <span class="text-sm sm:text-base font-black text-[#efe3c8] mb-1.5">${lb}</span>
+                                                 <div class="w-8 h-16 rounded-md bg-[#26221e] border border-[#16110d] p-0.5 flex flex-col ${isUp ? 'justify-start' : 'justify-end'}">
+                                                     <div class="w-full h-7 rounded ${isUp ? 'bg-[#3b8c5a]' : 'bg-[#8a2424]'} border border-[#16110d]"></div>
                                                  </div>
-                                                 <span class="text-xs font-black mt-1 ${isUp ? 'text-[#69c98a]' : 'text-[#d97757]'}">${isUp ? '↑' : '↓'}</span>
+                                                 <span class="text-sm sm:text-base font-black mt-1.5 ${isUp ? 'text-[#69c98a]' : 'text-[#d97757]'}">${isUp ? '↑' : '↓'}</span>
                                              </button>
                                          `;
                                      }).join('')}
                                    </div>`}
                         </div>
-                        ${G.zoomFeedback ? `<div class="mt-2.5 text-xs font-bold text-[#f2dfb6] bg-black/55 border border-[#c99e48]/55 rounded px-3 py-1.5 text-center max-w-xs">${G.zoomFeedback}</div>` : ''}
+                        ${G.zoomFeedback ? `<div class="mt-2.5 text-xs sm:text-sm font-bold text-[#f2dfb6] bg-black/65 border border-[#c99e48]/65 rounded-lg px-4 py-2 text-center max-w-md">${G.zoomFeedback}</div>` : ''}
                     </div>
                 `;
             } else if (zId === 'ch3_goldy') {
@@ -3494,8 +3517,8 @@
                 addNote('Khăn Quàng Thêu Goldy Santa', 'Họa tiết trên khăn quàng: ❄ = 2  |  🎄 = 4  |  🦌 = 1  |  🔔 = 3');
                 el.innerHTML = `
                     <div class="zoom-backdrop">
-                        <div class="w-full max-w-[295px] bg-[#241814] border-2 border-[#c99e48] rounded-xl p-4 text-center shadow-2xl">
-                            <svg viewBox="0 0 120 120" class="w-24 h-24 mx-auto mb-2">
+                        <div class="w-full max-w-[380px] sm:max-w-[440px] my-auto bg-[#241814] border-2 border-[#c99e48] rounded-2xl p-4 sm:p-5 text-center shadow-2xl">
+                            <svg viewBox="0 0 120 120" class="w-28 h-28 sm:w-32 sm:h-32 mx-auto mb-2.5">
                                 <circle cx="28" cy="34" r="20" fill="#dfd0b4" stroke="#16110d" stroke-width="3"/>
                                 <circle cx="92" cy="34" r="20" fill="#dfd0b4" stroke="#16110d" stroke-width="3"/>
                                 <circle cx="60" cy="64" r="38" fill="#e8dcc4" stroke="#16110d" stroke-width="3"/>
@@ -3507,14 +3530,14 @@
                                 <rect x="37" y="13" width="46" height="7" rx="3" fill="#e8dcc4" stroke="#16110d" stroke-width="1.8"/>
                                 <path d="M32 95 Q60 110 88 95 L92 112 Q60 122 28 112 Z" fill="#8a2424" stroke="#16110d" stroke-width="2.2"/>
                             </svg>
-                            <div class="text-xs font-extrabold text-[#e3b448] mb-2">Họa Tiết Thêu Trên Khăn Quàng Đỏ:</div>
-                            <div class="grid grid-cols-4 gap-1.5 bg-[#140e0c] border border-[#c99e48]/60 rounded-lg p-2.5 mb-2">
-                                <div><div class="text-lg">❄</div><div class="text-xs font-black text-[#efe3c8]">× 2</div></div>
-                                <div><div class="text-lg">🎄</div><div class="text-xs font-black text-[#efe3c8]">× 4</div></div>
-                                <div><div class="text-lg">🦌</div><div class="text-xs font-black text-[#efe3c8]">× 1</div></div>
-                                <div><div class="text-lg">🔔</div><div class="text-xs font-black text-[#efe3c8]">× 3</div></div>
+                            <div class="text-sm sm:text-base font-extrabold text-[#e3b448] mb-2.5">Họa Tiết Thêu Trên Khăn Quàng Đỏ:</div>
+                            <div class="grid grid-cols-4 gap-2 bg-[#140e0c] border border-[#c99e48]/60 rounded-xl p-3 mb-2.5">
+                                <div><div class="text-2xl">❄</div><div class="text-sm sm:text-base font-black text-[#efe3c8]">× 2</div></div>
+                                <div><div class="text-2xl">🎄</div><div class="text-sm sm:text-base font-black text-[#efe3c8]">× 4</div></div>
+                                <div><div class="text-2xl">🦌</div><div class="text-sm sm:text-base font-black text-[#efe3c8]">× 1</div></div>
+                                <div><div class="text-2xl">🔔</div><div class="text-sm sm:text-base font-black text-[#efe3c8]">× 3</div></div>
                             </div>
-                            <div class="text-[11px] text-[#cbbba0]">Đã ghi chép số lượng từng biểu tượng vào Sổ Tay!</div>
+                            <div class="text-xs sm:text-sm text-[#cbbba0]">Đã ghi chép số lượng từng biểu tượng vào Sổ Tay!</div>
                         </div>
                     </div>
                 `;
@@ -3523,56 +3546,56 @@
                 const icons = ['❄', '🎄', '🦌', '🔔'];
                 el.innerHTML = `
                     <div class="zoom-backdrop">
-                        <div class="w-full max-w-[295px] bg-[#3b2615] border-4 border-[#16110d] rounded-xl p-4 text-center shadow-2xl">
+                        <div class="w-full max-w-[380px] sm:max-w-[440px] my-auto bg-[#3b2615] border-4 border-[#16110d] rounded-2xl p-4 sm:p-5 text-center shadow-2xl">
                             ${G.ch3DrawerUnlocked
                                 ? `${!G.ch3DrawerTaken
                                      ? `<button type="button" onclick="G.ch3DrawerTaken=true; addItem('vip_card'); renderScene();"
-                                          class="tactile-key w-full py-2.5 rounded bg-[#e3b448] text-[#14100c] font-black text-xs cursor-pointer flex items-center justify-center gap-2">
-                                          <span class="w-6 h-6 inline-block inline-item-icon">${ITEM_SVGS.vip_card}</span><span>Lấy Thẻ từ VIP 204</span>
+                                          class="tactile-key w-full py-3.5 rounded-xl bg-[#e3b448] text-[#14100c] font-black text-sm sm:text-base cursor-pointer flex items-center justify-center gap-2">
+                                          <span class="w-7 h-7 inline-block inline-item-icon">${ITEM_SVGS.vip_card}</span><span>Lấy Thẻ từ VIP 204</span>
                                         </button>`
-                                     : `<div class="text-xs text-[#cbbba0]">Ngăn kéo bàn tiệc đã trống.</div>`}`
-                                : `<div class="grid grid-cols-4 gap-2 mb-3">
+                                     : `<div class="text-sm text-[#cbbba0]">Ngăn kéo bàn tiệc đã trống.</div>`}`
+                                : `<div class="grid grid-cols-4 gap-2.5 mb-3.5">
                                      ${icons.map((ic, idx) => `
                                          <button type="button" onclick="G.ch3DrawerCounts[${idx}]=(G.ch3DrawerCounts[${idx}]+1)%6; SoundNoir.dialTick(); renderScene();"
-                                             class="tactile-key py-2.5 rounded bg-[#21140a] border border-[#c99e48] flex flex-col items-center cursor-pointer">
-                                             <span class="text-base">${ic}</span>
-                                             <span class="text-sm font-black text-[#e3b448] mt-1">${G.ch3DrawerCounts[idx]}</span>
+                                             class="tactile-key py-3.5 sm:py-4 rounded-xl bg-[#21140a] border-2 border-[#c99e48] flex flex-col items-center cursor-pointer">
+                                             <span class="text-xl sm:text-2xl">${ic}</span>
+                                             <span class="text-base sm:text-lg font-black text-[#e3b448] mt-1">${G.ch3DrawerCounts[idx]}</span>
                                          </button>
                                      `).join('')}
                                    </div>
-                                   <button type="button" onclick="checkCh3Drawer()" class="tactile-key w-full py-2 rounded bg-[#c99e48] text-[#14100c] font-black text-xs cursor-pointer">Mở ngăn kéo bàn tiệc</button>`}
+                                   <button type="button" onclick="checkCh3Drawer()" class="tactile-key w-full py-3 rounded-xl bg-[#c99e48] text-[#14100c] font-black text-sm sm:text-base cursor-pointer">Mở ngăn kéo bàn tiệc</button>`}
                         </div>
-                        ${G.zoomFeedback ? `<div class="mt-2.5 text-xs font-bold text-[#f2dfb6] bg-black/55 border border-[#c99e48]/55 rounded px-3 py-1.5 text-center max-w-xs">${G.zoomFeedback}</div>` : ''}
+                        ${G.zoomFeedback ? `<div class="mt-2.5 text-xs sm:text-sm font-bold text-[#f2dfb6] bg-black/65 border border-[#c99e48]/65 rounded-lg px-4 py-2 text-center max-w-md">${G.zoomFeedback}</div>` : ''}
                     </div>
                 `;
             } else if (zId === 'ch3_giftbox') {
                 label.textContent = 'Cận cảnh • Hộp Quà Secret Santa 2026';
                 el.innerHTML = `
                     <div class="zoom-backdrop">
-                        <div class="w-full max-w-[300px] bg-[#361111] border-4 border-[#16110d] rounded-xl p-4 text-center shadow-2xl">
-                            <div class="grid grid-cols-2 gap-1.5 mb-2.5">
+                        <div class="w-full max-w-[390px] sm:max-w-[450px] my-auto bg-[#361111] border-4 border-[#16110d] rounded-2xl p-4 sm:p-5 text-center shadow-2xl">
+                            <div class="grid grid-cols-2 gap-2 mb-3">
                                 <button type="button" onclick="swipeCh3VipCard()"
-                                    class="tactile-key py-2 px-1.5 rounded border ${G.ch3VipCardSwiped ? 'bg-[#2b593c] border-[#69c98a] text-[#dcfce7]' : 'bg-[#21110e] border-[#c99e48] text-[#f2dfb6]'} text-[11px] font-extrabold cursor-pointer">
+                                    class="tactile-key py-2.5 px-3 rounded-xl border-2 ${G.ch3VipCardSwiped ? 'bg-[#2b593c] border-[#69c98a] text-[#dcfce7]' : 'bg-[#21110e] border-[#c99e48] text-[#f2dfb6]'} text-xs sm:text-sm font-extrabold cursor-pointer">
                                     ${G.ch3VipCardSwiped ? '💳 Thẻ VIP: HỢP LỆ' : '💳 Quẹt Thẻ VIP 204'}
                                 </button>
                                 <button type="button" onclick="insertCh3GiftKey()"
-                                    class="tactile-key py-2 px-1.5 rounded border ${G.ch3GiftKeyInserted ? 'bg-[#2b593c] border-[#69c98a] text-[#dcfce7]' : 'bg-[#21110e] border-[#c99e48] text-[#f2dfb6]'} text-[11px] font-extrabold cursor-pointer">
+                                    class="tactile-key py-2.5 px-3 rounded-xl border-2 ${G.ch3GiftKeyInserted ? 'bg-[#2b593c] border-[#69c98a] text-[#dcfce7]' : 'bg-[#21110e] border-[#c99e48] text-[#f2dfb6]'} text-xs sm:text-sm font-extrabold cursor-pointer">
                                     ${G.ch3GiftKeyInserted ? '🔑 Chìa Vàng: ĐÃ MỞ' : '🔒 Cắm Chìa Vàng'}
                                 </button>
                             </div>
                             ${!G.ch3PowerOn
-                                ? `<div class="text-xs font-bold text-[#f2b8b5] py-4 bg-black/35 rounded">Bàn phím điện tử đang mất điện! Hãy khôi phục điện 220V ở Tường Đông trước.</div>`
-                                : `<div class="bg-[#120b0b] border-2 border-[#c99e48] rounded py-2 mb-3 font-mono text-xl font-black text-[#e3b448] tracking-[0.35em]">
+                                ? `<div class="text-xs sm:text-sm font-bold text-[#f2b8b5] py-5 px-3 bg-black/35 rounded-xl">Bàn phím điện tử đang mất điện! Hãy khôi phục điện 220V ở Tường Đông trước.</div>`
+                                : `<div class="bg-[#120b0b] border-2 border-[#c99e48] rounded-xl py-2.5 mb-3.5 font-mono text-2xl sm:text-3xl font-black text-[#e3b448] tracking-[0.35em]">
                                      ${G.ch3GiftInput.padEnd(4, '•')}
                                    </div>
-                                   <div class="grid grid-cols-3 gap-1.5">
+                                   <div class="grid grid-cols-3 gap-2">
                                      ${[1,2,3,4,5,6,7,8,9,'C',0,'OK'].map(k => `
                                          <button type="button" onclick="pressCh3GiftKey('${k}')"
-                                             class="tactile-key py-2 rounded font-black text-xs cursor-pointer ${k==='OK'?'bg-[#2b593c] text-white':k==='C'?'bg-[#7d2222] text-white':'bg-[#4d1b1b] text-[#efe3c8]'}">${k}</button>
+                                             class="tactile-key py-2.5 sm:py-3 rounded-xl font-black text-base sm:text-lg cursor-pointer ${k==='OK'?'bg-[#2b593c] text-white':k==='C'?'bg-[#7d2222] text-white':'bg-[#4d1b1b] text-[#efe3c8]'}">${k}</button>
                                      `).join('')}
                                    </div>`}
                         </div>
-                        ${G.zoomFeedback ? `<div class="mt-2.5 text-xs font-bold text-[#f2dfb6] bg-black/55 border border-[#c99e48]/55 rounded px-3 py-1.5 text-center max-w-xs">${G.zoomFeedback}</div>` : ''}
+                        ${G.zoomFeedback ? `<div class="mt-2.5 text-xs sm:text-sm font-bold text-[#f2dfb6] bg-black/65 border border-[#c99e48]/65 rounded-lg px-4 py-2 text-center max-w-md">${G.zoomFeedback}</div>` : ''}
                     </div>
                 `;
             }
